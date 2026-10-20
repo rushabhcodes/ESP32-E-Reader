@@ -220,6 +220,14 @@ export function EReaderBoard() {
 				boardEdgeMargin="0.3mm"
 			/>
 
+			{/* The upper strip stays visible above the module and installed battery. */}
+			<silkscreentext
+				text="made by rushabh"
+				pcbX={0}
+				pcbY={46}
+				fontSize="1.5mm"
+				layer="top"
+			/>
 			<silkscreentext text="BATT" pcbX={27} pcbY={0} fontSize="1mm" />
 			<silkscreentext
 				text="USB"

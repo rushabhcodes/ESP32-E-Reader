@@ -1,5 +1,5 @@
 {
-  "revision": "J-PLA-SCREW-FREE",
+  "revision": "K-PLA-THREE-PIECE",
   "files": [
     "ESP32-Reader-PLA-A1-project.3mf",
     "ESP32-Reader-PLA-A1.3mf",
@@ -15,31 +15,14 @@
     "front-bezel.glb",
     "geometry-check.json",
     "mechanics-check.json",
-    "navigation-keys.glb",
-    "pcb-shoe-1.glb",
-    "pcb-shoe-2.glb",
-    "pcb-shoe-3.glb",
-    "pcb-shoe-4.glb",
-    "pcb-shoes.glb",
     "plate-check.json",
-    "power-slider.glb",
     "print/display-carrier.stl",
     "print/front-bezel.stl",
-    "print/navigation-key-1.stl",
-    "print/navigation-key-2.stl",
-    "print/navigation-key-3.stl",
-    "print/navigation-key-4.stl",
-    "print/pcb-shoe-1.stl",
-    "print/pcb-shoe-2.stl",
-    "print/pcb-shoe-3.stl",
-    "print/pcb-shoe-4.stl",
-    "print/power-slider.stl",
-    "print/quarter-turn-key.stl",
     "print/rear-shell.stl",
-    "quarter-turn-key.glb",
     "rear-shell.glb",
     "rear-view.png",
     "screen-padding.glb",
-    "slicer-check.json"
+    "slicer-check.json",
+    "toolpath-check.json"
   ]
 }

@@ -1,10 +1,10 @@
-"""Package the thirteen printable parts and editable exact CAD; no gauges."""
+"""Package the three printable parts and editable exact CAD; no gauges."""
 from pathlib import Path
 import hashlib,json,zipfile
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'assets/enclosure/pla'
 spec=json.loads((OUT/'design.json').read_text());names=spec['printed_parts']
-assert len(names)==13
-for n in ['mechanics-check','electronics-check','slicer-check']:
+assert len(names)==3
+for n in ['mechanics-check','electronics-check','slicer-check','toolpath-check']:
  assert json.loads((OUT/(n+'.json')).read_text())['status']=='pass',n
 slice_report=json.loads((OUT/'slicer-check.json').read_text())
 assert slice_report['project_sha256']==hashlib.sha256((OUT/'ESP32-Reader-PLA-A1-project.3mf').read_bytes()).hexdigest()
@@ -18,7 +18,7 @@ archive(OUT/'ESP32-Reader-PLA-STLs.zip',{**{n+'.stl':OUT/'print'/(n+'.stl') for 
 entries={**{'STEP/'+n+'.step':OUT/'step'/(n+'.step') for n in names},'STEP/enclosure-assembly.step':OUT/'enclosure-assembly.step'}
 for name in ['scripts/generate-pla-enclosure.py','scripts/prepare-pla-assets.py','scripts/check-pla-mechanics.py','assets/enclosure/pla/design.json','assets/enclosure/pla/PRINTING.md','assets/enclosure/display-connection.json','assets/enclosure/pcb-mounts.json']:entries[name]=ROOT/name
 archive(OUT/'ESP32-Reader-PLA-CAD.zip',entries)
-files=['ESP32-Reader-PLA-A1-project.3mf','ESP32-Reader-PLA-A1.3mf','ESP32-Reader-PLA-STLs.zip','ESP32-Reader-PLA-CAD.zip','PRINTING.md','design.json','geometry-check.json','mechanics-check.json','electronics-check.json','display-connection-check.json','slicer-check.json','plate-check.json','assembled.png','rear-view.png','exploded.png']
+files=['ESP32-Reader-PLA-A1-project.3mf','ESP32-Reader-PLA-A1.3mf','ESP32-Reader-PLA-STLs.zip','ESP32-Reader-PLA-CAD.zip','PRINTING.md','design.json','geometry-check.json','mechanics-check.json','electronics-check.json','display-connection-check.json','slicer-check.json','toolpath-check.json','plate-check.json','assembled.png','rear-view.png','exploded.png']
 files += [p.name for p in OUT.glob('*.glb')]+['print/'+n+'.stl' for n in names]
 (OUT/'downloads.json').write_text(json.dumps({'revision':spec['revision'],'files':sorted(files)},indent=2)+'\n')
-print('Packaged 13 oriented STLs, editable STEP/CAD sources, and download catalog')
+print('Packaged 3 oriented STLs, editable STEP/CAD sources, and download catalog')

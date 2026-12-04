@@ -21,12 +21,12 @@ def local(name,offset=(0,0,0),rotation_z=0):
     return objects
 
 front=local('pla/front-bezel.glb');rear=local('pla/rear-shell.glb')
-carrier=local('pla/display-carrier.glb');keys=local('pla/navigation-keys.glb');slider=local('pla/power-slider.glb')
+carrier=local('pla/display-carrier.glb');keys=[];slider=[]
 cell=local('battery-pack.glb');leads=local('battery-leads.glb');plug=local('battery-plug.glb')
 liner=local('battery-liner-DO-NOT-PRINT.glb');adhesive=local('battery-adhesive-DO-NOT-PRINT.glb')
 antenna=local('antenna-envelope-DO-NOT-PRINT.glb')
 display=local('display-panel.glb',DISPLAY_ANCHOR,DISPLAY_SPEC['connector']['screenCadRotationZ'])
-pads=local('pla/screen-padding.glb');hardware=local('pla/pcb-shoes.glb')+local('pla/quarter-turn-key.glb')
+pads=local('pla/screen-padding.glb');hardware=[]
 # Reuse the actual exported board/components; omit all assembly-level meshes.
 before=set(bpy.data.objects);bpy.ops.import_scene.gltf(filepath=str(ROOT/'dist/index/assembly.glb'))
 conversion=Matrix(((-1,0,0,0),(0,-1,0,0),(0,0,1,0),(0,0,0,1)))

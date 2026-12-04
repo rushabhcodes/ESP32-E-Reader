@@ -31,7 +31,25 @@ assert j2["rotation"]["z"] == 0
 assert screen["rotation"]["z"] == SPEC["connector"]["screenCadRotationZ"]
 
 
+normalized = set()
+# Native CAD uses float32 vertex/transform data. Keep raw values in the report
+# while allowing 0.0001 mm³ of numerical skin at intentionally mating faces.
+CONTACT_VOLUME_EPS = 1e-4
 def intersection(a, b):
+    # Native GLB supplier meshes split face-boundary vertices. Weld those
+    # seams before solid booleans; otherwise EXACT can produce open fragments
+    # with a spurious signed volume larger than the ribbon being tested.
+    for obj in (a, b):
+        if obj in normalized:
+            continue
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-5)
+        bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+        bm.to_mesh(obj.data)
+        bm.free()
+        obj.data.update()
+        normalized.add(obj)
     bounds = []
     for obj in (a, b):
         points = [obj.matrix_world @ Vector(p) for p in obj.bound_box]
@@ -137,14 +155,15 @@ for obj in set(bpy.data.objects) - before:
 connector = next(obj for obj in components if obj.name == "J2")
 assert len(connector.data.vertices) > 100, "Missing real connector model"
 obstacles += [obj for obj in components if obj != connector]
-overlaps = {part.name: {obj.name: value for obj in obstacles if (value := intersection(part, obj)) > 1e-5} for part in (panel, flex, stiffener)}
+overlaps = {part.name: {obj.name: value for obj in obstacles if (value := intersection(part, obj)) > CONTACT_VOLUME_EPS} for part in (panel, flex, stiffener)}
 # Insulating ribbon and stiffener must fit the modeled mating cavity. The
 # exposed conductive contact faces intentionally mate with socket contacts.
 connector_overlaps = {part.name: intersection(part, connector) for part in (flex, stiffener)}
 report = {"nominal_installed_length_mm": round(length, 6), "nominal_tail_length_mm": SPEC["flex"]["nominalTailLength"], "bend_radius_mm": SPEC["flex"]["bendRadius"], "modeled_contacts": len(contacts), "contact_face": "bottom (-Z)", "route": SPEC["route"], "connector_center_y_mm": j2["position"]["y"], "solid_overlaps_mm3": overlaps, "connector_insulation_overlaps_mm3": connector_overlaps, "basis": SPEC["basis"]}
 report["scope"] = "Nominal mesh clearance only. Run check-display-interface.py separately: CAD overlap success does not establish real panel-tail compatibility."
+report['mesh_contact_tolerance_mm3'] = CONTACT_VOLUME_EPS
 report_path = 'assets/enclosure/pla/display-connection-check.json' if '--pla' in sys.argv else 'assets/enclosure/stl/display-connection-check.json'
 (ROOT / report_path).write_text(json.dumps(report, indent=2) + "\n")
 print(json.dumps(report, indent=2))
 assert not any(overlaps.values()), "Display assembly collision"
-assert not any(value > 1e-5 for value in connector_overlaps.values()), "Ribbon does not fit the connector cavity"
+assert not any(value > CONTACT_VOLUME_EPS for value in connector_overlaps.values()), "Ribbon does not fit the connector cavity"

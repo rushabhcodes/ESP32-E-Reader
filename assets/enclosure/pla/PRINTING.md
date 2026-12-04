@@ -1,144 +1,102 @@
-# Rev. J: screw-free PLA enclosure for Bambu Lab A1
+# Rev. K: three-piece PLA enclosure for Bambu A1
 
-Use **ESP32-Reader-PLA-A1-project.3mf** in Bambu Studio. It contains thirteen
-separate, oriented parts and an A1 / 0.4 mm nozzle / Generic PLA profile.
-The second file, `ESP32-Reader-PLA-A1.3mf`, is a geometry-only fallback.
-Print one of each part; all four navigation caps are identical.
+Open **ESP32-Reader-PLA-A1-project.3mf** in Bambu Studio. Print one bezel,
+one carrier and one back. This revision replaces the earlier 13-piece design;
+do not mix their parts. The body is **74 × 132 × 20.2 mm**.
 
-This is a new enclosure, not a material substitution for the Rev. H PETG case.
-It replaces the printed springs and snaps with rigid sliding locks, a removable
-quarter-turn key and four PCB retaining shoes. There are no metal fasteners. The body is **80 × 132 × 20.2 mm**; including the controls it is
-82.4 × 132 × 22.0 mm. It keeps the existing PCB holes, display and battery positions.
+## Why this design
 
-## Printing
+The main reference is the Ruiz Brothers' [Adafruit Feather DVI case](https://learn.adafruit.com/case-for-feather-rp2040-dvi?view=all): a screwless PLA enclosure with button pressers integrated into the lid. [Soldered's two-piece PLA Inkplate case](https://soldered.com/products/enclosure-for-inkplate-7spectra-black) provides an e-paper packaging reference. These are references, not drop-in files for this PCB; no third-party enclosure CAD is redistributed here.
 
-The project uses a **256 × 256 mm A1 bed**, textured PEI, 0.20 mm layers,
-four walls, five top/bottom layers, 20% gyroid infill, and automatic normal supports.
-The whole plate uses one filament. Colors in the CAD illustrations are optional;
-you can print the parts separately in different PLA colors without an AMS.
-Select your actual PLA brand and plate before printing if they differ.
+There are three printed pieces:
 
-The bezel and keys print outside face down. The rear shell prints outside face
-down; the carrier prints PCB-seat face down. The power slider stands on its
-outer thumb-pad face. The quarter-turn key prints knob face down and the four
-PCB shoes print on their sides. Remove supports completely from the T heads,
-keyhole tracks and latch before trying them; the entry openings provide access. Retain these orientations. If small caps detach on your
-plate, add a small outer brim to those caps only. Clear any first-layer lip
-from the button guides and locking tracks before assembly; do not enlarge the
-screen seat or sand the glass.
+1. **Front bezel:** includes all four navigation keys and their lightly loaded return leaves.
+2. **Screen/PCB carrier:** supports the glass border through padding and locates the PCB on four pins.
+3. **Rear shell:** includes battery guides, four shallow snap catches, carrier hard stops and PCB retaining feet.
 
-`ESP32-Reader-PLA-STLs.zip` contains only the thirteen bed-oriented printable STLs
-and this guide. Files in `stl/` use assembly coordinates and include gauges
-marked `DO-NOT-PRINT`. Use `print/` for standalone printing.
-The CAD ZIP contains editable STEP solids and the parametrized generator.
+There are no screws, nuts, magnets, loose keycaps, PCB shoes or quarter-turn latch. The power switch is operated directly through its recessed side access; no separate slider is needed. Reset and wake use the two angled left-side service holes with a 1 mm nonconductive probe.
 
-## Nonprinted supplies
+## Print settings
 
-No screws, nuts, inserts or magnets are required. You still need cushioning
-and insulation:
+The project contains three oriented objects on one **256 × 256 mm A1 plate**:
+0.4 mm nozzle, Generic PLA, textured PEI, 0.20 mm layers, four walls, five
+top/bottom layers, 20% gyroid, normal automatic supports. Bridge support is
+disabled so the enclosed key-leaf channels remain empty. Keep the saved orientations:
+bezel outside face down, carrier screen face down, rear outside face down.
+Choose your actual PLA brand and bed if they differ. The illustrated colors
+are optional; this is a single-filament project.
 
-| Quantity | Material | Purpose |
-| ---: | --- | --- |
-| 10 | Smooth nonconductive front-border pads, installed thickness 0.15 mm | Glass seat |
-| 10 | Soft nonconductive rear-border pads, installed thickness 0.35 mm for 1.10 mm glass | Glass retention |
-| 4 | Nonconductive 0.2 mm pads, 3.8 × 3.8 mm | Under the PCB retaining shoes, at mounting holes |
-| 1 set | Existing 0.2 mm battery liner and two 0.5 mm nonconductive adhesive strips | Battery installation |
+Remove supports from the rear catches and retaining feet. Clear strings from
+the four key channels and check that each key moves freely. The keys are flush
+with the front so the complete bezel prints on the bed. First-layer lips can
+cause catches to bind; clean these gently before fitting electronics. Do not
+force a snap or use a powered tool on the glass.
 
-The three structural parts, four buttons, power slider, four PCB shoes and
-quarter-turn key make **13 printed parts**. Do not glue the closure or substitute
-the former screw-based parts. The pads are cut material, not printed PLA.
+`ESP32-Reader-PLA-STLs.zip` contains exactly three bed-oriented STLs and this
+guide. The editable STEP and generator are in the CAD ZIP. Files marked
+`DO-NOT-PRINT` are inspection gauges, not assembly parts. The other 3MF without
+`-project` in its name is the geometry-only fallback.
 
-## Screen mounting
+## Padding and insulation
 
-The glass drops into a **56.9 × 97.3 mm** pocket from the open back of the
-bezel, with nominal 0.33/0.34 mm edge clearance. A continuous front ledge
-supports its inactive border. The separate carrier supports the rear border
-through soft pads. There are no clips to bend over the glass and no adhesive
-on the active screen. The viewing window is 52.8 × 87.2 mm.
+You still need nonconductive padding and battery adhesive. These are not PLA:
 
-At the modeled maximum **1.10 mm** glass thickness, the gap between rigid
-support faces is 1.60 mm: 0.15 mm front padding + 1.10 mm glass + 0.35 mm
-installed rear padding. Measure your panel. Required installed rear padding
-is **1.45 mm minus measured glass thickness**. Use soft pads with light,
-even compression, not a hard stack that wedges the glass. Do not force a
-stiff pad stack into place. The carrier and rear posts must seat
-without bowing the panel. The rigid T tracks have 0.15 mm nominal vertical
-clearance; use soft rear padding that maintains gentle contact over that
-clearance. Never force the slide to compress an oversized pad stack.
+- One **front border frame**, installed thickness **0.15 mm**.
+- One **rear U-shaped border frame**, installed thickness **0.35 mm** for the modeled **1.10 mm** glass. Its center-bottom notch leaves the bonded tail untouched.
+- Four **PCB retaining pads**, about **4.4 mm outside / 2.8 mm inside diameter**, installed thickness **0.30 mm**. Soft 0.5 mm foam compressed lightly to 0.3 mm provides tolerance allowance.
+- The existing **0.2 mm battery liner** and two **0.5 mm nonconductive battery adhesive strips**.
 
-The GLB/STEP assembly shows exact pad locations. Front: six 1.4 × 10 mm side
-pads and four 10 × 1.4 mm end pads. Rear: six 0.7 × 6 mm side pads and four
-8 × 1 mm end pads. Keep them on the inactive border, away from the ribbon
-bond and active area. Pads are purchased/cut material, not printed PLA.
+The padding GLB/STEP shows exact outlines and positions. Front frame: 59 × 99 mm,
+with a 52.8 × 87.2 mm window offset toward the screen's top. Rear frame: 59 ×
+99 mm, 54.4 × 92.3 mm inner window and a 24.4 mm center-bottom notch.
+The frames extend past the glass edge to make them easier to handle; contact
+remains on its inactive border. Avoid glue on the active screen or ribbon bond.
+
+Measure the actual panel thickness. The rigid support-face gap is 1.60 mm;
+required installed rear padding is **1.45 mm minus measured glass thickness**.
+Use soft padding with light compression. The case hard stops carry closure
+loads around the glass. Do not use the catches to crush a thick pad stack.
+Check fit without the glass first. Do not substitute rigid PLA spacers for foam.
 
 ## Assembly
 
-1. **Dry-fit the empty enclosure first.** Drop the rear shell over the bezel
-   with its bottom edge 6 mm below the bezel's, then slide it upward 6 mm.
-   Four rigid T heads enter the wide parts of the tracks and slide under the
-   retaining roofs. No clip should bend. Clear support residue or first-layer
-   lips if a track binds; do not force it.
-2. With the back fully slid home, insert the quarter-turn key with its knob
-   pointing along the length of the reader. Hold it approximately 1.4 mm
-   above its seated height, turn it 90° so the knob points across the reader,
-   then lower it into the matching rear recess. The recess blocks rotation;
-   the key shaft prevents the back from sliding. To open: lift, turn, withdraw,
-   slide the back down 6 mm, then lift it off.
-3. Lay the PCB on the carrier's four locating pins. Slide each of the four
-   rigid U-shaped shoes radially inward over its corresponding carrier ledge
-   and PCB mounting-hole border. Put a 0.2 mm nonconductive pad between each
-   upper jaw and the PCB. The closed rear's posts trap the shoe spines. Shoes 1/2 go at the upper left/right holes; shoe 3 goes lower left
-   (−25.5, −36.5), shoe 4 lower right (+28, −29), in PCB coordinates. Keep
-   the subassembly horizontal until it is inside the bezel.
-4. Insert the four navigation caps into the bezel from behind. Support the
-   bezel on its rim so the protruding caps can move freely. Apply the front
-   border pads and lower the screen into its pocket, face down.
-5. Add the soft rear-border pads, then lower the carrier/PCB/shoe unit over
-   the glass. The same 15 mm bonded/driver tail section stays flat; the ribbon
-   passes through the central corridor and around the bottom PCB edge.
-   Plug and lock it into J2 while the enclosure is open. Verify actual mating,
-   contact direction and bend allowance before powering it.
-6. Fit the power slider's fork over SW7's actuator and its flange into the
-   side guide. Check both detents and switch continuity.
-7. Fit the battery and liner in the rear guides with nonconductive adhesive.
-   Verify actual pack size, lead length and plug polarity. Connect with the
-   rear offset by 6 mm, leaving enough wire/coax slack for the short closing
-   slide. Keep cables out of the tracks and posts. The modeled harness route
-   is nominal; actual wire motion must be inspected while closing.
-8. Close the rear as in steps 1–2. It must slide and lock by hand, with the
-   PCB shoes seated, buttons returning freely, and no pressure bowing the
-   screen. Remove the rear and adjust pad thickness or clean the fit if not.
+1. **Dry-fit the three empty prints.** Confirm that the carrier drops into the
+   bezel, each key moves independently, and the back closes by hand. Release
+   the four catches through the side windows with a fingernail or plastic pick.
+2. Place the bezel face down. Fit the front padding frame and lay in the display.
+3. Fit the rear padding U-frame to the carrier, then lower the carrier onto the
+   screen. Its central channel stays open for the ribbon. The first **15 mm**
+   bonded/driver section remains flat; preserve the existing bottom-edge fold.
+4. Lay the PCB onto the carrier's four locating pins, with components/battery
+   side facing the open rear. Connect and lock the ribbon in J2 while open.
+   The four bottom-side navigation switches align with the integral keys.
+5. Put the four soft retaining pads on the PCB mounting-hole borders. The back's
+   four feet will hold the board against the carrier; no separate board fastener
+   or upside-down subassembly handling is required.
+6. Fit the insulated battery to the rear guides with adhesive. Verify actual
+   dimensions, lead length and plug polarity; route wires and antenna coax
+   through the existing clearances, away from catches and retaining feet.
+7. Connect the battery, align the back and press the four catch positions closed.
+   Confirm all keys return and register, the power switch is accessible, and
+   neither the PCB nor screen is bowed. The back should seat gently on its hard
+   stops. Reopen and adjust padding if closing takes force.
 
-The four reading buttons use the metal tactile switches for return. The
-nominal rest gap is 0.15 mm and the printed stop allows 0.35 mm travel,
-giving 0.20 mm nominal switch compression. Slight free play is intentional.
-Each cap must return freely and each switch must register before final closure.
-The power switch supplies its own detents; the rigid slider has 1.6 mm nominal
-travel. Reset and wake are **service controls**, accessible through the two
-angled left-side channels using a 1 mm nonconductive probe. They are not
-finger buttons. Do not push a metal tool into the electronics.
+The screen pocket has nominal 0.33/0.34 mm edge clearance. Keys have 0.15 mm
+rest play and a 0.35 mm stop, for 0.20 mm nominal switch compression. The
+metal tactile switches supply most of the return force. Their long 0.6 mm PLA
+leaves guide and retain the keys. Case catches deflect only during assembly
+and opening, and relax into receiving pockets when closed. Open occasionally;
+this is not a hinge or a latch intended for continual cycling.
 
-## Validation and limits
+## What has been checked
 
-The checked-in reports cover valid single solids, welded closed 3MF meshes,
-bed bounds, sampled key/slider and assembly paths, rigid latch capture, native
-PCB/component clearances, and panel/ribbon alignment. `slicer-check.json`
-records the Bambu Studio version, settings and actual slice estimates.
-The live viewer uses the same CAD meshes as the print files. The locked key
-blocks the full 6 mm opening slide; the head must be lifted before turning.
-Latch strength, wear, shock retention and accidental release are untested.
+Reports cover valid single solids, welded 3MF shells, nominal component and
+ribbon clearances, key travel, latch entry/release envelopes, carrier insertion,
+and the actual A1 slice. Small-deflection beam sizing estimates are below
+0.2% strain for keys and catches. Those estimates are **not FEA or fatigue
+validation** and depend on the assumed deformation. Printed PLA varies.
 
-This is a **CAD- and slicer-checked prototype**, not a physically tested print.
-First confirm empty-case fit, switch travel, actual panel/padding and harness
-fit. PLA remains heat-sensitive: keep the reader out of a hot parked car and
-direct heat. This redesign removes sustained printed spring loads, but it
-does not make PLA heat-resistant. The existing PCB/display sample-ordering
-gate remains in force.
-
-## Design references
-
-- [Kapy CAD: enclosure lids and closures](https://kapycad.com/en/academy/joints/enclosure-lids-and-closures): separate locating and retaining features, sliding lids and quarter-turn retention.
-- [Protolabs Network: enclosure design](https://www.hubs.com/knowledge-base/enclosure-design-3d-printing-step-step-guide/): wall thickness, assembly clearances and serviceable closures.
-- [Adafruit Qualia display cases](https://learn.adafruit.com/qualia-3d-printed-cases/assemble-the-square-case): separate display-frame assembly as a reference; this design uses rigid sliding retention.
-
-No third-party enclosure CAD was copied.
+This remains a **CAD- and slicer-checked prototype**. Test the empty print and
+button/catch return before installing glass, then check actual padding and
+cable fit. PLA remains heat-sensitive. The repository's delivered-screen-tail
+mating/ordering gate remains in force; no physical sample has been validated.

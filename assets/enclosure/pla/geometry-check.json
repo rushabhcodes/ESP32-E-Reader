@@ -1,13 +1,13 @@
 {
-  "revision": "J-PLA-SCREW-FREE",
+  "revision": "K-PLA-THREE-PIECE",
   "parts": {
     "front-bezel": {
       "solids": 1,
-      "volume_mm3": 30544.156,
+      "volume_mm3": 28159.981,
       "bounds_mm": [
         [
-          -40.0,
-          40.0
+          -37.0,
+          37.0
         ],
         [
           -59.0,
@@ -21,220 +21,40 @@
     },
     "display-carrier": {
       "solids": 1,
-      "volume_mm3": 6041.333,
+      "volume_mm3": 5436.54,
       "bounds_mm": [
         [
-          -38.4,
-          38.4
+          -32.8,
+          32.8
         ],
         [
-          -56.8,
-          71.4
+          -54.0,
+          68.0
         ],
         [
-          -3.77,
+          -3.2,
           0.5
         ]
       ]
     },
     "rear-shell": {
       "solids": 1,
-      "volume_mm3": 32426.338,
+      "volume_mm3": 28598.888,
       "bounds_mm": [
         [
-          -40.0,
-          40.0
+          -37.0,
+          37.0
         ],
         [
           -59.0,
           73.0
         ],
         [
-          -5.95,
+          -1.8,
           11.8
-        ]
-      ]
-    },
-    "navigation-key-1": {
-      "solids": 1,
-      "volume_mm3": 194.388,
-      "bounds_mm": [
-        [
-          -32.9,
-          -22.1
-        ],
-        [
-          -45.5,
-          -39.5
-        ],
-        [
-          -9.0,
-          -3.46
-        ]
-      ]
-    },
-    "navigation-key-2": {
-      "solids": 1,
-      "volume_mm3": 194.388,
-      "bounds_mm": [
-        [
-          -21.9,
-          -11.1
-        ],
-        [
-          -45.5,
-          -39.5
-        ],
-        [
-          -9.0,
-          -3.46
-        ]
-      ]
-    },
-    "navigation-key-3": {
-      "solids": 1,
-      "volume_mm3": 194.388,
-      "bounds_mm": [
-        [
-          11.1,
-          21.9
-        ],
-        [
-          -45.5,
-          -39.5
-        ],
-        [
-          -9.0,
-          -3.46
-        ]
-      ]
-    },
-    "navigation-key-4": {
-      "solids": 1,
-      "volume_mm3": 194.388,
-      "bounds_mm": [
-        [
-          22.1,
-          32.9
-        ],
-        [
-          -45.5,
-          -39.5
-        ],
-        [
-          -9.0,
-          -3.46
-        ]
-      ]
-    },
-    "power-slider": {
-      "solids": 1,
-      "volume_mm3": 166.984,
-      "bounds_mm": [
-        [
-          31.55,
-          42.4
-        ],
-        [
-          10.905,
-          18.905
-        ],
-        [
-          -0.8,
-          3.8
-        ]
-      ]
-    },
-    "pcb-shoe-1": {
-      "solids": 1,
-      "volume_mm3": 117.358,
-      "bounds_mm": [
-        [
-          -35.4,
-          -25.1
-        ],
-        [
-          42.65,
-          46.85
-        ],
-        [
-          -2.2,
-          2.4
-        ]
-      ]
-    },
-    "pcb-shoe-2": {
-      "solids": 1,
-      "volume_mm3": 117.358,
-      "bounds_mm": [
-        [
-          25.1,
-          35.4
-        ],
-        [
-          42.65,
-          46.85
-        ],
-        [
-          -2.2,
-          2.4
-        ]
-      ]
-    },
-    "pcb-shoe-3": {
-      "solids": 1,
-      "volume_mm3": 133.738,
-      "bounds_mm": [
-        [
-          -35.4,
-          -23.6
-        ],
-        [
-          -38.6,
-          -34.4
-        ],
-        [
-          -2.2,
-          2.4
-        ]
-      ]
-    },
-    "pcb-shoe-4": {
-      "solids": 1,
-      "volume_mm3": 106.438,
-      "bounds_mm": [
-        [
-          26.1,
-          35.4
-        ],
-        [
-          -31.1,
-          -26.9
-        ],
-        [
-          -2.2,
-          2.4
-        ]
-      ]
-    },
-    "quarter-turn-key": {
-      "solids": 1,
-      "volume_mm3": 531.485,
-      "bounds_mm": [
-        [
-          -23.0,
-          -11.0
-        ],
-        [
-          -55.5,
-          -49.5
-        ],
-        [
-          -7.2,
-          13.0
         ]
       ]
     }
   },
-  "scope": "CAD validity and nominal dimensions; not a physical fit or force test."
+  "scope": "Valid nominal CAD solids; physical fit, force and fatigue are untested."
 }

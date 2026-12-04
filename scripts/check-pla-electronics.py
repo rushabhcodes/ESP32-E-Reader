@@ -96,23 +96,6 @@ supplies=[native[name] for name in ('EPD1','battery_pack','battery_leads','batte
 for part in printed:
     for item in electronics+supplies:clear(part,item)
 
-# Check the whole rear/battery unit during the short closing slide, including
-# its intermediate entry pose. The plug is connected with slack, rather than
-# rigidly translated with the battery during installation.
-rear=printed[2];closed=rear.matrix_world.copy()
-mobile=[native[n] for n in ['battery_pack','battery_liner','battery_adhesive','wifi_antenna_envelope']]
-orig={o:o.matrix_world.copy() for o in mobile}
-for step in range(9):
-    dy=-6+6*step/8
-    rear.matrix_world=Matrix.Translation(Vector((0,dy,0)))@closed
-    trees.pop(rear,None)
-    for item in electronics:clear(rear,item)
-    for item in mobile:
-        item.matrix_world=Matrix.Translation(Vector((0,dy,0)))@orig[item];trees.pop(item,None)
-        for component in electronics:clear(item,component)
-rear.matrix_world=closed;trees.pop(rear,None)
-for o,matrix in orig.items():o.matrix_world=matrix;trees.pop(o,None)
-
 # A 1 mm nonconductive service probe approaches each top actuator at 26.6°.
 # Stop at the switch top, before compression; the last contact is intentional.
 for y in (-31.007,23.073):

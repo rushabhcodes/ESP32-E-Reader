@@ -10,7 +10,7 @@ workflow.
 
 | Specification | Current design |
 | --- | --- |
-| Enclosure outside | **80 × 132 × 20.2 mm**, Rev. J rigid PLA prototype |
+| Enclosure outside | **74 × 132 × 20.2 mm**, Rev. K rigid PLA prototype |
 | PCB | 62.5 × 95.08 × 1.6 mm; four copper layers |
 | Display | Waveshare 3.97inch e-Paper (G), raw display only; 480 × 800, four colors, no frontlight |
 | Processor | ESP32-C3-WROOM-02U-N4; 4 MB flash, Wi-Fi, Bluetooth LE, external antenna |
@@ -18,7 +18,7 @@ workflow.
 | Battery | Protected 1-cell LiPo, 3.7 V nominal; modeled around 2000 mAh SparkFun PRT-13855 |
 | Battery model | 49.2 × 68.8 × 5.6 mm nominal pouch, with red/black leads and a keyed JST-PH plug |
 | USB | USB-C for charging and native ESP32-C3 USB data |
-| Input | Four separate navigation caps, power thumb slider; reset/wake service holes |
+| Input | Four integral navigation keys, recessed power switch; reset/wake service holes |
 
 This repository is the **hardware and printable enclosure prototype**. It
 does not contain e-reader firmware. Battery runtime, display cable fit, and
@@ -69,7 +69,7 @@ The two main 0.6 mm bends remain installation assumptions, not an OEM rating.
 The [ribbon preview](assets/enclosure/display-ribbon-connection.png) shows
 this nominal route.
 
-The current Rev. J enclosure is a rigid PLA sandwich with a front bezel,
+The current Rev. K enclosure is a rigid PLA sandwich with a front bezel,
 removable screen/PCB carrier and rear shell. It keeps the panel, PCB, J2 and
 battery positions. The four navigation caps sit beside the protected central
 ribbon corridor at X ±16.5 and ±27.5 mm. The lower mounts remain at
@@ -121,7 +121,7 @@ that evidence is recorded; no physical sample has been tested.
 | Battery | Protected 3.7 V nominal single-cell pack; modeled PRT-13855, 2000 mAh, 49.2 × 68.8 × 5.6 mm |
 | Navigation switches | 4 × Alps Alpine SKRPACE010, bottom-side assembly |
 | Other controls | 2 × Panasonic EVQP7C01P (S1/S2); 1 × SHOU HAN MSK12C02-HB / C431541 (SW7) |
-| Printed parts | Thirteen: bezel, carrier, rear, four navigation caps, power slider, four PCB shoes, quarter-turn key |
+| Printed parts | Three: bezel with integral keys, screen/PCB carrier, snap-on rear |
 | Assembly supplies | No screws or nuts; screen/PCB pads, battery liner and adhesive; see the PLA guide |
 
 The [source component list and LCSC/JLCPCB mappings](design-data.ts) and the
@@ -145,41 +145,45 @@ BOM](https://github.com/IS7V4N/ESP32_E-Reader). Each switch is 4.2 × 3.2 ×
 [manufacturer](https://tech.alpsalpine.com/e/products/category/tact-switch/sub/02/series/skrp/).
 Their X centers are −27.5, −16.5, +16.5 and +27.5 mm within the 62.5 mm board width. The Waveshare glass
 leaves 6.9 mm between its lower edge and the navigation key openings. Four
-separate rigid key caps use the switches' metal return springs. Nominal free
+integral keys use the switches' metal return springs. Nominal free
 play is 0.15 mm, total travel 0.35 mm, and switch compression 0.20 mm.
 This requires bottom-side switch assembly. Printed fit and switch forces
 still require a physical prototype.
 
-## PLA enclosure: Rev. J
+## PLA enclosure: Rev. K
 
-The new **80 × 132 × 20.2 mm** body uses four rigid T locks and a printed
-quarter-turn key. The rear drops into the tracks and slides 6 mm to close.
-The key prevents reverse sliding, and its recessed knob blocks rotation until lifted. A continuous
-padded front ledge and padded rigid rear carrier hold the screen's inactive
-border. Four rigid retaining shoes and 0.2 mm pads trap the PCB on locating pins.
-The closed rear captures the shoes. There are no screws, nuts or printed
-springs. Including controls and the rear latch, the outside is 82.4 × 132 × 22 mm.
+The enclosure now uses **three printed parts**: a front bezel with four integral
+keys, a padded screen/PCB carrier, and a snap-on back. It follows the screwless
+PLA enclosure and integrated button-pressers approach of the
+[Adafruit Feather DVI case](https://learn.adafruit.com/case-for-feather-rp2040-dvi?view=all),
+with a separate carrier to support this raw glass panel. The
+[Soldered Inkplate PLA case](https://soldered.com/products/enclosure-for-inkplate-7spectra-black)
+is an e-paper packaging reference. These references are not dimensionally
+compatible with this reader; our meshes are custom.
 
-The wider body makes room for rigid locking tracks outside the electronics. A captive
-rigid thumb slider operates the power switch. Reset and wake use angled
-left-side access holes for a 1 mm nonconductive service probe. The same
-49.2 × 68.8 × 5.6 mm SparkFun battery, liner, adhesive and nominal harness
-route remain; actual pack dimensions, lead length and polarity need inspection.
-The rear wall is 2 mm thick. Colors are illustrative opaque PLA materials.
+The body is **74 × 132 × 20.2 mm**. The PCB drops onto four carrier pins; rear
+feet retain it when the four shallow catches close. The keys use long, lightly
+deflected PLA leaves and the tactile switches' return springs. Power is reached
+through a recessed side opening, and reset/wake through service-probe holes.
+There are no screws, nuts, loose board retainers or separate latch keys.
 
-![Rigid carrier and rigid sliding-lock assembly](assets/enclosure/pla/exploded.png)
+Assembly is face down: padding and screen, carrier, PCB, connected battery,
+then the rear cover. Two padding frames replace the many separate screen pads.
+The existing PCB holes, panel position, battery, liner and nominal wire route
+remain. Verify the real tail, padding, battery polarity and wires on a prototype.
 
-Open the [A1 PLA print project](assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf)
-in Bambu Studio. It contains all thirteen parts and the A1 / 0.4 mm / Generic PLA
-settings. The [STL ZIP](assets/enclosure/pla/ESP32-Reader-PLA-STLs.zip) and
-[editable STEP/source ZIP](assets/enclosure/pla/ESP32-Reader-PLA-CAD.zip) are
-also available. Follow the [PLA assembly guide](assets/enclosure/pla/PRINTING.md)
-for the locking sequence, padding, print orientation and assembly order.
+![Three-piece PLA enclosure](assets/enclosure/pla/assembled.png)
+![Screen, carrier, PCB and snap-on rear](assets/enclosure/pla/exploded.png)
 
-This is a CAD- and slicer-checked prototype. Physical panel, switch, cable and
-printed fit remain untested. PLA is heat-sensitive; avoid a hot parked car.
-The former Rev. H PETG files remain under `assets/enclosure/` as an archive;
-do not combine those parts with Rev. J.
+Use the [A1 PLA project](assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf),
+[three-STL ZIP](assets/enclosure/pla/ESP32-Reader-PLA-STLs.zip), or
+[editable STEP/source ZIP](assets/enclosure/pla/ESP32-Reader-PLA-CAD.zip).
+The [assembly guide](assets/enclosure/pla/PRINTING.md) explains padding and print
+orientation. The former 13-piece Rev. J files are superseded; do not mix revisions.
+The original Rev. H PETG assets under `assets/enclosure/` remain an archive.
+
+The small-deflection leaf estimates are sizing checks, not fatigue evidence.
+This is a CAD- and slicer-checked prototype; physical fit and forces are untested.
 
 ## Board construction
 
@@ -358,7 +362,7 @@ PETG reports remain archived alongside the older files.
 ## Printable enclosure
 
 Use the [A1 PLA project](assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf)
-and [PLA guide](assets/enclosure/pla/PRINTING.md). It has thirteen independently
+and [PLA guide](assets/enclosure/pla/PRINTING.md). It has three independently
 oriented objects and uses one PLA filament; the illustrated colors are optional.
 The project includes printer settings and a checked slice. Review your actual
 filament and build plate in Bambu Studio before printing.

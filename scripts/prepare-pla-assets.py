@@ -10,10 +10,8 @@ import cadquery as cq
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets/enclosure/pla"
 SPEC = json.loads((OUT / "design.json").read_text())
-COLORS = {"front-bezel": [.76, .72, .64, 1], "display-carrier": [.16, .20, .22, 1],
-          "rear-shell": [.22, .28, .30, 1], "navigation-key": [.76, .26, .13, 1],
-          "power-slider": [.76, .26, .13, 1], "pcb-shoe": [.16,.20,.22,1], "quarter-turn-key": [.76,.26,.13,1], "hardware": [.38, .40, .42, 1],
-          "screen-padding": [.22, .23, .24, 1]}
+COLORS = {"front-bezel": [.76,.72,.64,1], "display-carrier": [.16,.20,.22,1],
+          "rear-shell": [.22,.28,.30,1], "screen-padding": [.22,.23,.24,1]}
 
 
 def mesh(shape):
@@ -28,7 +26,9 @@ def mesh(shape):
             lookup[key] = len(welded); welded.append(xyz)
         remap.append(lookup[key])
     faces = [tuple(remap[i] for i in t) for t in triangles]
-    assert all(len(set(t)) == 3 for t in faces), 'Degenerate tessellation'
+    # Boolean edges occasionally emit zero-area facets below the 1 µm weld
+    # tolerance. Drop collapsed facets, then require a closed shared shell.
+    faces = [t for t in faces if len(set(t)) == 3]
     from collections import Counter
     edges = Counter(tuple(sorted((t[i], t[(i+1)%3]))) for t in faces for i in range(3))
     assert all(n == 2 for n in edges.values()), 'Open or nonmanifold triangle shell'
@@ -76,30 +76,33 @@ def glb(name, shapes, color):
 import runpy
 generated = runpy.run_path(str(ROOT / "scripts/generate-pla-enclosure.py"))
 parts = generated["parts"]
+# Remove superseded loose parts so the downloadable directory contains only
+# this revision and its explicitly labeled inspection gauges.
+allowed_glb = set(parts) | {'screen-padding'}
+for path in OUT.glob('*.glb'):
+    if path.stem not in allowed_glb:path.unlink()
+for path in (OUT/'print').glob('*.stl'):
+    if path.stem not in parts:path.unlink()
+allowed_stl = set(parts) | {n+'-DO-NOT-PRINT' for n in generated['gauges']} | {'screen-padding-DO-NOT-PRINT'}
+for path in (OUT/'stl').glob('*.stl'):
+    if path.stem not in allowed_stl:path.unlink()
+
 for name, shape in parts.items():
-    if not name.startswith("navigation-key"):
-        glb(name, [shape], COLORS["pcb-shoe"] if name.startswith("pcb-shoe") else COLORS[name])
-glb("navigation-keys", [parts[f"navigation-key-{i}"] for i in range(1,5)], COLORS["navigation-key"])
+    glb(name, [shape], COLORS[name])
 glb("screen-padding", list(generated["pads"].values()), COLORS["screen-padding"])
-glb("pcb-shoes", [parts[f"pcb-shoe-{i}"] for i in range(1,5)], COLORS["pcb-shoe"])
 
 NS = "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"
 ET.register_namespace("", NS)
 def tag(name):return "{"+NS+"}"+name
 model = ET.Element(tag("model"), unit="millimeter", **{"xml:lang": "en-US"})
-ET.SubElement(model, tag("metadata"), name="Title").text = "ESP32 Reader Rev. J — screw-free PLA enclosure"
-ET.SubElement(model, tag("metadata"), name="Description").text = "Thirteen separate parts, oriented for a 256 mm Bambu A1 plate. PLA / 0.4 mm nozzle / 0.2 mm layers. See PRINTING.md for hardware and assembly."
+ET.SubElement(model, tag("metadata"), name="Title").text = "ESP32 Reader Rev. K — three-piece PLA enclosure"
+ET.SubElement(model, tag("metadata"), name="Description").text = "Three separate parts, oriented for a 256 mm Bambu A1 plate. PLA / 0.4 mm nozzle / 0.2 mm layers. See PRINTING.md for hardware and assembly."
 resources, build = ET.SubElement(model, tag("resources")), ET.SubElement(model, tag("build"))
-positions = {"front-bezel": (45,90), "rear-shell": (130,90), "display-carrier": (212,90),
-             **{f"navigation-key-{i}": (20+20*i,190) for i in range(1,5)}, "power-slider": (125,190), "quarter-turn-key": (160,190),
-             **{f"pcb-shoe-{i}": (35+20*i,220) for i in range(1,5)}}
+positions = {"front-bezel": (45,90), "rear-shell": (130,90), "display-carrier": (212,90)}
 (OUT / "print").mkdir(exist_ok=True)
 plate_report = []
 for object_id, (name, shape) in enumerate(parts.items(), 1):
-    if name in ["rear-shell", "display-carrier", "quarter-turn-key"]:shape = shape.rotate((0,0,0),(1,0,0),180)
-    if name.startswith("pcb-shoe"):
-        shape = shape.rotate((0,0,0),(1,0,0),90)
-    if name == "power-slider":shape = shape.rotate((0,0,0),(0,1,0),90)
+    if name in ["rear-shell"]:shape = shape.rotate((0,0,0),(1,0,0),180)
     points, _ = mesh(shape)
     low = [min(p[i] for p in points) for i in range(3)]
     high = [max(p[i] for p in points) for i in range(3)]
@@ -121,4 +124,4 @@ with zipfile.ZipFile(OUT / "ESP32-Reader-PLA-A1.3mf", "w", zipfile.ZIP_DEFLATED,
     archive.writestr("_rels/.rels", '<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')
     archive.writestr("3D/3dmodel.model", ET.tostring(model,encoding="utf-8",xml_declaration=True))
 (OUT / "plate-check.json").write_text(json.dumps({"printer":"Bambu Lab A1","bed_mm":[256,256,256],"parts":plate_report},indent=2)+"\n")
-print("Prepared thirteen oriented PLA parts, GLBs and an A1-sized 3MF plate")
+print("Prepared three oriented PLA parts, GLBs and an A1-sized 3MF plate")

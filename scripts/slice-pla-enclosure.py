@@ -16,7 +16,7 @@ def resolve(name,chain=()):
 for kind,name in [('machine','Bambu Lab A1 0.4 nozzle'),('process','0.20mm Standard @BBL A1'),('filament','Generic PLA @BBL A1')]:
  d=resolve(name)
  if kind=='machine':d['curr_bed_type']='Textured PEI Plate'
- if kind=='process':d.update({'wall_loops':'4','top_shell_layers':'5','bottom_shell_layers':'5','sparse_infill_density':'20%','sparse_infill_pattern':'gyroid','enable_support':'1','support_type':'normal(auto)','support_on_build_plate_only':'0','brim_type':'no_brim','print_sequence':'by layer'})
+ if kind=='process':d.update({'wall_loops':'4','top_shell_layers':'5','bottom_shell_layers':'5','sparse_infill_density':'20%','sparse_infill_pattern':'gyroid','enable_support':'1','bridge_no_support':'1','support_type':'normal(auto)','support_on_build_plate_only':'0','brim_type':'no_brim','print_sequence':'by layer'})
  (work/(kind+'.json')).write_text(json.dumps(d,indent=2)+'\n')
 version=subprocess.run([args.bambu,'--help'],capture_output=True,text=True,check=True).stdout.splitlines()[0].rstrip(':')
 project=OUT/'ESP32-Reader-PLA-A1-project.3mf'
@@ -29,9 +29,9 @@ with zipfile.ZipFile(project) as z:
  assert config['nozzle_diameter']==['0.4'] and config['wall_loops']=='4'
  import xml.etree.ElementTree as ET
  objects=ET.fromstring(z.read('Metadata/model_settings.config')).findall('object')
- assert len(objects)==13, len(objects)
+ assert len(objects)==3, len(objects)
  names=[next(e.attrib['value'] for e in o.findall('metadata') if e.attrib['key']=='name') for o in objects]
- assert len(set(names))==13,names
+ assert len(set(names))==3,names
  assert len(re.findall(r'^G1 .*E[0-9]',gcode,re.M))>1000,'No extrusion paths'
  lines=[l for l in gcode.splitlines() if any(w in l for w in ['total estimated time','total filament weight','total layer number'])]
  plate=result['sliced_plates'][0]

@@ -24,6 +24,13 @@ This repository is the **hardware and printable enclosure prototype**. It
 does not contain e-reader firmware. Battery runtime, display cable fit, and
 final printed fit have not been measured on an assembled device.
 
+[**Open the interactive 3D assembly**](assets/enclosure/pla/assembly.html) -
+rotate, zoom, separate layers and toggle the bezel, rockers, screen, carrier,
+PCB, battery and rear shell. [Engineering drawings (five A3 sheets, PDF)](assets/enclosure/pla/ESP32-Reader-Engineering-Drawings.pdf)
+include overall dimensions, printed-part views, snap details and mounting interfaces.
+
+Built with **tscircuit 0.0.3313** and CLI **0.1.2497**, pinned in the lockfile.
+
 ![Front of the dimensioned e-reader print prototype](assets/enclosure/pla/assembled.png)
 
 ![Exploded view of the screen, PCB, battery and rear cover](assets/enclosure/pla/exploded.png)
@@ -380,6 +387,13 @@ blender -b --python-exit-code 1 --python scripts/render-pla-enclosure.py
 
 The printer project must be re-sliced after geometry changes. Run
 `scripts/slice-pla-enclosure.py --help` for Bambu Studio CLI packaging.
+Generate drawings and the interactive assembly after the native export and renders:
+
+```sh
+bun run build:assembly-viewer
+bun run drawings
+```
+
 After final slicing and rendering, verify the functional toolpaths and refresh the downloadable packages and
 lossless build backups:
 

@@ -86,20 +86,20 @@
   {
     "path": "assets/enclosure/pla/ESP32-Reader-PLA-CAD.zip",
     "source": "assets/enclosure/binary-sources/4b34d31506bec810.json",
-    "bytes": 925373,
-    "sha256": "dec395a5666d0d5d7cc7669bf454eac367ba2d0f21fe1cc2508326bc3dc609a2"
+    "bytes": 2045495,
+    "sha256": "a939e3d3d1d0beda79fe51176e0d9e719513ac4961dacaddb2ed28a478a23f06"
   },
   {
     "path": "assets/enclosure/pla/ESP32-Reader-PLA-STLs.zip",
     "source": "assets/enclosure/binary-sources/38e63a611b0d0492.json",
-    "bytes": 544153,
-    "sha256": "0bb233ad576fb1a9c448d3dd77bbb2132904ee34562b205f0b383b24f882f5d6"
+    "bytes": 544277,
+    "sha256": "6328cc62748674db8b9174064a44c825d17b32809608b75f6bbd726ec3dcf1c5"
   },
   {
     "path": "assets/enclosure/pla/assembled.png",
     "source": "assets/enclosure/binary-sources/b7b99ecaa56c6967.json",
-    "bytes": 1198978,
-    "sha256": "b5df29f489e5c5b9755668fa3a67f66f83924bbca7ad9600c60da7eb33260203"
+    "bytes": 1199047,
+    "sha256": "2791341cd1f85ca873c1f901ce661c0471be303fd786b15f95467c2daf893899"
   },
   {
     "path": "assets/enclosure/pla/battery-leads.glb",
@@ -116,8 +116,8 @@
   {
     "path": "assets/enclosure/pla/exploded.png",
     "source": "assets/enclosure/binary-sources/a00af64d14169191.json",
-    "bytes": 1455696,
-    "sha256": "395aa03cdc5ccd6fa385fb9074a75e4d0d0acaa8928d4c4ae88321c3f8f04f26"
+    "bytes": 1454908,
+    "sha256": "6b890838318106d4560a1f8f2dd2d65a1ab07ebb5f08933d442231a09e076d88"
   },
   {
     "path": "assets/enclosure/pla/front-bezel.glb",
@@ -170,8 +170,8 @@
   {
     "path": "assets/enclosure/pla/rear-view.png",
     "source": "assets/enclosure/binary-sources/b9589b4ac0eb2899.json",
-    "bytes": 1207165,
-    "sha256": "05e6578d95617b59b38302af6fa5401c1806180074e6bab4df432d91d190783e"
+    "bytes": 1207348,
+    "sha256": "869da7c74e04aabf00975b23b15df9a87647886c30137a53d784892bdade1725"
   },
   {
     "path": "assets/enclosure/pla/rocker-left.glb",

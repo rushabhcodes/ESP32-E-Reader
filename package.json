@@ -22,13 +22,16 @@
     "snapshot:update": "tsci snapshot index.circuit.tsx --update --3d",
     "typecheck": "tsc --noEmit",
     "check:cad-assets": "bun scripts/check-cad-assets.mjs",
-    "check:electrical-pads": "bun scripts/check-electrical-pads.mjs"
+    "check:electrical-pads": "bun scripts/check-electrical-pads.mjs",
+    "build:assembly-viewer": "bun scripts/package-assembly-viewer.mjs",
+    "drawings": "python3 scripts/generate-engineering-drawings.py"
   },
   "devDependencies": {
     "@types/react": "^19.2.18",
-    "tscircuit": "^0.0.2687",
-    "typescript": "^5.0.0",
-    "fflate": "0.8.3"
+    "fflate": "0.8.3",
+    "three": "0.179.1",
+    "tscircuit": "0.0.3313",
+    "typescript": "^5.0.0"
   },
   "author": "rushabhcodes"
 }

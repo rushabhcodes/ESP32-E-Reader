@@ -4,6 +4,10 @@ Open **ESP32-Reader-PLA-A1-project.3mf** in Bambu Studio. This is the new
 **five-piece** version: bezel, screen/PCB carrier, back and two solid rocker
 bars. It replaces Rev. J/K; do not mix their parts. Outside: **76 × 132 × 23.4 mm**.
 
+[Interactive 3D assembly](assembly.html) - rotate, zoom, separate and hide layers.
+[Engineering drawings (PDF)](ESP32-Reader-Engineering-Drawings.pdf) - five A3
+sheets with overall dimensions, part views and interface details.
+
 ## What changed
 
 - Four broad upright snap tabs replace the thin horizontal catches. Each tab

@@ -15,10 +15,11 @@ def archive(path,entries):
    info=zipfile.ZipInfo(name,date_time=(2026,12,4,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED
    z.writestr(info,p.read_bytes())
 archive(OUT/'ESP32-Reader-PLA-STLs.zip',{**{n+'.stl':OUT/'print'/(n+'.stl') for n in names},'PRINTING.md':OUT/'PRINTING.md'})
-entries={**{'STEP/'+n+'.step':OUT/'step'/(n+'.step') for n in names},'STEP/enclosure-assembly.step':OUT/'enclosure-assembly.step'}
-for name in ['scripts/generate-pla-enclosure.py','scripts/generate-pla-harness.py','scripts/prepare-pla-assets.py','scripts/check-pla-mechanics.py','assets/enclosure/pla/design.json','assets/enclosure/pla/battery-route.json','assets/enclosure/pla/PRINTING.md','assets/enclosure/display-connection.json','assets/enclosure/battery-connection.json','assets/enclosure/pcb-mounts.json']:entries[name]=ROOT/name
+entries={**{'STEP/'+n+'.step':OUT/'step'/(n+'.step') for n in names},'STEP/enclosure-assembly.step':OUT/'enclosure-assembly.step','ESP32-Reader-Engineering-Drawings.pdf':OUT/'ESP32-Reader-Engineering-Drawings.pdf'}
+for name in ['scripts/generate-pla-enclosure.py','scripts/generate-pla-harness.py','scripts/generate-engineering-drawings.py','scripts/prepare-pla-assets.py','scripts/check-pla-mechanics.py','assets/enclosure/pla/design.json','assets/enclosure/pla/battery-route.json','assets/enclosure/pla/PRINTING.md','assets/enclosure/display-connection.json','assets/enclosure/battery-connection.json','assets/enclosure/pcb-mounts.json']:entries[name]=ROOT/name
 archive(OUT/'ESP32-Reader-PLA-CAD.zip',entries)
 files=['ESP32-Reader-PLA-A1-project.3mf','ESP32-Reader-PLA-A1.3mf','ESP32-Reader-PLA-STLs.zip','ESP32-Reader-PLA-CAD.zip','PRINTING.md','design.json','battery-route.json','geometry-check.json','mechanics-check.json','electronics-check.json','display-connection-check.json','slicer-check.json','toolpath-check.json','plate-check.json','assembled.png','rear-view.png','exploded.png']
+files += ['ESP32-Reader-Engineering-Drawings.pdf','assembly.html','assembly-viewer.js','assembly-model.json','THIRD_PARTY_NOTICES.txt']+[p.name for p in OUT.glob('assembly-data-*.json')]
 files += [p.name for p in OUT.glob('*.glb')]+['print/'+n+'.stl' for n in names]
 (OUT/'downloads.json').write_text(json.dumps({'revision':spec['revision'],'files':sorted(files)},indent=2)+'\n')
 print('Packaged 5 oriented STLs, editable STEP/CAD sources, and download catalog')

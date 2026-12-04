@@ -10,10 +10,14 @@ import antennaEnvelopeUrl from "./assets/enclosure/antenna-envelope-DO-NOT-PRINT
 import batteryLinerUrl from "./assets/enclosure/battery-liner-DO-NOT-PRINT.glb";
 import batteryAdhesiveUrl from "./assets/enclosure/battery-adhesive-DO-NOT-PRINT.glb";
 import { Waveshare_3_97inch_ePaper_G } from "./imports/Waveshare_3_97inch_ePaper_G";
-import frontChassisUrl from "./assets/enclosure/front-chassis.glb";
-import displayCushioningUrl from "./assets/enclosure/display-cushioning.glb";
-import pcbCoverFastenersUrl from "./assets/enclosure/pcb-cover-fasteners.glb";
-import rearCoverUrl from "./assets/enclosure/rear-cover.glb";
+import frontChassisUrl from "./assets/enclosure/pla/front-bezel.glb";
+import displayCushioningUrl from "./assets/enclosure/pla/screen-padding.glb";
+import pcbShoesUrl from "./assets/enclosure/pla/pcb-shoes.glb";
+import quarterTurnUrl from "./assets/enclosure/pla/quarter-turn-key.glb";
+import rearCoverUrl from "./assets/enclosure/pla/rear-shell.glb";
+import carrierUrl from "./assets/enclosure/pla/display-carrier.glb";
+import keysUrl from "./assets/enclosure/pla/navigation-keys.glb";
+import powerSliderUrl from "./assets/enclosure/pla/power-slider.glb";
 
 import { EReaderBoard } from "./reader-board";
 
@@ -32,9 +36,11 @@ export default function ESP32EReader() {
 				cadModel={{
 					glbUrl: frontChassisUrl,
 					modelUnitToMmScale: 1,
-					showAsTranslucentModel: true,
 				}}
 			/>
+			<assembly.cadassembly name="display_carrier" cadModel={{ glbUrl: carrierUrl, modelUnitToMmScale: 1 }} />
+			<assembly.cadassembly name="navigation_keys" cadModel={{ glbUrl: keysUrl, modelUnitToMmScale: 1 }} />
+			<assembly.cadassembly name="power_slider" cadModel={{ glbUrl: powerSliderUrl, modelUnitToMmScale: 1 }} />
 			<assembly.cadassembly
 				name="display_cushioning"
 				cadModel={{ glbUrl: displayCushioningUrl, modelUnitToMmScale: 1 }}
@@ -48,15 +54,15 @@ export default function ESP32EReader() {
 				cadModel={{ glbUrl: batteryAdhesiveUrl, modelUnitToMmScale: 1 }}
 			/>
 			<assembly.cadassembly
-				name="pcb_cover_fasteners"
-				cadModel={{ glbUrl: pcbCoverFastenersUrl, modelUnitToMmScale: 1 }}
+				name="pcb_shoes"
+				cadModel={{ glbUrl: pcbShoesUrl, modelUnitToMmScale: 1 }}
 			/>
+			<assembly.cadassembly name="quarter_turn_key" cadModel={{ glbUrl: quarterTurnUrl, modelUnitToMmScale: 1 }} />
 			<assembly.cadassembly
 				name="rear_cover"
 				cadModel={{
 					glbUrl: rearCoverUrl,
 					modelUnitToMmScale: 1,
-					showAsTranslucentModel: true,
 				}}
 			/>
 		</assembly.device>

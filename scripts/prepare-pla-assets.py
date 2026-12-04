@@ -1,0 +1,124 @@
+"""Package the exported PLA solids as GLBs, oriented STLs and an A1 3MF."""
+from pathlib import Path
+import json
+import math
+import struct
+import zipfile
+import xml.etree.ElementTree as ET
+import cadquery as cq
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "assets/enclosure/pla"
+SPEC = json.loads((OUT / "design.json").read_text())
+COLORS = {"front-bezel": [.76, .72, .64, 1], "display-carrier": [.16, .20, .22, 1],
+          "rear-shell": [.22, .28, .30, 1], "navigation-key": [.76, .26, .13, 1],
+          "power-slider": [.76, .26, .13, 1], "pcb-shoe": [.16,.20,.22,1], "quarter-turn-key": [.76,.26,.13,1], "hardware": [.38, .40, .42, 1],
+          "screen-padding": [.22, .23, .24, 1]}
+
+
+def mesh(shape):
+    vertices, triangles = shape.tessellate(.025, .08)
+    # STEP faces have separate boundary vertices. Core 3MF requires a welded
+    # triangle shell; sharing those vertices avoids disconnected face patches.
+    welded, remap, lookup = [], [], {}
+    for point in vertices:
+        xyz = tuple(point.toTuple())
+        key = tuple(round(q, 6) for q in xyz)
+        if key not in lookup:
+            lookup[key] = len(welded); welded.append(xyz)
+        remap.append(lookup[key])
+    faces = [tuple(remap[i] for i in t) for t in triangles]
+    assert all(len(set(t)) == 3 for t in faces), 'Degenerate tessellation'
+    from collections import Counter
+    edges = Counter(tuple(sorted((t[i], t[(i+1)%3]))) for t in faces for i in range(3))
+    assert all(n == 2 for n in edges.values()), 'Open or nonmanifold triangle shell'
+    return welded, faces
+
+
+def glb(name, shapes, color):
+    buffer = bytearray()
+    doc = {"asset": {"version": "2.0", "generator": "ESP32 reader PLA CAD"},
+           "scene": 0, "scenes": [{"nodes": []}], "nodes": [], "meshes": [],
+           "materials": [{"name": name, "pbrMetallicRoughness": {"baseColorFactor": color,
+                          "metallicFactor": .6 if name == "hardware" else 0,
+                          "roughnessFactor": .55}}], "bufferViews": [], "accessors": []}
+    for index, shape in enumerate(shapes):
+        vertices, triangles = mesh(shape)
+        positions, normals = [], []
+        for ids in triangles:
+            a, b, c = [vertices[i] for i in ids]
+            u, v = [b[i] - a[i] for i in range(3)], [c[i] - a[i] for i in range(3)]
+            n = [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]]
+            length = math.sqrt(sum(q*q for q in n))
+            if length < 1e-12: continue
+            n = [q / length for q in n]
+            positions += [a, b, c]; normals += [n, n, n]
+        attributes = {}
+        for key, points in (("POSITION", positions), ("NORMAL", normals)):
+            offset = len(buffer)
+            buffer.extend(struct.pack("<" + "f" * len(points) * 3, *[c for p in points for c in p]))
+            doc["bufferViews"].append({"buffer": 0, "byteOffset": offset, "byteLength": len(points)*12, "target": 34962})
+            accessor = {"bufferView": len(doc["bufferViews"])-1, "componentType": 5126, "count": len(points), "type": "VEC3"}
+            if key == "POSITION":
+                accessor.update({"min": [min(p[i] for p in points) for i in range(3)], "max": [max(p[i] for p in points) for i in range(3)]})
+            doc["accessors"].append(accessor);attributes[key] = len(doc["accessors"])-1
+        doc["meshes"].append({"name": name+str(index), "primitives": [{"attributes": attributes, "material": 0}]})
+        doc["nodes"].append({"name": name+str(index), "mesh": len(doc["meshes"])-1})
+        doc["scenes"][0]["nodes"].append(len(doc["nodes"])-1)
+    doc["buffers"] = [{"byteLength": len(buffer)}]
+    raw = json.dumps(doc, separators=(",", ":")).encode();raw += b" " * (-len(raw) % 4)
+    buffer += b"\0" * (-len(buffer) % 4)
+    result = struct.pack("<4sII", b"glTF", 2, 12+8+len(raw)+8+len(buffer))
+    result += struct.pack("<I4s", len(raw), b"JSON") + raw + struct.pack("<I4s", len(buffer), b"BIN\0") + buffer
+    (OUT / (name+".glb")).write_bytes(result)
+
+
+import runpy
+generated = runpy.run_path(str(ROOT / "scripts/generate-pla-enclosure.py"))
+parts = generated["parts"]
+for name, shape in parts.items():
+    if not name.startswith("navigation-key"):
+        glb(name, [shape], COLORS["pcb-shoe"] if name.startswith("pcb-shoe") else COLORS[name])
+glb("navigation-keys", [parts[f"navigation-key-{i}"] for i in range(1,5)], COLORS["navigation-key"])
+glb("screen-padding", list(generated["pads"].values()), COLORS["screen-padding"])
+glb("pcb-shoes", [parts[f"pcb-shoe-{i}"] for i in range(1,5)], COLORS["pcb-shoe"])
+
+NS = "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"
+ET.register_namespace("", NS)
+def tag(name):return "{"+NS+"}"+name
+model = ET.Element(tag("model"), unit="millimeter", **{"xml:lang": "en-US"})
+ET.SubElement(model, tag("metadata"), name="Title").text = "ESP32 Reader Rev. J — screw-free PLA enclosure"
+ET.SubElement(model, tag("metadata"), name="Description").text = "Thirteen separate parts, oriented for a 256 mm Bambu A1 plate. PLA / 0.4 mm nozzle / 0.2 mm layers. See PRINTING.md for hardware and assembly."
+resources, build = ET.SubElement(model, tag("resources")), ET.SubElement(model, tag("build"))
+positions = {"front-bezel": (45,90), "rear-shell": (130,90), "display-carrier": (212,90),
+             **{f"navigation-key-{i}": (20+20*i,190) for i in range(1,5)}, "power-slider": (125,190), "quarter-turn-key": (160,190),
+             **{f"pcb-shoe-{i}": (35+20*i,220) for i in range(1,5)}}
+(OUT / "print").mkdir(exist_ok=True)
+plate_report = []
+for object_id, (name, shape) in enumerate(parts.items(), 1):
+    if name in ["rear-shell", "display-carrier", "quarter-turn-key"]:shape = shape.rotate((0,0,0),(1,0,0),180)
+    if name.startswith("pcb-shoe"):
+        shape = shape.rotate((0,0,0),(1,0,0),90)
+    if name == "power-slider":shape = shape.rotate((0,0,0),(0,1,0),90)
+    points, _ = mesh(shape)
+    low = [min(p[i] for p in points) for i in range(3)]
+    high = [max(p[i] for p in points) for i in range(3)]
+    shape = shape.translate((-(low[0]+high[0])/2, -(low[1]+high[1])/2, -low[2]))
+    cq.exporters.export(shape, str(OUT / "print" / (name+".stl")), tolerance=.025, angularTolerance=.08)
+    vertices, triangles = mesh(shape)
+    obj = ET.SubElement(resources, tag("object"), id=str(object_id), type="model", name=name)
+    data = ET.SubElement(obj, tag("mesh"));vs, ts = ET.SubElement(data,tag("vertices")), ET.SubElement(data,tag("triangles"))
+    for v in vertices:ET.SubElement(vs,tag("vertex"),**{axis:f"{v[i]:.6f}" for i,axis in enumerate("xyz")})
+    for a,b,c in triangles:ET.SubElement(ts,tag("triangle"),v1=str(a),v2=str(b),v3=str(c))
+    x,y = positions[name]
+    ET.SubElement(build,tag("item"),objectid=str(object_id),transform=f"1 0 0 0 1 0 0 0 1 {x} {y} 0")
+    low=[min(p[i] for p in vertices)+[x,y,0][i] for i in range(3)]
+    high=[max(p[i] for p in vertices)+[x,y,0][i] for i in range(3)]
+    assert min(low) >= -1e-6 and max(high) <= 256, name
+    plate_report.append({"part":name,"min_mm":[round(q,3) for q in low],"max_mm":[round(q,3) for q in high],"volume_mm3":round(shape.Volume(),3)})
+with zipfile.ZipFile(OUT / "ESP32-Reader-PLA-A1.3mf", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+    archive.writestr("[Content_Types].xml", '<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>')
+    archive.writestr("_rels/.rels", '<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')
+    archive.writestr("3D/3dmodel.model", ET.tostring(model,encoding="utf-8",xml_declaration=True))
+(OUT / "plate-check.json").write_text(json.dumps({"printer":"Bambu Lab A1","bed_mm":[256,256,256],"parts":plate_report},indent=2)+"\n")
+print("Prepared thirteen oriented PLA parts, GLBs and an A1-sized 3MF plate")

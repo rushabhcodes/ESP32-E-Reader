@@ -1,0 +1,27 @@
+{
+  "revision": "J-PLA-SCREW-FREE",
+  "status": "pass",
+  "checks": 1480,
+  "maximum_overlap_mm3": 0.0,
+  "blocked_release_paths_overlap_mm3": {
+    "rear_lift_with_T_heads": 12.28165,
+    "reverse_slide_with_key": 7.30502,
+    "key_rotation_in_recess": 5.88654,
+    "key_withdrawal_without_turn": 13.54317
+  },
+  "rear_slide_mm": 6,
+  "rear_slide_samples": 17,
+  "rear_drop_samples": 17,
+  "latch_turn_samples": 19,
+  "latch_insertion_samples": 25,
+  "case_capture_z_clearance_mm": 0.15,
+  "glass_edge_clearance_mm": [
+    0.33,
+    0.34
+  ],
+  "navigation_free_play_mm": 0.15,
+  "navigation_hard_stop_mm": 0.35,
+  "nominal_switch_compression_mm": 0.2,
+  "pcb_locating_pin_radial_clearance_mm": 0.2,
+  "scope": "Rigid nominal geometry and sampled assembly paths. Printed fit, latch retention, wear, switch forces and pad compression require a physical prototype."
+}

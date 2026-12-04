@@ -1,0 +1,7 @@
+{
+  "status": "pass",
+  "tested_pairs": 5215,
+  "native_electronics": 88,
+  "failures": [],
+  "scope": "Native electronic and supply geometry at nominal assembly positions; no physical prototype or force test."
+}

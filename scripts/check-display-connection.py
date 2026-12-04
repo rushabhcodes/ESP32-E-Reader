@@ -112,8 +112,15 @@ pcb = prism("actual-PCB-outline", board["outline"], -board["thickness"] / 2, boa
 assert all(item.get("pcb_component_id") for item in circuit if item["type"] == "pcb_cutout"), "Edge-wrap revision must not retain a board-level display slot"
 assert SPEC["route"]["bendCenterY"] < min(p["y"] for p in board["outline"]), "Bend must be outside PCB"
 obstacles = [pcb]
-for name in ["front-chassis", "rear-cover", "battery-envelope-DO-NOT-PRINT"]:
-    bpy.ops.wm.stl_import(filepath=str(ROOT / "assets/enclosure/stl" / (name + ".stl")))
+paths = [ROOT / "assets/enclosure/stl" / (name + ".stl") for name in
+         ["front-chassis", "rear-cover", "battery-envelope-DO-NOT-PRINT"]]
+if '--pla' in sys.argv:
+    paths = [ROOT / 'assets/enclosure/pla/stl' / (name+'.stl') for name in
+             ['front-bezel', 'display-carrier', 'rear-shell']]
+    paths.append(ROOT / 'assets/enclosure/stl/battery-envelope-DO-NOT-PRINT.stl')
+for path in paths:
+    name = path.stem
+    bpy.ops.wm.stl_import(filepath=str(path))
     obj = bpy.context.object
     obj.name = name
     obstacles.append(obj)
@@ -136,7 +143,8 @@ overlaps = {part.name: {obj.name: value for obj in obstacles if (value := inters
 connector_overlaps = {part.name: intersection(part, connector) for part in (flex, stiffener)}
 report = {"nominal_installed_length_mm": round(length, 6), "nominal_tail_length_mm": SPEC["flex"]["nominalTailLength"], "bend_radius_mm": SPEC["flex"]["bendRadius"], "modeled_contacts": len(contacts), "contact_face": "bottom (-Z)", "route": SPEC["route"], "connector_center_y_mm": j2["position"]["y"], "solid_overlaps_mm3": overlaps, "connector_insulation_overlaps_mm3": connector_overlaps, "basis": SPEC["basis"]}
 report["scope"] = "Nominal mesh clearance only. Run check-display-interface.py separately: CAD overlap success does not establish real panel-tail compatibility."
-(ROOT / "assets/enclosure/stl/display-connection-check.json").write_text(json.dumps(report, indent=2) + "\n")
+report_path = 'assets/enclosure/pla/display-connection-check.json' if '--pla' in sys.argv else 'assets/enclosure/stl/display-connection-check.json'
+(ROOT / report_path).write_text(json.dumps(report, indent=2) + "\n")
 print(json.dumps(report, indent=2))
 assert not any(overlaps.values()), "Display assembly collision"
 assert not any(value > 1e-5 for value in connector_overlaps.values()), "Ribbon does not fit the connector cavity"

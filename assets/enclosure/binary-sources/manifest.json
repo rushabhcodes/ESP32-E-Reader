@@ -72,6 +72,282 @@
     "sha256": "414c2390f310b656dda8b174c4329acb684bdcd394aaed71139a87bddfd98a34"
   },
   {
+    "path": "assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf",
+    "source": "assets/enclosure/binary-sources/6954c2c0b467ca63.json",
+    "bytes": 2122891,
+    "sha256": "bb462b91312ef27897af1a96421ad28e0ce0c49bf1acec6943962e3b4c250982"
+  },
+  {
+    "path": "assets/enclosure/pla/ESP32-Reader-PLA-A1.3mf",
+    "source": "assets/enclosure/binary-sources/17eb63471d9ee695.json",
+    "bytes": 533239,
+    "sha256": "9251362eec82250d86913ad89c899881c04785617659509996297824f37d5230"
+  },
+  {
+    "path": "assets/enclosure/pla/ESP32-Reader-PLA-CAD.zip",
+    "source": "assets/enclosure/binary-sources/4b34d31506bec810.json",
+    "bytes": 1089435,
+    "sha256": "4d99ba34fd25446cca0e4e39808d553580b4997eebe294437ca02eebb05622e2"
+  },
+  {
+    "path": "assets/enclosure/pla/ESP32-Reader-PLA-STLs.zip",
+    "source": "assets/enclosure/binary-sources/38e63a611b0d0492.json",
+    "bytes": 686853,
+    "sha256": "3b059030beee21b8fc567f1b1a72807d1675a666e81d6d58d779e76831cf1bed"
+  },
+  {
+    "path": "assets/enclosure/pla/assembled.png",
+    "source": "assets/enclosure/binary-sources/b7b99ecaa56c6967.json",
+    "bytes": 1191552,
+    "sha256": "6e02822ea171530a79d34ff8879cca87680716f2b3ea079669dae2f9f22271b1"
+  },
+  {
+    "path": "assets/enclosure/pla/display-carrier.glb",
+    "source": "assets/enclosure/binary-sources/e708f6b2119b19d9.json",
+    "bytes": 963348,
+    "sha256": "b1228b790bc6b669d783aab1b8a7b88f1a6225fa31cc9468200d997f3b4ee8b0"
+  },
+  {
+    "path": "assets/enclosure/pla/exploded.png",
+    "source": "assets/enclosure/binary-sources/a00af64d14169191.json",
+    "bytes": 1475055,
+    "sha256": "deebadac909f91759e1fba59587054ea9df5f5322645faf670e63be34afb0670"
+  },
+  {
+    "path": "assets/enclosure/pla/front-bezel.glb",
+    "source": "assets/enclosure/binary-sources/69dd96207f34a725.json",
+    "bytes": 1012260,
+    "sha256": "6503337a8eeaebc2d95f70e02bb2e3f3f2be3c1646bd5631e052a05756a21436"
+  },
+  {
+    "path": "assets/enclosure/pla/navigation-keys.glb",
+    "source": "assets/enclosure/binary-sources/91c5d4935b887645.json",
+    "bytes": 560896,
+    "sha256": "54f63a3e0e8b545d2e9618e164cae80976b534ff59d19c4b3993c51355a1d905"
+  },
+  {
+    "path": "assets/enclosure/pla/pcb-shoe-1.glb",
+    "source": "assets/enclosure/binary-sources/919029c7184a31a8.json",
+    "bytes": 94956,
+    "sha256": "645fdd5004a6c0980c0d3211921655a9ddc97d1672c080d0cd178acfcc25ee97"
+  },
+  {
+    "path": "assets/enclosure/pla/pcb-shoe-2.glb",
+    "source": "assets/enclosure/binary-sources/0016e4fa365badf8.json",
+    "bytes": 94956,
+    "sha256": "54fd958bc48a77cfb78f643a82b1bac582e0468425510d8133d36941f75e39ed"
+  },
+  {
+    "path": "assets/enclosure/pla/pcb-shoe-3.glb",
+    "source": "assets/enclosure/binary-sources/0afc40d9ec32f6a5.json",
+    "bytes": 94956,
+    "sha256": "82ad8ac9f6ca78bd3e69d3fc485f2c2d29daaed266fe1b5d6e7ccabcde292ac7"
+  },
+  {
+    "path": "assets/enclosure/pla/pcb-shoe-4.glb",
+    "source": "assets/enclosure/binary-sources/671af299ba6991d9.json",
+    "bytes": 94984,
+    "sha256": "b7fc8ca465c688c023f9cda13e64922595cb16edeefa4b3e82505c1b4064e1b1"
+  },
+  {
+    "path": "assets/enclosure/pla/pcb-shoes.glb",
+    "source": "assets/enclosure/binary-sources/f2460321d81c1526.json",
+    "bytes": 378816,
+    "sha256": "a05836f5ddeeb6a1e1876e56db36f3d0580233916f7dddbb2bdf7d6ba6b7b357"
+  },
+  {
+    "path": "assets/enclosure/pla/power-slider.glb",
+    "source": "assets/enclosure/binary-sources/112918f46c2b8161.json",
+    "bytes": 134148,
+    "sha256": "a24eef8017252f8a303e7f22d07ba89a7138b6fa619e5850f027f685e308964e"
+  },
+  {
+    "path": "assets/enclosure/pla/print/display-carrier.stl",
+    "source": "assets/enclosure/binary-sources/a158c28760b71321.json",
+    "bytes": 668484,
+    "sha256": "261506f905bff23ad87e691c10bf518f7e8a459a4df2fd730bd4211e9d9a6ee3"
+  },
+  {
+    "path": "assets/enclosure/pla/print/front-bezel.stl",
+    "source": "assets/enclosure/binary-sources/a4217acac777c031.json",
+    "bytes": 702484,
+    "sha256": "ad7b93e2a15f6c373ebfe2f869bbf8bc918f7332daef59fc77dad507dedab67d"
+  },
+  {
+    "path": "assets/enclosure/pla/print/navigation-key-1.stl",
+    "source": "assets/enclosure/binary-sources/1f10602536641f68.json",
+    "bytes": 97084,
+    "sha256": "41e0ccf2596170ab015479daf30b2fc6af45e39ef92c4c71baf11e137e910e12"
+  },
+  {
+    "path": "assets/enclosure/pla/print/navigation-key-2.stl",
+    "source": "assets/enclosure/binary-sources/dec5ed7c5fba7156.json",
+    "bytes": 97084,
+    "sha256": "46496dbb26d2c8be5bf75cb38ef53da73eef5bae346695f888fbd256f80cd098"
+  },
+  {
+    "path": "assets/enclosure/pla/print/navigation-key-3.stl",
+    "source": "assets/enclosure/binary-sources/8cd680ae82f85d08.json",
+    "bytes": 97084,
+    "sha256": "16db7cf495bda328b78fe0ed9e5d4f6e8dc366b20c7a7250b0f884bd93518388"
+  },
+  {
+    "path": "assets/enclosure/pla/print/navigation-key-4.stl",
+    "source": "assets/enclosure/binary-sources/116c78d9b0408c82.json",
+    "bytes": 97084,
+    "sha256": "41e0ccf2596170ab015479daf30b2fc6af45e39ef92c4c71baf11e137e910e12"
+  },
+  {
+    "path": "assets/enclosure/pla/print/pcb-shoe-1.stl",
+    "source": "assets/enclosure/binary-sources/607c44a40c01fe6e.json",
+    "bytes": 65484,
+    "sha256": "9f132777c3275e4fc78214e463bd63e46780be62ac51e294d44b1a7c0d3874cf"
+  },
+  {
+    "path": "assets/enclosure/pla/print/pcb-shoe-2.stl",
+    "source": "assets/enclosure/binary-sources/ed8b26e88722035b.json",
+    "bytes": 65484,
+    "sha256": "5a7093e0781024b2589ca7ccfaa2360e98ef8a4444b9903235ac6e2346c67229"
+  },
+  {
+    "path": "assets/enclosure/pla/print/pcb-shoe-3.stl",
+    "source": "assets/enclosure/binary-sources/fb7c1b220427cae3.json",
+    "bytes": 65484,
+    "sha256": "9f10a542846d2141195dbf2d0a2c04d0c297ea148e100458277d98a8a40c4406"
+  },
+  {
+    "path": "assets/enclosure/pla/print/pcb-shoe-4.stl",
+    "source": "assets/enclosure/binary-sources/28282540ca1b630b.json",
+    "bytes": 65484,
+    "sha256": "becaa8da9bea76185c1fa7c86dbd831682ff1fd5c6af214a5e642607ebee9a50"
+  },
+  {
+    "path": "assets/enclosure/pla/print/power-slider.stl",
+    "source": "assets/enclosure/binary-sources/2d7be79d2540c3f3.json",
+    "bytes": 92684,
+    "sha256": "67696ca2e4edc06fb64dad16de3932115bfefcefb6165d5178a36728b9aa0f02"
+  },
+  {
+    "path": "assets/enclosure/pla/print/quarter-turn-key.stl",
+    "source": "assets/enclosure/binary-sources/c0289bdf288a3100.json",
+    "bytes": 130584,
+    "sha256": "793fa025fddc158b8ecca0efac7d580b263deb886e016befec55b6c2d2dabce2"
+  },
+  {
+    "path": "assets/enclosure/pla/print/rear-shell.stl",
+    "source": "assets/enclosure/binary-sources/d38a61b8d5db8ba2.json",
+    "bytes": 749684,
+    "sha256": "41eeac18e4aa672739d7c3a767e42cacfc7ed8d106a878dfa2c4488163dbc48c"
+  },
+  {
+    "path": "assets/enclosure/pla/quarter-turn-key.glb",
+    "source": "assets/enclosure/binary-sources/fe6ab7533c153c85.json",
+    "bytes": 188720,
+    "sha256": "20481e133ce55c7cfeb81779e2502604983a6bf73b76a97767f469524f3f9996"
+  },
+  {
+    "path": "assets/enclosure/pla/rear-shell.glb",
+    "source": "assets/enclosure/binary-sources/e8d35794842d731a.json",
+    "bytes": 1080224,
+    "sha256": "71781b533edcfd98e5483911fa5c55a18ed8c601fd7b46283b876daee591ba77"
+  },
+  {
+    "path": "assets/enclosure/pla/rear-view.png",
+    "source": "assets/enclosure/binary-sources/b9589b4ac0eb2899.json",
+    "bytes": 1209032,
+    "sha256": "9569ca8907b1a902bf3282d9783d43139d4a34a5105e04394ba56a082cc83c81"
+  },
+  {
+    "path": "assets/enclosure/pla/screen-padding.glb",
+    "source": "assets/enclosure/binary-sources/7ae8c4dd9bb38128.json",
+    "bytes": 31872,
+    "sha256": "af010288c7fb932b07d57b9600435a96056e93961a8056589f2b0b3d3ecd8f7c"
+  },
+  {
+    "path": "assets/enclosure/pla/stl/display-carrier.stl",
+    "source": "assets/enclosure/binary-sources/f9cd934e2b0c6a93.json",
+    "bytes": 668484,
+    "sha256": "076fe3811661cc1e6255d54645d7667218334f5f085a97835bc30b8b7a617b4c"
+  },
+  {
+    "path": "assets/enclosure/pla/stl/front-bezel.stl",
+    "source": "assets/enclosure/binary-sources/387d459d66d27a2c.json",
+    "bytes": 702484,
+    "sha256": "7bddbc58a980f7a3673832cf35430a63abb8c91a79b7130a713df7d60e2c6f31"
+  },
+  {
+    "path": "assets/enclosure/pla/stl/navigation-key-1.stl",
+    "source": "assets/enclosure/binary-sources/6011235af39b3d89.json",
+    "bytes": 97084,
+    "sha256": "38177d028703662bed61d3830bb3948dc4ed17b80f4cfe9a9f325266eb058577"
+  },
+  {
+    "path": "assets/enclosure/pla/stl/navigation-key-2.stl",
+    "source": "assets/enclosure/binary-sources/16afe59e44024eb6.json",
+    "bytes": 97084,
+    "sha256": "474c0d437fab32a836120081bbe8fc52bf794445fa35969087cacebd21b896d4"
+  },
+  {
+    "path": "assets/enclosure/pla/stl/navigation-key-3.stl",
+    "source": "assets/enclosure/binary-sources/6960eb3e65792018.json",
+    "bytes": 97084,
+    "sha256": "34314a5ebdc728c56c3e1c3aa41fd6d4541e6d5a8345ce4fc50a9f332a4e6959"
+  },
+  {
+    "path": "assets/enclosure/pla/stl/navigation-key-4.stl",
+    "source": "assets/enclosure/binary-sources/7c8b122193ecd436.json",
+    "bytes": 97084,
+    "sha256": "8d8fc147ab8c3ff5dfc8df9766219264c2968d379fbff0206838d2f3b8392653"
+  },
+  {
+    "path": "assets/enclosure/pla/stl/pcb-shoe-1.stl",
+    "source": "assets/enclosure/binary-sources/eb39c1bef7e2bc02.json",
+    "bytes": 65484,
+    "sha256": "a14a65ac02a7a735069290d4850cc2f153fe83a5c8c3e4a56c2509e706ebdc21"
+  },
+  {
+    "path": "assets/enclosure/pla/stl/pcb-shoe-2.stl",
+    "source": "assets/enclosure/binary-sources/0435be9ffc6ddfd2.json",
+    "bytes": 65484,
+    "sha256": "20062260c43ffd25b5c63ff8bbbbd16cc888bb2f53ba71380a0e5f14341fc8f9"
+  },
+  {
+    "path": "assets/enclosure/pla/stl/pcb-shoe-3.stl",
+    "source": "assets/enclosure/binary-sources/262deb7187aec147.json",
+    "bytes": 65484,
+    "sha256": "3c0a0b924143ef8530c1bcb2f4e8deb5f7a1b4fb693ed5c5301db0facd836083"
+  },
+  {
+    "path": "assets/enclosure/pla/stl/pcb-shoe-4.stl",
+    "source": "assets/enclosure/binary-sources/dee558f496901c7f.json",
+    "bytes": 65484,
+    "sha256": "0524e0b9fc672f23694884d36cc18a07e60999136d1e27e9815960e57d80ccb7"
+  },
+  {
+    "path": "assets/enclosure/pla/stl/power-slider.stl",
+    "source": "assets/enclosure/binary-sources/aec991c62cf31dc3.json",
+    "bytes": 92684,
+    "sha256": "5f0a88c2c9ee5e7acbdeaaad4a47821baf639fa8d3358ffe8ca725d1719ef362"
+  },
+  {
+    "path": "assets/enclosure/pla/stl/quarter-turn-key.stl",
+    "source": "assets/enclosure/binary-sources/711e0f3488941140.json",
+    "bytes": 130584,
+    "sha256": "2a0041a2f8701bc3c1e7f291152a93f6694b555a36b9fb9599a62fee9e060f06"
+  },
+  {
+    "path": "assets/enclosure/pla/stl/rear-shell.stl",
+    "source": "assets/enclosure/binary-sources/975f8d190f79605b.json",
+    "bytes": 749684,
+    "sha256": "ed7eb69df79bf18573807b60ab5e65d4d66e6be33c268b634acca0f735652184"
+  },
+  {
+    "path": "assets/enclosure/pla/stl/screen-padding-DO-NOT-PRINT.stl",
+    "source": "assets/enclosure/binary-sources/7cf0727c78a42d7b.json",
+    "bytes": 14484,
+    "sha256": "92f5c15261b7c6ed4e6b61be74105fb2d9ddf84aca4d2b006c635498cd3f5210"
+  },
+  {
     "path": "assets/enclosure/print/front-chassis.stl",
     "source": "assets/enclosure/binary-sources/9e0d51b8da6d3e6b.json",
     "bytes": 415884,

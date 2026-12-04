@@ -1,5 +1,5 @@
 {
-  "revision": "K-PLA-THREE-PIECE",
+  "revision": "L-PLA-SUPPORT-FREE",
   "files": [
     "ESP32-Reader-PLA-A1-project.3mf",
     "ESP32-Reader-PLA-A1.3mf",
@@ -7,6 +7,8 @@
     "ESP32-Reader-PLA-STLs.zip",
     "PRINTING.md",
     "assembled.png",
+    "battery-leads.glb",
+    "battery-route.json",
     "design.json",
     "display-carrier.glb",
     "display-connection-check.json",
@@ -15,12 +17,17 @@
     "front-bezel.glb",
     "geometry-check.json",
     "mechanics-check.json",
+    "navigation-rockers.glb",
     "plate-check.json",
     "print/display-carrier.stl",
     "print/front-bezel.stl",
     "print/rear-shell.stl",
+    "print/rocker-left.stl",
+    "print/rocker-right.stl",
     "rear-shell.glb",
     "rear-view.png",
+    "rocker-left.glb",
+    "rocker-right.glb",
     "screen-padding.glb",
     "slicer-check.json",
     "toolpath-check.json"

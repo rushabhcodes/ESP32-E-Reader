@@ -96,6 +96,10 @@ supplies=[native[name] for name in ('EPD1','battery_pack','battery_leads','batte
 for part in printed:
     for item in electronics+supplies:clear(part,item)
 
+# The relocated battery insulation and pack must also clear the populated PCB.
+for name in ('battery_pack','battery_liner','battery_adhesive','wifi_antenna_envelope'):
+    for item in electronics:clear(native[name],item)
+
 # A 1 mm nonconductive service probe approaches each top actuator at 26.6°.
 # Stop at the switch top, before compression; the last contact is intentional.
 for y in (-31.007,23.073):

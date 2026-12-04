@@ -20,11 +20,12 @@ def local(name,offset=(0,0,0),rotation_z=0):
     for o in objects:o.matrix_world=Matrix.Translation(Vector(offset))@Matrix.Rotation(rotation_z*pi/180,4,'Z')@Matrix.Rotation(-pi/2,4,'X')@o.matrix_world
     return objects
 
+design=json.loads((OUT/'pla/design.json').read_text());pack_offset=tuple(design['battery_offset_mm'])
 front=local('pla/front-bezel.glb');rear=local('pla/rear-shell.glb')
-carrier=local('pla/display-carrier.glb');keys=[];slider=[]
-cell=local('battery-pack.glb');leads=local('battery-leads.glb');plug=local('battery-plug.glb')
-liner=local('battery-liner-DO-NOT-PRINT.glb');adhesive=local('battery-adhesive-DO-NOT-PRINT.glb')
-antenna=local('antenna-envelope-DO-NOT-PRINT.glb')
+carrier=local('pla/display-carrier.glb');keys=local('pla/navigation-rockers.glb');slider=[]
+cell=local('battery-pack.glb',pack_offset);leads=local('pla/battery-leads.glb');plug=local('battery-plug.glb')
+liner=local('battery-liner-DO-NOT-PRINT.glb',pack_offset);adhesive=local('battery-adhesive-DO-NOT-PRINT.glb',pack_offset)
+antenna=local('antenna-envelope-DO-NOT-PRINT.glb',tuple(design['antenna_offset_mm']))
 display=local('display-panel.glb',DISPLAY_ANCHOR,DISPLAY_SPEC['connector']['screenCadRotationZ'])
 pads=local('pla/screen-padding.glb');hardware=[]
 # Reuse the actual exported board/components; omit all assembly-level meshes.

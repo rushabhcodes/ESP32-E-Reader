@@ -10,7 +10,7 @@ workflow.
 
 | Specification | Current design |
 | --- | --- |
-| Enclosure outside | **74 × 132 × 20.2 mm**, Rev. K rigid PLA prototype |
+| Enclosure outside | **76 × 132 × 23.4 mm**, Rev. L snap-fit PLA prototype |
 | PCB | 62.5 × 95.08 × 1.6 mm; four copper layers |
 | Display | Waveshare 3.97inch e-Paper (G), raw display only; 480 × 800, four colors, no frontlight |
 | Processor | ESP32-C3-WROOM-02U-N4; 4 MB flash, Wi-Fi, Bluetooth LE, external antenna |
@@ -69,9 +69,10 @@ The two main 0.6 mm bends remain installation assumptions, not an OEM rating.
 The [ribbon preview](assets/enclosure/display-ribbon-connection.png) shows
 this nominal route.
 
-The current Rev. K enclosure is a rigid PLA sandwich with a front bezel,
-removable screen/PCB carrier and rear shell. It keeps the panel, PCB, J2 and
-battery positions. The four navigation caps sit beside the protected central
+The current Rev. L enclosure is a rigid PLA sandwich with a front bezel,
+removable screen/PCB carrier and rear shell. It keeps the panel, PCB and J2
+positions. The battery moves 7.25 mm right and 2.8 mm rearward
+to clear the supported retaining ribs. The four navigation faces sit beside the protected central
 ribbon corridor at X ±16.5 and ±27.5 mm. The lower mounts remain at
 (−25.5, −36.5) and (+28, −29) mm. The panel is mounted explicitly at the
 shared J2 CAD origin: connector-edge inference would shift this authored
@@ -121,7 +122,7 @@ that evidence is recorded; no physical sample has been tested.
 | Battery | Protected 3.7 V nominal single-cell pack; modeled PRT-13855, 2000 mAh, 49.2 × 68.8 × 5.6 mm |
 | Navigation switches | 4 × Alps Alpine SKRPACE010, bottom-side assembly |
 | Other controls | 2 × Panasonic EVQP7C01P (S1/S2); 1 × SHOU HAN MSK12C02-HB / C431541 (SW7) |
-| Printed parts | Three: bezel with integral keys, screen/PCB carrier, snap-on rear |
+| Printed parts | Five: bezel, screen/PCB carrier, snap-on rear, two solid rocker bars |
 | Assembly supplies | No screws or nuts; screen/PCB pads, battery liner and adhesive; see the PLA guide |
 
 The [source component list and LCSC/JLCPCB mappings](design-data.ts) and the
@@ -144,46 +145,41 @@ BOM](https://github.com/IS7V4N/ESP32_E-Reader). Each switch is 4.2 × 3.2 ×
 2.5 mm, with 0.2 mm travel and 2.55 N operating force according to the
 [manufacturer](https://tech.alpsalpine.com/e/products/category/tact-switch/sub/02/series/skrp/).
 Their X centers are −27.5, −16.5, +16.5 and +27.5 mm within the 62.5 mm board width. The Waveshare glass
-leaves 6.9 mm between its lower edge and the navigation key openings. Four
-integral keys use the switches' metal return springs. Nominal free
-play is 0.15 mm, total travel 0.35 mm, and switch compression 0.20 mm.
+leaves about 6 mm between its lower edge and the navigation key openings.
+Two solid rocker bars use the switches' metal return springs. Nominal free
+play is 0.29 mm, travel about 0.53 mm, and switch compression about 0.24 mm.
 This requires bottom-side switch assembly. Printed fit and switch forces
 still require a physical prototype.
 
-## PLA enclosure: Rev. K
+## PLA enclosure: Rev. L
 
-The enclosure now uses **three printed parts**: a front bezel with four integral
-keys, a padded screen/PCB carrier, and a snap-on back. It follows the screwless
-PLA enclosure and integrated button-pressers approach of the
-[Adafruit Feather DVI case](https://learn.adafruit.com/case-for-feather-rp2040-dvi?view=all),
-with a separate carrier to support this raw glass panel. The
-[Soldered Inkplate PLA case](https://soldered.com/products/enclosure-for-inkplate-7spectra-black)
-is an e-paper packaging reference. These references are not dimensionally
-compatible with this reader; our meshes are custom.
+The enclosure uses **five sturdy printed parts**: a bezel, padded screen/PCB
+carrier, snap-on back and two rigid rocker bars. Four broad upright catches
+replace the thin horizontal hooks. The rockers remove the flexible PLA button
+leaves, broad fences replace PCB locating pins, and full-depth ribs support the
+retaining feet. No screws, nuts or magnets are needed.
 
-The body is **74 × 132 × 20.2 mm**. The PCB drops onto four carrier pins; rear
-feet retain it when the four shallow catches close. The keys use long, lightly
-deflected PLA leaves and the tactile switches' return springs. Power is reached
-through a recessed side opening, and reset/wake through service-probe holes.
-There are no screws, nuts, loose board retainers or separate latch keys.
+The **76 × 132 × 23.4 mm** body is wider and thicker to accommodate the supported
+ribs and relocated battery. The new lead route needs **100 mm free battery
+leads**, including allowance; verify actual cable length and polarity. The
+[Adafruit Feather DVI case](https://learn.adafruit.com/case-for-feather-rp2040-dvi?view=all)
+and [Soldered Inkplate PLA case](https://soldered.com/products/enclosure-for-inkplate-7spectra-black)
+remain packaging references; the geometry is custom for this PCB and glass.
 
-Assembly is face down: padding and screen, carrier, PCB, connected battery,
-then the rear cover. Two padding frames replace the many separate screen pads.
-The existing PCB holes, panel position, battery, liner and nominal wire route
-remain. Verify the real tail, padding, battery polarity and wires on a prototype.
+All five parts fit one Bambu A1 plate with **supports disabled**. The official
+slice has zero support toolpaths, no floating-region warnings and no mesh
+repairs. Short bridges remain. Estimated total: **2 h 40 min / 79.84 g PLA**.
+Physical fit, latch force and PLA fatigue still need an empty prototype print.
 
-![Three-piece PLA enclosure](assets/enclosure/pla/assembled.png)
+![Five-piece PLA enclosure](assets/enclosure/pla/assembled.png)
 ![Screen, carrier, PCB and snap-on rear](assets/enclosure/pla/exploded.png)
 
 Use the [A1 PLA project](assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf),
-[three-STL ZIP](assets/enclosure/pla/ESP32-Reader-PLA-STLs.zip), or
+[five-STL ZIP](assets/enclosure/pla/ESP32-Reader-PLA-STLs.zip), or
 [editable STEP/source ZIP](assets/enclosure/pla/ESP32-Reader-PLA-CAD.zip).
-The [assembly guide](assets/enclosure/pla/PRINTING.md) explains padding and print
-orientation. The former 13-piece Rev. J files are superseded; do not mix revisions.
-The original Rev. H PETG assets under `assets/enclosure/` remain an archive.
-
-The small-deflection leaf estimates are sizing checks, not fatigue evidence.
-This is a CAD- and slicer-checked prototype; physical fit and forces are untested.
+The [assembly guide](assets/enclosure/pla/PRINTING.md) explains padding,
+battery routing, rocker installation and release. Rev. J/K files are superseded;
+do not mix revisions. Original Rev. H PETG assets remain an archive.
 
 ## Board construction
 
@@ -198,7 +194,7 @@ Bottom   — components and signals
 
 Ground fills are also present on the top and bottom layers. U4 is the
 external-antenna ESP32-C3-WROOM-02U variant. Its antenna cable leads to the
-Taoglas FXP75 film modeled at X = 25, Y = 44 mm under the plastic rear cover.
+Taoglas FXP75 film modeled at X = 25, Y = 51 mm under the plastic rear cover.
 The old PCB-antenna copper keepout has been removed.
 The design requests 0.2 mm ordinary signal traces, 0.5 mm battery/USB/3.3 V
 routes, and 0.4–0.6 mm e-paper charge-pump routes. Fine-pitch escapes may be narrowed by the autorouter; inspect the routed
@@ -362,7 +358,7 @@ PETG reports remain archived alongside the older files.
 ## Printable enclosure
 
 Use the [A1 PLA project](assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf)
-and [PLA guide](assets/enclosure/pla/PRINTING.md). It has three independently
+and [PLA guide](assets/enclosure/pla/PRINTING.md). It has five independently
 oriented objects and uses one PLA filament; the illustrated colors are optional.
 The project includes printer settings and a checked slice. Review your actual
 filament and build plate in Bambu Studio before printing.
@@ -372,7 +368,9 @@ plate, install Python 3 with CadQuery 2.7 and run:
 
 ```sh
 python3 scripts/prepare-pla-assets.py
+blender -b --python-exit-code 1 --python scripts/generate-pla-harness.py
 python3 scripts/check-pla-mechanics.py
+python3 scripts/package-build-assets.py
 bun run build:release
 bun run export:assembly
 blender -b --python-exit-code 1 --python scripts/check-pla-electronics.py
@@ -382,10 +380,11 @@ blender -b --python-exit-code 1 --python scripts/render-pla-enclosure.py
 
 The printer project must be re-sliced after geometry changes. Run
 `scripts/slice-pla-enclosure.py --help` for Bambu Studio CLI packaging.
-After final slicing and rendering, refresh the downloadable packages and
+After final slicing and rendering, verify the functional toolpaths and refresh the downloadable packages and
 lossless build backups:
 
 ```sh
+python3 scripts/check-pla-toolpaths.py
 python3 scripts/package-pla-enclosure.py
 python3 scripts/package-build-assets.py
 bun run build:preview-assets

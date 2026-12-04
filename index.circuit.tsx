@@ -4,6 +4,8 @@
  * Device assembly; board circuitry and layout live in reader-board.tsx.
  */
 
+import design from "./assets/enclosure/pla/design.json";
+import navigationRockersUrl from "./assets/enclosure/pla/navigation-rockers.glb";
 import { assembly } from "tscircuit";
 import { SparkFun_PRT_13855 } from "./imports/SparkFun_PRT_13855";
 import antennaEnvelopeUrl from "./assets/enclosure/antenna-envelope-DO-NOT-PRINT.glb";
@@ -21,11 +23,12 @@ export default function ESP32EReader() {
 	return (
 		<assembly.device name="ESP32_E_READER">
 			<EReaderBoard />
+			<assembly.cadassembly name="navigation_rockers" cadModel={{glbUrl:navigationRockersUrl,modelUnitToMmScale:1}} />
 			<Waveshare_3_97inch_ePaper_G />
 			<SparkFun_PRT_13855 />
 			<assembly.cadassembly
 				name="wifi_antenna_envelope"
-				cadModel={{ glbUrl: antennaEnvelopeUrl, modelUnitToMmScale: 1 }}
+				cadModel={{ glbUrl: antennaEnvelopeUrl, modelUnitToMmScale: 1, positionOffset:{x:design.antenna_offset_mm[0],y:design.antenna_offset_mm[1],z:design.antenna_offset_mm[2]} }}
 			/>
 			<assembly.cadassembly
 				name="front_chassis"
@@ -41,11 +44,11 @@ export default function ESP32EReader() {
 			/>
 			<assembly.cadassembly
 				name="battery_liner"
-				cadModel={{ glbUrl: batteryLinerUrl, modelUnitToMmScale: 1 }}
+				cadModel={{ glbUrl: batteryLinerUrl, modelUnitToMmScale: 1, positionOffset:{x:design.battery_offset_mm[0],y:0,z:design.battery_offset_mm[2]} }}
 			/>
 			<assembly.cadassembly
 				name="battery_adhesive"
-				cadModel={{ glbUrl: batteryAdhesiveUrl, modelUnitToMmScale: 1 }}
+				cadModel={{ glbUrl: batteryAdhesiveUrl, modelUnitToMmScale: 1, positionOffset:{x:design.battery_offset_mm[0],y:0,z:design.battery_offset_mm[2]} }}
 			/>
 
 			<assembly.cadassembly

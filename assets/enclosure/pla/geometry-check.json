@@ -1,13 +1,13 @@
 {
-  "revision": "K-PLA-THREE-PIECE",
+  "revision": "L-PLA-SUPPORT-FREE",
   "parts": {
     "front-bezel": {
       "solids": 1,
-      "volume_mm3": 28159.981,
+      "volume_mm3": 26791.237,
       "bounds_mm": [
         [
-          -37.0,
-          37.0
+          -38.0,
+          38.0
         ],
         [
           -59.0,
@@ -15,46 +15,82 @@
         ],
         [
           -8.4,
-          1.2
+          -0.5
         ]
       ]
     },
     "display-carrier": {
       "solids": 1,
-      "volume_mm3": 5436.54,
+      "volume_mm3": 5640.86,
       "bounds_mm": [
         [
           -32.8,
           32.8
         ],
         [
-          -54.0,
+          -56.0,
           68.0
         ],
         [
           -3.2,
-          0.5
+          1.4
         ]
       ]
     },
     "rear-shell": {
       "solids": 1,
-      "volume_mm3": 28598.888,
+      "volume_mm3": 41321.666,
       "bounds_mm": [
         [
-          -37.0,
-          37.0
+          -38.0,
+          38.0
         ],
         [
           -59.0,
           73.0
         ],
         [
-          -1.8,
-          11.8
+          -3.8,
+          15.0
+        ]
+      ]
+    },
+    "rocker-left": {
+      "solids": 1,
+      "volume_mm3": 428.518,
+      "bounds_mm": [
+        [
+          -32.5,
+          -11.5
+        ],
+        [
+          -45.5,
+          -39.5
+        ],
+        [
+          -8.4,
+          -2.2
+        ]
+      ]
+    },
+    "rocker-right": {
+      "solids": 1,
+      "volume_mm3": 428.518,
+      "bounds_mm": [
+        [
+          11.5,
+          32.5
+        ],
+        [
+          -45.5,
+          -39.5
+        ],
+        [
+          -8.4,
+          -2.2
         ]
       ]
     }
   },
-  "scope": "Valid nominal CAD solids; physical fit, force and fatigue are untested."
+  "scope": "Valid nominal CAD solids; physical fit, force and fatigue remain untested."
 }

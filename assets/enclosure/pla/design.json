@@ -1,20 +1,20 @@
 {
-  "revision": "K-PLA-THREE-PIECE",
+  "revision": "L-PLA-SUPPORT-FREE",
   "material": "PLA",
   "outside_mm": [
-    74,
+    76,
     132,
-    20.2
+    23.4
   ],
   "center_y": 7.0,
   "front_z": -8.4,
   "screen_ledge_z": -4.8,
   "carrier_front_z": -3.2,
   "pcb_seat_z": -0.8,
-  "front_seam_z": 1.2,
-  "rear_seam_z": 1.4,
-  "rear_inner_z": 9.8,
-  "rear_outer_z": 11.8,
+  "front_seam_z": -0.5,
+  "rear_seam_z": -0.3,
+  "rear_inner_z": 12.6,
+  "rear_outer_z": 15.0,
   "wall_mm": 2.4,
   "keys": {
     "centers_x": [
@@ -25,29 +25,28 @@
     ],
     "center_y": -42.5,
     "face_mm": [
-      9.2,
-      4.0
+      8,
+      2.8
     ],
-    "flange_mm": [
-      10.8,
-      6.0
-    ],
-    "side_clearance_mm": 0.3,
+    "side_clearance_mm": 0.9,
     "front_z": -8.4,
-    "flange_front_z": -4.92,
-    "flange_back_z": -4.12,
-    "tip_z": -3.46,
+    "tip_z": -3.6,
     "switch_front_z": -3.31,
-    "stop_z": -3.77,
-    "maximum_travel_mm": 0.35,
-    "free_play_mm": 0.15,
-    "nominal_switch_compression_mm": 0.2,
-    "leaf_mm": {
-      "width": 2,
-      "thickness": 0.6,
-      "free_length": 13,
-      "maximum_deflection": 0.35
-    }
+    "maximum_travel_mm": 0.53,
+    "free_play_mm": 0.29,
+    "nominal_switch_compression_mm": 0.24,
+    "rocker_centers_x": [
+      -22,
+      22
+    ],
+    "pivot_z": -4.2,
+    "pivot_radius_mm": 2,
+    "maximum_angle_deg": 5.5,
+    "rocker_bar_mm": [
+      21,
+      6,
+      2
+    ]
   },
   "screen": {
     "pocket_mm": [
@@ -56,10 +55,10 @@
     ],
     "front_pad_mm": 0.15,
     "rear_pad_mm": 0.35,
-    "retention": "padded rigid carrier and front ledge; rigid sliding T lugs close case, no clips"
+    "retention": "padded rigid carrier and front ledge; upright snap closure"
   },
-  "assembly": "Lay the padded screen in the bezel, then the one-piece carrier and PCB on locating pins. Rear pressure feet retain the PCB when the back snaps closed. Four keys are integral to the front; power uses a recessed finger/nail access slot.",
-  "scope": "PLA CAD prototype. Physical screen, cable, nut, button travel and printed fit need verification. No force, heat, fatigue or drop-test certification.",
+  "assembly": "Five sturdy printed parts: bezel, carrier, rear and two rigid rocker bars. No PLA button springs, small pins or cantilever PCB arms. Battery raised for support-free, full-depth PCB ribs.",
+  "scope": "PLA prototype: supports-disabled slicing and nominal geometry checks do not prove physical fit, latch force, fatigue or drop resistance.",
   "service_controls": {
     "S1": {
       "name": "reset",
@@ -74,23 +73,41 @@
   "printed_parts": [
     "front-bezel",
     "display-carrier",
-    "rear-shell"
+    "rear-shell",
+    "rocker-left",
+    "rocker-right"
   ],
   "outside_including_controls_mm": [
-    74,
+    76,
     132,
-    20.2
+    23.4
   ],
   "closure": {
-    "type": "four shallow snap catches",
-    "leaf_length_mm": 20,
-    "leaf_thickness_mm": 0.6,
-    "maximum_deflection_mm": 0.55,
-    "engagement_mm": 0.35,
-    "release": "four side access windows; occasional opening"
+    "type": "four broad upright snap tabs",
+    "leaf_length_mm": 15,
+    "leaf_thickness_mm": 1.4,
+    "leaf_width_mm": 12,
+    "maximum_deflection_mm": 0.45,
+    "engagement_mm": 0.25,
+    "release": "four broad side windows; occasional opening"
   },
   "references": [
     "https://learn.adafruit.com/case-for-feather-rp2040-dvi?view=all",
     "https://soldered.com/products/enclosure-for-inkplate-7spectra-black"
+  ],
+  "battery_offset_mm": [
+    7.25,
+    0,
+    2.8
+  ],
+  "battery_center_mm": [
+    1.25,
+    -8.5,
+    9.3
+  ],
+  "antenna_offset_mm": [
+    0,
+    7,
+    2.8
   ]
 }

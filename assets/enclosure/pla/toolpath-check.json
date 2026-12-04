@@ -2,198 +2,286 @@
   "status": "pass",
   "features": [
     {
-      "name": "key-leaf--27.5",
+      "name": "snap-beam--1--50",
       "box": [
-        16.7,
-        18.3,
-        44,
-        53,
-        2.3,
-        2.9
+        94.85,
+        96.15,
+        142,
+        152,
+        8.2,
+        9.8
       ],
-      "moves": 10
+      "moves": 27
     },
     {
-      "name": "key-plunger--27.5",
+      "name": "snap-hook--1--50",
       "box": [
-        16.2,
-        18.8,
-        39.2,
-        41.8,
-        4.7,
-        4.94
+        94.15,
+        94.85,
+        142,
+        152,
+        17.3,
+        17.900000000000002
       ],
       "moves": 6
     },
     {
-      "name": "key-leaf--16.5",
+      "name": "snap-beam--1-58",
       "box": [
-        27.7,
-        29.3,
+        94.85,
+        96.15,
+        34,
         44,
-        53,
-        2.3,
-        2.9
+        8.2,
+        9.8
       ],
-      "moves": 10
+      "moves": 27
     },
     {
-      "name": "key-plunger--16.5",
+      "name": "snap-hook--1-58",
       "box": [
-        27.2,
-        29.8,
-        39.2,
-        41.8,
-        4.7,
-        4.94
+        94.15,
+        94.85,
+        34,
+        44,
+        17.3,
+        17.900000000000002
       ],
       "moves": 6
     },
     {
-      "name": "key-leaf-16.5",
+      "name": "snap-beam-1--50",
       "box": [
-        60.7,
-        62.3,
-        44,
-        53,
-        2.3,
-        2.9
+        163.85,
+        165.15,
+        142,
+        152,
+        8.2,
+        9.8
       ],
-      "moves": 10
+      "moves": 27
     },
     {
-      "name": "key-plunger-16.5",
+      "name": "snap-hook-1--50",
       "box": [
-        60.2,
-        62.8,
-        39.2,
-        41.8,
-        4.7,
-        4.94
+        165.15,
+        165.85,
+        142,
+        152,
+        17.3,
+        17.900000000000002
       ],
       "moves": 6
     },
     {
-      "name": "key-leaf-27.5",
+      "name": "snap-beam-1-58",
       "box": [
-        71.7,
-        73.3,
+        163.85,
+        165.15,
+        34,
         44,
-        53,
-        2.3,
-        2.9
+        8.2,
+        9.8
       ],
-      "moves": 10
+      "moves": 27
     },
     {
-      "name": "key-plunger-27.5",
+      "name": "snap-hook-1-58",
       "box": [
-        71.2,
-        73.8,
-        39.2,
-        41.8,
-        4.7,
-        4.94
+        165.15,
+        165.85,
+        34,
+        44,
+        17.3,
+        17.900000000000002
       ],
       "moves": 6
     },
     {
-      "name": "case-snap--1-40",
+      "name": "PCB-pressure-foot-0",
       "box": [
-        95.56,
-        96.24000000000001,
-        35,
-        45,
-        9.2,
-        10.8
+        101.0,
+        105.0,
+        50.25,
+        54.25,
+        12.200000000000001,
+        13.4
       ],
-      "moves": 18
+      "moves": 190
     },
     {
-      "name": "case-snap--1-140",
+      "name": "PCB-pressure-foot-1",
       "box": [
-        95.56,
-        96.24000000000001,
-        135,
-        145,
-        9.2,
-        10.8
+        155.0,
+        159.0,
+        50.25,
+        54.25,
+        12.200000000000001,
+        13.4
       ],
-      "moves": 18
+      "moves": 183
     },
     {
-      "name": "case-snap-1-40",
+      "name": "PCB-pressure-foot-2",
       "box": [
-        163.76,
-        164.44,
-        35,
-        45,
-        9.2,
-        10.8
+        102.5,
+        106.5,
+        131.5,
+        135.5,
+        12.200000000000001,
+        13.4
       ],
-      "moves": 18
+      "moves": 187
     },
     {
-      "name": "case-snap-1-140",
+      "name": "PCB-pressure-foot-3",
       "box": [
-        163.76,
-        164.44,
-        135,
-        145,
-        9.2,
-        10.8
+        156.0,
+        160.0,
+        124.0,
+        128.0,
+        12.200000000000001,
+        13.4
       ],
-      "moves": 18
+      "moves": 193
     },
     {
-      "name": "PCB-pin-0",
+      "name": "PCB-edge-fence--1--40",
       "box": [
-        183.7,
-        186.3,
-        126.45,
-        129.05,
-        2.7,
-        3.6
+        179.2,
+        180.5,
+        42,
+        46,
+        3.3,
+        4.3
       ],
-      "moves": 54
+      "moves": 15
     },
     {
-      "name": "PCB-pin-1",
+      "name": "PCB-edge-fence--1-45.5",
       "box": [
-        237.7,
-        240.3,
-        126.45,
-        129.05,
-        2.7,
-        3.6
+        179.2,
+        180.5,
+        127.5,
+        131.5,
+        3.3,
+        4.3
       ],
-      "moves": 54
+      "moves": 15
     },
     {
-      "name": "PCB-pin-2",
+      "name": "PCB-edge-fence-1--40",
       "box": [
-        185.2,
-        187.8,
-        45.2,
-        47.8,
-        2.7,
-        3.6
+        243.5,
+        244.8,
+        42,
+        46,
+        3.3,
+        4.3
       ],
-      "moves": 61
+      "moves": 15
     },
     {
-      "name": "PCB-pin-3",
+      "name": "PCB-edge-fence-1-45.5",
       "box": [
-        238.7,
-        241.3,
-        52.7,
-        55.3,
-        2.7,
-        3.6
+        243.5,
+        244.8,
+        127.5,
+        131.5,
+        3.3,
+        4.3
       ],
-      "moves": 54
+      "moves": 15
+    },
+    {
+      "name": "rocker-pivot-60",
+      "box": [
+        58.2,
+        61.8,
+        187.1,
+        190.70000000000002,
+        2,
+        4
+      ],
+      "moves": 415
+    },
+    {
+      "name": "rocker-plunger-60--5.5",
+      "box": [
+        53.4,
+        55.6,
+        188.2,
+        188.8,
+        2.2,
+        3.8
+      ],
+      "moves": 29
+    },
+    {
+      "name": "rocker-plunger-60-5.5",
+      "box": [
+        64.4,
+        66.6,
+        188.2,
+        188.8,
+        2.2,
+        3.8
+      ],
+      "moves": 29
+    },
+    {
+      "name": "rocker-pivot-100",
+      "box": [
+        98.2,
+        101.8,
+        187.1,
+        190.70000000000002,
+        2,
+        4
+      ],
+      "moves": 415
+    },
+    {
+      "name": "rocker-plunger-100--5.5",
+      "box": [
+        93.4,
+        95.6,
+        188.2,
+        188.8,
+        2.2,
+        3.8
+      ],
+      "moves": 29
+    },
+    {
+      "name": "rocker-plunger-100-5.5",
+      "box": [
+        104.4,
+        106.6,
+        188.2,
+        188.8,
+        2.2,
+        3.8
+      ],
+      "moves": 29
     }
   ],
-  "support_extrusion_in_key_leaf_zones": 0,
-  "scope": "Actual model extrusion paths in the 16 functional feature zones; not a physical print test."
+  "model_moves": {
+    "front-bezel": 52050,
+    "display-carrier": 17402,
+    "rear-shell": 43931,
+    "rocker-left": 3894,
+    "rocker-right": 3885
+  },
+  "first_layer_moves": {
+    "front-bezel": 1482,
+    "display-carrier": 1163,
+    "rear-shell": 635,
+    "rocker-left": 67,
+    "rocker-right": 67
+  },
+  "support_extrusion_moves": 0,
+  "mesh_repairs": 0,
+  "project_sha256": "e6a11fd042cbd2819993694036a037a35e6bfb14be470b079d5c34bdc3cabca1",
+  "scope": "Actual extrusion in 22 functional zones and all five first layers, zero support toolpaths and no slicer floating-region warnings. Physical print performance remains untested."
 }

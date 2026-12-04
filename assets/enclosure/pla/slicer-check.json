@@ -12,23 +12,25 @@
     5
   ],
   "infill": "20% gyroid",
-  "supports": "normal automatic; remove before fitting locks",
+  "supports": "disabled",
   "parts": [
     "front-bezel",
+    "rocker-right",
     "display-carrier",
-    "rear-shell"
+    "rear-shell",
+    "rocker-left"
   ],
   "plate_count": 1,
   "return_code": 0,
   "warning": "",
-  "filament_g": 69.41,
-  "estimated_seconds": 8389,
+  "filament_g": 79.84,
+  "estimated_seconds": 9604,
   "gcode_summary": [
-    "; model printing time: 2h 13m 32s; total estimated time: 2h 19m 48s",
-    "; total layer number: 88",
-    "; total filament weight [g] : 69.41"
+    "; model printing time: 2h 33m 46s; total estimated time: 2h 40m 3s",
+    "; total layer number: 94",
+    "; total filament weight [g] : 79.84"
   ],
-  "project_sha256": "14ba2d13cf04479c2a8e43ce36a8093b241791b77da04b75d96073a68c0d1f00",
-  "geometry_plate_sha256": "cf6ad09ba98bb8f7c05a1ecc5e9853986e308649850af07954959b8669328c18",
+  "project_sha256": "e6a11fd042cbd2819993694036a037a35e6bfb14be470b079d5c34bdc3cabca1",
+  "geometry_plate_sha256": "ee9902932d376f9c2d889d2488c2b008409aac5b5e8e660027b3efc2df0a273a",
   "scope": "Actual A1 PLA slice and object/toolpath checks. No print has been physically tested; verify lock and screen fit before installing electronics."
 }

@@ -16,9 +16,9 @@ def resolve(name,chain=()):
 for kind,name in [('machine','Bambu Lab A1 0.4 nozzle'),('process','0.20mm Standard @BBL A1'),('filament','Generic PLA @BBL A1')]:
  d=resolve(name)
  if kind=='machine':d['curr_bed_type']='Textured PEI Plate'
- if kind=='process':d.update({'wall_loops':'4','top_shell_layers':'5','bottom_shell_layers':'5','sparse_infill_density':'20%','sparse_infill_pattern':'gyroid','enable_support':'1','bridge_no_support':'1','support_type':'normal(auto)','support_on_build_plate_only':'0','brim_type':'no_brim','print_sequence':'by layer'})
+ if kind=='process':d.update({'wall_loops':'4','top_shell_layers':'5','bottom_shell_layers':'5','sparse_infill_density':'20%','sparse_infill_pattern':'gyroid','enable_support':'0','bridge_no_support':'1','support_type':'normal(auto)','support_on_build_plate_only':'0','brim_type':'no_brim','print_sequence':'by layer'})
  (work/(kind+'.json')).write_text(json.dumps(d,indent=2)+'\n')
-version=subprocess.run([args.bambu,'--help'],capture_output=True,text=True,check=True).stdout.splitlines()[0].rstrip(':')
+version=subprocess.run([args.bambu,'--help'],cwd=work,capture_output=True,text=True,check=True).stdout.splitlines()[0].rstrip(':')
 project=OUT/'ESP32-Reader-PLA-A1-project.3mf'
 cmd=[args.bambu,'--debug','2','--load-settings',str(work/'machine.json')+';'+str(work/'process.json'),'--load-filaments',str(work/'filament.json'),'--arrange','0','--orient','0','--ensure-on-bed','--slice','0','--export-3mf',str(project),str(OUT/'ESP32-Reader-PLA-A1.3mf')]
 with (work/'slicer.log').open('w') as log:subprocess.run(cmd,cwd=work,stdout=log,stderr=subprocess.STDOUT,check=True)
@@ -27,16 +27,18 @@ with zipfile.ZipFile(project) as z:
  config=json.loads(z.read('Metadata/project_settings.config'));gcode=z.read('Metadata/plate_1.gcode').decode()
  assert config['printer_model']=='Bambu Lab A1' and config['filament_type']==['PLA']
  assert config['nozzle_diameter']==['0.4'] and config['wall_loops']=='4'
+ assert config['enable_support']=='0','Support setting changed'
  import xml.etree.ElementTree as ET
  objects=ET.fromstring(z.read('Metadata/model_settings.config')).findall('object')
- assert len(objects)==3, len(objects)
+ assert len(objects)==5, len(objects)
  names=[next(e.attrib['value'] for e in o.findall('metadata') if e.attrib['key']=='name') for o in objects]
- assert len(set(names))==3,names
+ assert len(set(names))==5,names
  assert len(re.findall(r'^G1 .*E[0-9]',gcode,re.M))>1000,'No extrusion paths'
  lines=[l for l in gcode.splitlines() if any(w in l for w in ['total estimated time','total filament weight','total layer number'])]
  plate=result['sliced_plates'][0]
+ assert not plate.get('warning_message'),plate.get('warning_message')
  report={'status':'pass','slicer':version,'printer':config['printer_model'],'nozzle_mm':.4,'filament':'Generic PLA','bed':config['curr_bed_type'],
- 'layer_mm':float(config['layer_height']),'walls':4,'top_bottom_layers':[5,5],'infill':'20% gyroid','supports':'normal automatic; remove before fitting locks',
+ 'layer_mm':float(config['layer_height']),'walls':4,'top_bottom_layers':[5,5],'infill':'20% gyroid','supports':'disabled',
  'parts':names,'plate_count':1,'return_code':result['return_code'],'warning':plate.get('warning_message',''),
  'filament_g':round(plate['filaments'][0]['total_used_g'],2),'estimated_seconds':round(plate['total_predication']),
  'gcode_summary':lines,'project_sha256':hashlib.sha256(project.read_bytes()).hexdigest(),

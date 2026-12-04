@@ -1,17 +1,22 @@
 {
-  "revision": "K-PLA-THREE-PIECE",
+  "revision": "L-PLA-SUPPORT-FREE",
   "status": "pass",
-  "checks": 401,
+  "checks": 349,
   "maximum_overlap_mm3": 0.0,
-  "printed_parts": 3,
-  "navigation_free_play_mm": 0.15,
-  "navigation_hard_stop_mm": 0.35,
-  "nominal_switch_compression_mm": 0.2,
-  "snap_engagement_mm": 0.35,
-  "snap_release_deflection_mm": 0.55,
-  "snap_count": 4,
-  "estimated_key_leaf_surface_strain_percent": 0.1864,
-  "estimated_snap_leaf_surface_strain_percent": 0.1237,
-  "strain_basis": "Simple small-deflection rectangular cantilever equation, epsilon=1.5*t*deflection/L^2. This is a sizing estimate, not FEA, yield/fatigue evidence or a guarantee for a particular PLA.",
-  "scope": "Rigid CAD clearances and assumed deformation envelopes. Printed fit, button return, clip forces, pad compression and fatigue require a physical prototype."
+  "printed_parts": 5,
+  "rocker_angle_range_deg": [
+    -5.5,
+    5.5
+  ],
+  "rocker_samples_each": 23,
+  "snap_minimum_thickness_mm": 1.4,
+  "snap_width_mm": 12,
+  "snap_retraction_envelope_mm": 0.45,
+  "blocked_opening_overlaps_mm3": [
+    1.0954803796408046,
+    1.0499687500003152,
+    1.0954803796409707,
+    1.0499687500004815
+  ],
+  "scope": "Nominal rigid geometry and assumed snap retraction envelopes, not force, fatigue or physical fit certification."
 }

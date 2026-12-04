@@ -134,13 +134,16 @@ paths = [ROOT / "assets/enclosure/stl" / (name + ".stl") for name in
          ["front-chassis", "rear-cover", "battery-envelope-DO-NOT-PRINT"]]
 if '--pla' in sys.argv:
     paths = [ROOT / 'assets/enclosure/pla/stl' / (name+'.stl') for name in
-             ['front-bezel', 'display-carrier', 'rear-shell']]
+             ['front-bezel', 'display-carrier', 'rear-shell', 'rocker-left', 'rocker-right']]
     paths.append(ROOT / 'assets/enclosure/stl/battery-envelope-DO-NOT-PRINT.stl')
 for path in paths:
     name = path.stem
     bpy.ops.wm.stl_import(filepath=str(path))
     obj = bpy.context.object
     obj.name = name
+    if '--pla' in sys.argv and name == 'battery-envelope-DO-NOT-PRINT':
+        design=json.loads((ROOT/'assets/enclosure/pla/design.json').read_text())
+        obj.location += Vector(design['battery_offset_mm'])
     obstacles.append(obj)
 
 before = set(bpy.data.objects)

@@ -118,7 +118,8 @@ const renderChip = (spec: ChipSpec) => {
 			<TPS63021DSJR key={spec.name} {...importedCommon} noConnect={["pin14"]} />
 		);
 	if (spec.name === "S1" || spec.name === "S2")
-		return <EVQP7C01P key={spec.name} {...importedCommon} />;
+		// Side actuators intentionally project through the left enclosure openings.
+		return <EVQP7C01P key={spec.name} {...importedCommon} allowOffBoard />;
 	if (["SW2", "SW3", "SW4", "SW6"].includes(spec.name))
 		return (
 			<SKRPACE010
@@ -128,7 +129,8 @@ const renderChip = (spec: ChipSpec) => {
 			/>
 		);
 	if (spec.name === "SW7")
-		return <MSK12C02_HB key={spec.name} {...importedCommon} />;
+		// The power actuator intentionally projects beyond the right PCB edge.
+		return <MSK12C02_HB key={spec.name} {...importedCommon} allowOffBoard />;
 
 	const common = {
 		name: spec.name,
@@ -152,6 +154,7 @@ const renderChip = (spec: ChipSpec) => {
 	if (spec.name === "J1")
 		return (
 			<TYPE_C_31_M_12
+				allowOffBoard // USB mating shell intentionally overhangs the PCB edge.
 				key={spec.name}
 				{...importedCommon}
 				noConnect={["SBU1", "SBU2"]}

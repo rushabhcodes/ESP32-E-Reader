@@ -10,6 +10,8 @@ const circuitFile = path.resolve(process.argv[2] ?? path.join(root, "dist/index/
 const base = process.argv[3];
 const circuit = JSON.parse(await readFile(circuitFile, "utf8"));
 const paths = new Set();
+const pla = JSON.parse(await readFile(path.join(root, "assets/enclosure/pla/downloads.json"), "utf8"));
+for (const name of pla.files) paths.add("assets/enclosure/pla/" + name);
 for (const cad of circuit.filter((item) => item.type === "cad_component")) {
 	for (const key of ["model_obj_url", "model_step_url", "model_glb_url"]) {
 		if (!cad[key]) continue;

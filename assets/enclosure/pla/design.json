@@ -1,0 +1,113 @@
+{
+  "revision": "L-PLA-SUPPORT-FREE",
+  "material": "PLA",
+  "outside_mm": [
+    76,
+    132,
+    23.4
+  ],
+  "center_y": 7.0,
+  "front_z": -8.4,
+  "screen_ledge_z": -4.8,
+  "carrier_front_z": -3.2,
+  "pcb_seat_z": -0.8,
+  "front_seam_z": -0.5,
+  "rear_seam_z": -0.3,
+  "rear_inner_z": 12.6,
+  "rear_outer_z": 15.0,
+  "wall_mm": 2.4,
+  "keys": {
+    "centers_x": [
+      -27.5,
+      -16.5,
+      16.5,
+      27.5
+    ],
+    "center_y": -42.5,
+    "face_mm": [
+      8,
+      2.8
+    ],
+    "side_clearance_mm": 0.9,
+    "front_z": -8.4,
+    "tip_z": -3.6,
+    "switch_front_z": -3.31,
+    "maximum_travel_mm": 0.53,
+    "free_play_mm": 0.29,
+    "nominal_switch_compression_mm": 0.24,
+    "rocker_centers_x": [
+      -22,
+      22
+    ],
+    "pivot_z": -4.2,
+    "pivot_radius_mm": 2,
+    "maximum_angle_deg": 5.5,
+    "rocker_bar_mm": [
+      21,
+      6,
+      2
+    ]
+  },
+  "screen": {
+    "pocket_mm": [
+      56.9,
+      97.3
+    ],
+    "front_pad_mm": 0.15,
+    "rear_pad_mm": 0.35,
+    "retention": "padded rigid carrier and front ledge; upright snap closure"
+  },
+  "assembly": "Five sturdy printed parts: bezel, carrier, rear and two rigid rocker bars. No PLA button springs, small pins or cantilever PCB arms. Battery raised for support-free, full-depth PCB ribs.",
+  "scope": "PLA prototype: supports-disabled slicing and nominal geometry checks do not prove physical fit, latch force, fatigue or drop resistance.",
+  "service_controls": {
+    "S1": {
+      "name": "reset",
+      "center_y": -31.007
+    },
+    "S2": {
+      "name": "wake",
+      "center_y": 23.073
+    },
+    "access": "Angled left-side channels for a 1.0 mm nonconductive service probe; the battery prevents a direct rear plunger."
+  },
+  "printed_parts": [
+    "front-bezel",
+    "display-carrier",
+    "rear-shell",
+    "rocker-left",
+    "rocker-right"
+  ],
+  "outside_including_controls_mm": [
+    76,
+    132,
+    23.4
+  ],
+  "closure": {
+    "type": "four broad upright snap tabs",
+    "leaf_length_mm": 15,
+    "leaf_thickness_mm": 1.4,
+    "leaf_width_mm": 12,
+    "maximum_deflection_mm": 0.45,
+    "engagement_mm": 0.25,
+    "release": "four broad side windows; occasional opening"
+  },
+  "references": [
+    "https://learn.adafruit.com/case-for-feather-rp2040-dvi?view=all",
+    "https://soldered.com/products/enclosure-for-inkplate-7spectra-black"
+  ],
+  "battery_offset_mm": [
+    7.25,
+    0,
+    2.8
+  ],
+  "battery_center_mm": [
+    1.25,
+    -8.5,
+    9.3
+  ],
+  "antenna_offset_mm": [
+    0,
+    7,
+    2.8
+  ]
+}

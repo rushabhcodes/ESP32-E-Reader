@@ -112,7 +112,7 @@ NS = "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"
 ET.register_namespace("", NS)
 def tag(name):return "{"+NS+"}"+name
 model = ET.Element(tag("model"), unit="millimeter", **{"xml:lang": "en-US"})
-ET.SubElement(model, tag("metadata"), name="Title").text = "ESP32 Reader Rev. L — robust snap-fit PLA enclosure"
+ET.SubElement(model, tag("metadata"), name="Title").text = "ESP32 Reader " + SPEC['revision'] + " — snap-fit PLA enclosure"
 ET.SubElement(model, tag("metadata"), name="Description").text = "Five sturdy parts, oriented for a 256 mm Bambu A1 plate. PLA / 0.4 mm nozzle / 0.2 mm layers. See PRINTING.md for hardware and assembly."
 resources, build = ET.SubElement(model, tag("resources")), ET.SubElement(model, tag("build"))
 positions = {"front-bezel": (45,90), "rear-shell": (130,90), "display-carrier": (212,90), "rocker-left": (60,190), "rocker-right": (100,190)}

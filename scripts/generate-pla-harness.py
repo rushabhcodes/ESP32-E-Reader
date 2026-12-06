@@ -71,8 +71,11 @@ def wire(name, points, mat):
 
 OUT=ROOT/'assets/enclosure/pla'
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
-SPEC['leads']['positiveWaypoints']=[[.45,25.6,9.3],[.45,30,10.6],[31.5,30,10.6],[31.5,-17,10.6],[25.025,-17,4.1625],[25.025,-13.625,4.1625]]
-SPEC['leads']['negativeWaypoints']=[[2.05,25.6,9.3],[2.05,28,7.8],[29.8,28,7.8],[29.8,-19,7.8],[27.025,-19,4.1625],[27.025,-13.625,4.1625]]
+design=json.loads((OUT/'design.json').read_text());bx,by,bz=design['battery_center_mm'];inner=design['rear_inner_z']
+# Route inside the upper right PCB foot and outside the battery guide, with
+# separate heights for the insulated wires. BT1 and the plug stay fixed.
+SPEC['leads']['positiveWaypoints']=[[bx-.8,by+34.1,bz],[bx-.8,by+38.5,inner-1.7],[24.1,by+38.5,inner-1.7],[24.1,-17,inner-1.7],[25.025,-17,4.1625],[25.025,-13.625,4.1625]]
+SPEC['leads']['negativeWaypoints']=[[bx+.8,by+34.1,bz],[bx+.8,by+37.3,inner-3.3],[24.1,by+37.3,inner-3.3],[24.1,-21,inner-3.3],[27.025,-21,4.1625],[27.025,-13.625,4.1625]]
 lengths={};paths={};objects=[]
 for key,mat in [('positive',red),('negative',black)]:
     points=rounded_path(SPEC['leads'][key+'Waypoints'],2.)

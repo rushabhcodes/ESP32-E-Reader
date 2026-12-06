@@ -44,11 +44,11 @@ export default function ESP32EReader() {
 			/>
 			<assembly.cadassembly
 				name="battery_liner"
-				cadModel={{ glbUrl: batteryLinerUrl, modelUnitToMmScale: 1, positionOffset:{x:design.battery_offset_mm[0],y:0,z:design.battery_offset_mm[2]} }}
+				cadModel={{ glbUrl: batteryLinerUrl, modelUnitToMmScale: 1, positionOffset:{x:design.battery_offset_mm[0],y:design.battery_offset_mm[1],z:design.battery_offset_mm[2]} }}
 			/>
 			<assembly.cadassembly
 				name="battery_adhesive"
-				cadModel={{ glbUrl: batteryAdhesiveUrl, modelUnitToMmScale: 1, positionOffset:{x:design.battery_offset_mm[0],y:0,z:design.battery_offset_mm[2]} }}
+				cadModel={{ glbUrl: batteryAdhesiveUrl, modelUnitToMmScale: 1, positionOffset:{x:design.battery_offset_mm[0],y:design.battery_offset_mm[1],z:design.battery_offset_mm[2]} }}
 			/>
 
 			<assembly.cadassembly

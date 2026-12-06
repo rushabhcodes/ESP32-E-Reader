@@ -1,4 +1,4 @@
-"""Rev. L PLA case: upright broad snaps, solid rockers and supported PCB ribs."""
+"""Slim PLA case: broad snaps, solid rockers and supported PCB ribs."""
 from pathlib import Path
 import json,math
 import cadquery as cq
@@ -18,9 +18,10 @@ def between(a,b,d):
  v=cq.Vector(*b)-cq.Vector(*a);return cq.Solid.makeCylinder(d/2,v.Length,cq.Vector(*a),v.normalized())
 def frame(w,h,iw,ih,lo,hi,y=15.31,iy=18.22):return rect(w,h,lo,hi,y=y,r=1.2).cut(rect(iw,ih,lo-.1,hi+.1,y=iy,r=.8)).clean()
 def xz(profile,y,width):return cq.Workplane('XZ').polyline(profile).close().extrude(width).val().translate((0,y+width/2,0))
-W,H,_=SPEC['outside_mm'];Y=7.;front_z=-8.4;carrier_z=-3.2;seat_z=-.8;rear_z=15.;inner_z=12.6
+W,H,_=SPEC['outside_mm'];Y=SPEC['center_y'];front_z=SPEC['front_z'];carrier_z=SPEC['carrier_front_z'];seat_z=SPEC['pcb_seat_z'];rear_z=SPEC['rear_outer_z'];inner_z=SPEC['rear_inner_z'];wall=SPEC['wall_mm']
+bx,by,bz=SPEC['battery_center_mm'];battery_bottom=bz-2.8
 key_x=SPEC['keys']['centers_x'];rockers={}
-front=rect(W,H,front_z,-.5,y=Y,r=6).cut(rect(W-4.8,H-4.8,carrier_z,-.4,y=Y,r=3.6))
+front=rect(W,H,front_z,-.5,y=Y,r=6).cut(rect(W-2*wall,H-2*wall,carrier_z,-.4,y=Y,r=6-wall))
 front=front.cut(rect(52.8,87.2,front_z-.1,1.3,y=18.22,r=1.8)).cut(rect(56.9,97.3,-4.8,1.3,y=15.31,r=1.3))
 front=front.cut(rect(24.4,24,-3.95,1.4,0,-43))
 for mid,name in [(-22,'rocker-left'),(22,'rocker-right')]:
@@ -34,7 +35,7 @@ for mid,name in [(-22,'rocker-left'),(22,'rocker-right')]:
   bar=fuse(bar,cap,cq.Solid.makeCone(1.8,1.1,.6,cq.Vector(x,-42.5,-4.2)))
  bar=fuse(bar,between((mid,-45.5,-4.2),(mid,-39.5,-4.2),4))
  rockers[name]=bar
-carrier=rect(65.6,124,carrier_z,seat_z,y=6,r=3)
+carrier=rect(65.6,SPEC['carrier_height_mm'],carrier_z,seat_z,y=SPEC['carrier_center_y'],r=3)
 carrier=carrier.cut(rect(54.3,92.1,carrier_z-.1,seat_z+.1,y=16.25,r=.7)).cut(rect(24.4,27,carrier_z-.1,seat_z+.1,0,-43)).cut(rect(37.5,6,carrier_z-.1,seat_z+.1,10.75,-49))
 for m in MOUNTS:carrier=fuse(carrier,circle(7,carrier_z,seat_z,m['x'],m['y']))
 carrier=carrier.cut(rect(1.1,1.2,carrier_z-.1,seat_z+.1,27.24,-4.025))
@@ -47,10 +48,10 @@ for side in [-1,1]:
  for y in [-40,45.5]:carrier=fuse(carrier,rect(1.3,6,-.85,1.4,side*32.15,y,.2))
  carrier=fuse(carrier,rect(4.3,2,-.85,1.4,side*30.65,49.3,.2))
 carrier=fuse(carrier,rect(6,2,-.85,1.4,-23,-48.3,.2))
-rear=rect(W,H,-.3,rear_z,y=Y,r=6).cut(rect(W-4.8,H-4.8,-.4,inner_z,y=Y,r=3.6))
+rear=rect(W,H,-.3,rear_z,y=Y,r=6).cut(rect(W-2*wall,H-2*wall,-.4,inner_z,y=Y,r=6-wall))
 # Thick, straight hard-stop columns are all continuous with the rear floor.
-for x in [-23,23]:
- for y in [-54,66]:rear=fuse(rear,rect(6,4,seat_z,inner_z+.05,x,y,.8))
+for x in SPEC['hard_stop_centers_x_mm']:
+ for y,depth in zip(SPEC['hard_stop_centers_y_mm'],SPEC['hard_stop_depths_mm']):rear=fuse(rear,rect(6,depth,seat_z,inner_z+.05,x,y,.8))
 # Supported outboard ribs and short chamfered pressure feet. No hanging arms.
 for m in MOUNTS:
  x,y=m['x'],m['y'];side=1 if x>0 else -1
@@ -58,17 +59,21 @@ for m in MOUNTS:
  neck=circle(3.2,3.2,inner_z+.05,x,y)
  transition=cq.Solid.makeCone(2.2,1.6,.8,cq.Vector(x,y,3.2))
  rear=fuse(rear,rib,neck,transition,circle(4.4,1.1,3.21,x,y))
-for x in [-24.75,27.25]:rear=fuse(rear,rect(1.6,70.4,6.1,inner_z+.05,x,-8.5,.3))
-rear=fuse(rear,rect(50.2,1.6,6.1,inner_z+.05,1.25,-43.9,.3))
-# Right wire guide opens around the lead return; the housing plug remains at BT1.
-rear=rear.cut(rect(2.0,9,6.0,inner_z+.1,27.25,-17.5))
+guide_gap=SPEC['battery_guide_clearance_mm']
+for x in [bx-(24.6+guide_gap+.8),bx+(24.6+guide_gap+.8)]:rear=fuse(rear,rect(1.6,70.2,battery_bottom-.4,inner_z+.05,x,by,.3))
+rear=fuse(rear,rect(50.2,1.6,battery_bottom-.4,inner_z+.05,bx,by-(34.4+guide_gap+.8),.3))
+# The right-side wire return now clears the battery guide without a cutout.
 snaps={};snap_hooks={}
 for side in [-1,1]:
- for i,y in enumerate([-50.,58.]):
+ for i,y in enumerate(SPEC['closure']['centers_y_mm']):
+  # Keep the receiver land at its proven location while thinning the rest
+  # of the shell. Moving that land outward would remove the hook's bite.
+  receiver=rect(2.4,15,carrier_z,-.5,side*(W/2-1.2),y,.2)
+  front=fuse(front,receiver.intersect(rect(W,H,carrier_z,-.5,y=Y,r=6)))
   # Vertical tabs start on the rear floor; the hook grows outward at <45°.
-  beam=rect(1.4,12,-3.2,10.65,side*34.5,y,.25)
-  wa=cq.Workplane('XY').center(side*34.5,y).rect(1.4,12).wire().val().translate((0,0,10.6))
-  wb=cq.Workplane('XY').center(side*34.5,y).rect(2.2,14).wire().val().translate((0,0,12.65))
+  beam=rect(1.4,12,-3.2,inner_z-1.95,side*34.5,y,.25)
+  wa=cq.Workplane('XY').center(side*34.5,y).rect(1.4,12).wire().val().translate((0,0,inner_z-2.0))
+  wb=cq.Workplane('XY').center(side*34.5,y).rect(2.2,14).wire().val().translate((0,0,inner_z+.05))
   root=cq.Solid.makeLoft([wa,wb])
   hook=xz([(side*x,z) for x,z in [(33.8,-3.8),(35.1,-3.8),(35.85,-2.8),(35.85,-2.4),(35.1,-1.6),(33.8,-1.6)]],y,12)
   snaps[f'snap-{side}-{i}']=fuse(beam,root,hook)
@@ -96,6 +101,6 @@ for name,shape in gauges.items():
  cq.exporters.export(shape,str(OUT/'step'/(name+'-DO-NOT-PRINT.step')))
  cq.exporters.export(shape,str(OUT/'stl'/(name+'-DO-NOT-PRINT.stl')),tolerance=.025,angularTolerance=.08)
 cq.exporters.export(cq.Compound.makeCompound(list(pads.values())),str(OUT/'stl/screen-padding-DO-NOT-PRINT.stl'),tolerance=.025,angularTolerance=.08)
-assembly=cq.Assembly(name='ESP32-Reader-Rev-L-PLA')
+assembly=cq.Assembly(name='ESP32-Reader-'+SPEC['revision'])
 for n,s in {**parts,**pads}.items():assembly.add(s,name=n)
 assembly.save(str(OUT/'enclosure-assembly.step'));(OUT/'geometry-check.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

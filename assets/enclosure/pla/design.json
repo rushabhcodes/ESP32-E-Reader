@@ -1,21 +1,21 @@
 {
-  "revision": "L-PLA-SUPPORT-FREE",
+  "revision": "M-PLA-SLIM",
   "material": "PLA",
   "outside_mm": [
     76,
-    132,
-    23.4
+    125,
+    21.3
   ],
-  "center_y": 7.0,
+  "center_y": 5.5,
   "front_z": -8.4,
   "screen_ledge_z": -4.8,
   "carrier_front_z": -3.2,
   "pcb_seat_z": -0.8,
   "front_seam_z": -0.5,
   "rear_seam_z": -0.3,
-  "rear_inner_z": 12.6,
-  "rear_outer_z": 15.0,
-  "wall_mm": 2.4,
+  "rear_inner_z": 10.9,
+  "rear_outer_z": 12.9,
+  "wall_mm": 2.0,
   "keys": {
     "centers_x": [
       -27.5,
@@ -57,7 +57,7 @@
     "rear_pad_mm": 0.35,
     "retention": "padded rigid carrier and front ledge; upright snap closure"
   },
-  "assembly": "Five sturdy printed parts: bezel, carrier, rear and two rigid rocker bars. No PLA button springs, small pins or cantilever PCB arms. Battery raised for support-free, full-depth PCB ribs.",
+  "assembly": "Five printed parts with 2.0 mm shell walls, broad supported snaps and rigid rocker bars. The battery is shifted left and upward in plan and lowered 1.7 mm to reduce overall depth.",
   "scope": "PLA prototype: supports-disabled slicing and nominal geometry checks do not prove physical fit, latch force, fatigue or drop resistance.",
   "service_controls": {
     "S1": {
@@ -79,35 +79,58 @@
   ],
   "outside_including_controls_mm": [
     76,
-    132,
-    23.4
+    125,
+    21.3
   ],
   "closure": {
     "type": "four broad upright snap tabs",
-    "leaf_length_mm": 15,
+    "leaf_length_mm": 13.3,
     "leaf_thickness_mm": 1.4,
     "leaf_width_mm": 12,
     "maximum_deflection_mm": 0.45,
     "engagement_mm": 0.25,
-    "release": "four broad side windows; occasional opening"
+    "release": "four broad side windows; occasional opening",
+    "receiver_wall_mm": 2.4,
+    "centers_y_mm": [
+      -45,
+      58
+    ]
   },
   "references": [
     "https://learn.adafruit.com/case-for-feather-rp2040-dvi?view=all",
-    "https://soldered.com/products/enclosure-for-inkplate-7spectra-black"
+    "https://soldered.com/products/enclosure-for-inkplate-7spectra-black",
+    "https://www.hubs.com/knowledge-base/enclosure-design-3d-printing-step-step-guide/",
+    "https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135",
+    "https://www.hubs.com/knowledge-base/how-design-snap-fit-joints-3d-printing/"
   ],
   "battery_offset_mm": [
-    7.25,
-    0,
-    2.8
+    2.2,
+    16,
+    1.1
   ],
   "battery_center_mm": [
-    1.25,
-    -8.5,
-    9.3
+    -3.8,
+    7.5,
+    7.6
   ],
   "antenna_offset_mm": [
     0,
     7,
-    2.8
+    1.1
+  ],
+  "battery_guide_clearance_mm": 0.5,
+  "carrier_height_mm": 119.5,
+  "carrier_center_y": 5.25,
+  "hard_stop_centers_x_mm": [
+    -23,
+    23
+  ],
+  "hard_stop_centers_y_mm": [
+    -52.9,
+    63
+  ],
+  "hard_stop_depths_mm": [
+    3.2,
+    4.0
   ]
 }

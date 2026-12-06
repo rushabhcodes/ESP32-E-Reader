@@ -1,29 +1,29 @@
 {
-  "revision": "L-PLA-SUPPORT-FREE",
+  "revision": "M-PLA-SLIM",
   "parts": {
     "front-bezel": {
       "watertight": true,
       "consistent_winding": true,
       "components": 1,
       "degenerate_triangles": 0,
-      "triangles": 8784,
-      "volume_mm3": 26791.0551,
-      "cad_volume_error_percent": 0.00068,
+      "triangles": 9888,
+      "volume_mm3": 23604.6441,
+      "cad_volume_error_percent": 0.00076,
       "bounds_mm": [
         [
           -38.0,
           38.0
         ],
         [
-          -66.0,
-          66.0
+          -62.5,
+          62.5
         ],
         [
           0.0,
           7.9
         ]
       ],
-      "sha256": "f4787880b4726ec42245fd7d8c8f4f591e0887b6709162f8d6e5cb02ed98f78d"
+      "sha256": "4ceac8b504732f639212ea0d6cdb15ffe80e84ce63ce64b198051d4a10086346"
     },
     "display-carrier": {
       "watertight": true,
@@ -31,47 +31,47 @@
       "components": 1,
       "degenerate_triangles": 0,
       "triangles": 8894,
-      "volume_mm3": 5640.8283,
-      "cad_volume_error_percent": 0.00056,
+      "volume_mm3": 5020.1883,
+      "cad_volume_error_percent": 0.00063,
       "bounds_mm": [
         [
           -32.799999,
           32.799999
         ],
         [
-          -62.0,
-          62.0
+          -59.75,
+          59.75
         ],
         [
           0.0,
           4.6
         ]
       ],
-      "sha256": "c9de676f4dd8807e40f4bbc16aaad44b1821764ca804e196f6464237e4c7e393"
+      "sha256": "e501bcf42031d85e865f3b26b4c0f5f0fd12813da98db3630f2dbb2e20c9ea01"
     },
     "rear-shell": {
       "watertight": true,
       "consistent_winding": true,
       "components": 1,
       "degenerate_triangles": 0,
-      "triangles": 19180,
-      "volume_mm3": 41321.2864,
-      "cad_volume_error_percent": 0.00092,
+      "triangles": 20274,
+      "volume_mm3": 32259.5073,
+      "cad_volume_error_percent": 0.00097,
       "bounds_mm": [
         [
           -38.0,
           38.0
         ],
         [
-          -66.0,
-          66.0
+          -62.5,
+          62.5
         ],
         [
           0.0,
-          18.799999
+          16.700001
         ]
       ],
-      "sha256": "85600d0cb10ed7fdf28fc572da7e8218eedf262c0645e6883532da91bd67cc5f"
+      "sha256": "0c8edb127f14327da00c1b858c9ab44411c13f81b5f9b00c9993e29bac14541a"
     },
     "rocker-left": {
       "watertight": true,
@@ -95,7 +95,7 @@
           6.0
         ]
       ],
-      "sha256": "b362bc407bcc030ab5ad5726712fc4603ed9c9975323733e45d20e429a823819"
+      "sha256": "fabc0bbee1e4f9155c5846d7fd954b7d7eded7becdac84bb2494c5b04b291e8c"
     },
     "rocker-right": {
       "watertight": true,
@@ -119,7 +119,7 @@
           6.0
         ]
       ],
-      "sha256": "cb066a3145ac200111eb9f370e7ea516b642147ca33964520c34a9579e9e4f39"
+      "sha256": "843d3497aae35a9d42a969e4f71dca5b0d8e3b6e91d822957ce5eab108cf2001"
     }
   },
   "scope": "Mesh topology, nominal dimensions and file consistency; physical printed performance untested.",

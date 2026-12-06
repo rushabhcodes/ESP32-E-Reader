@@ -1,6 +1,6 @@
 {
   "status": "pass",
-  "slicer": "BambuStudio-02.09.02.62",
+  "slicer": "BambuStudio 02.08.02.61",
   "printer": "Bambu Lab A1",
   "nozzle_mm": 0.4,
   "filament": "Generic PLA",
@@ -15,22 +15,22 @@
   "supports": "disabled",
   "parts": [
     "front-bezel",
-    "rocker-right",
     "display-carrier",
-    "rear-shell",
-    "rocker-left"
+    "rocker-left",
+    "rocker-right",
+    "rear-shell"
   ],
   "plate_count": 1,
   "return_code": 0,
   "warning": "",
-  "filament_g": 79.84,
-  "estimated_seconds": 9604,
+  "filament_g": 68.08,
+  "estimated_seconds": 8257,
   "gcode_summary": [
-    "; model printing time: 2h 33m 46s; total estimated time: 2h 40m 3s",
-    "; total layer number: 94",
-    "; total filament weight [g] : 79.84"
+    "; model printing time: 2h 11m 20s; total estimated time: 2h 17m 37s",
+    "; total layer number: 84",
+    "; total filament weight [g] : 68.08"
   ],
-  "project_sha256": "e6a11fd042cbd2819993694036a037a35e6bfb14be470b079d5c34bdc3cabca1",
-  "geometry_plate_sha256": "ee9902932d376f9c2d889d2488c2b008409aac5b5e8e660027b3efc2df0a273a",
+  "project_sha256": "9c21c72fbbcb594610ecb8031493cc8c81048f6773fb29d9e9cf51adb6acb727",
+  "geometry_plate_sha256": "a8c0f612f75e6045502299bf06ce92e9f9181983a9a432514606e7b81db61a92",
   "scope": "Actual A1 PLA slice and object/toolpath checks. No print has been physically tested; verify lock and screen fit before installing electronics."
 }

@@ -1,17 +1,17 @@
 {
-  "revision": "L-PLA-SUPPORT-FREE",
+  "revision": "M-PLA-SLIM",
   "parts": {
     "front-bezel": {
       "solids": 1,
-      "volume_mm3": 26791.237,
+      "volume_mm3": 23604.823,
       "bounds_mm": [
         [
           -38.0,
           38.0
         ],
         [
-          -59.0,
-          73.0
+          -57.0,
+          68.0
         ],
         [
           -8.4,
@@ -21,15 +21,15 @@
     },
     "display-carrier": {
       "solids": 1,
-      "volume_mm3": 5640.86,
+      "volume_mm3": 5020.22,
       "bounds_mm": [
         [
           -32.8,
           32.8
         ],
         [
-          -56.0,
-          68.0
+          -54.5,
+          65.0
         ],
         [
           -3.2,
@@ -39,19 +39,19 @@
     },
     "rear-shell": {
       "solids": 1,
-      "volume_mm3": 41321.666,
+      "volume_mm3": 32259.82,
       "bounds_mm": [
         [
           -38.0,
           38.0
         ],
         [
-          -59.0,
-          73.0
+          -57.0,
+          68.0
         ],
         [
           -3.8,
-          15.0
+          12.9
         ]
       ]
     },

@@ -93,12 +93,20 @@ for m in mounts:
     bpy.ops.object.modifier_apply(modifier=mod.name);bpy.data.objects.remove(cutter,do_unlink=True)
 electronics=[native[name] for name in sorted(refs & set(native))]+[pcb]
 supplies=[native[name] for name in ('EPD1','battery_pack','battery_leads','battery_plug','battery_liner','battery_adhesive','wifi_antenna_envelope')]
+envelope=[(-spec['outside_mm'][0]/2,spec['outside_mm'][0]/2),
+          (spec['center_y']-spec['outside_mm'][1]/2,spec['center_y']+spec['outside_mm'][1]/2),
+          (spec['front_z'],spec['rear_outer_z'])]
+for item in supplies:
+    if any(low<limit[0]-1e-3 or high>limit[1]+1e-3 for (low,high),limit in zip(bounds(item),envelope)):
+        failures.append({'component':item.name,'reason':'Outside enclosure bounds','bounds_mm':bounds(item)})
 for part in printed:
     for item in electronics+supplies:clear(part,item)
 
 # The relocated battery insulation and pack must also clear the populated PCB.
-for name in ('battery_pack','battery_liner','battery_adhesive','wifi_antenna_envelope'):
+for name in ('battery_pack','battery_liner','battery_adhesive','wifi_antenna_envelope','battery_leads'):
     for item in electronics:clear(native[name],item)
+clear(native['battery_pack'],native['wifi_antenna_envelope'])
+clear(native['battery_liner'],native['wifi_antenna_envelope'])
 
 # A 1 mm nonconductive service probe approaches each top actuator at 26.6°.
 # Stop at the switch top, before compression; the last contact is intentional.
@@ -110,7 +118,7 @@ for y in (-31.007,23.073):
     for item in printed[:3]+[pcb]+supplies[1:]:clear(probe,item)
     bpy.data.objects.remove(probe,do_unlink=True)
 
-report={'status':'fail' if failures else 'pass','tested_pairs':tested,'native_electronics':len(electronics),
+report={'status':'fail' if failures else 'pass','tested_pairs':tested,'containment_checks':len(supplies),'native_electronics':len(electronics),
         'failures':failures,'scope':'Native electronic and supply geometry at nominal assembly positions; no physical prototype or force test.'}
 (OUT/'electronics-check.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2),flush=True)

@@ -16,8 +16,8 @@
     "EPD-flex-tip-stiffener-nominal": {}
   },
   "connector_insulation_overlaps_mm3": {
-    "EPD-flex-polyimide-nominal": 1e-05,
-    "EPD-flex-tip-stiffener-nominal": 1.8e-05
+    "EPD-flex-polyimide-nominal": 0.0,
+    "EPD-flex-tip-stiffener-nominal": 0.0
   },
   "basis": "Waveshare Rev 1.0 mechanical drawing, printed page 4: 56.24 x 96.62 mm glass, 24 contacts at 0.5 mm, 12.50 mm tip, offset L-shaped tail with 33.66 mm projection, 3.00 mm stiffener and 1.70 mm contact exposure. The first bend begins at the marked 15.00 mm line (17.40 minus 2.40), beyond the PCB bottom edge; the bonded/driver region stays flat. Glass modeled at conservative 1.10 mm maximum table thickness. Undimensioned outline corners and 0.6 mm installation radius remain nominal. FH34SRJ is a short-contact, dual-contact candidate; its 0.30 +/-0.03 mm recommendation does not cover the panel full +/-0.05 mm thickness tolerance. Panel pin-1 direction is not established by the unlabeled mechanical drawing. CAD finger numbers follow the selected socket and must not be mistaken for verified panel numbering. Physical mating and bend radius require confirmation before PCB order.",
   "scope": "Nominal mesh clearance only. Run check-display-interface.py separately: CAD overlap success does not establish real panel-tail compatibility.",

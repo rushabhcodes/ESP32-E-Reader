@@ -1,5 +1,5 @@
 {
-  "revision": "L-PLA-SUPPORT-FREE",
+  "revision": "M-PLA-SLIM",
   "files": [
     "ESP32-Reader-Engineering-Drawings.pdf",
     "ESP32-Reader-PLA-A1-project.3mf",
@@ -12,6 +12,7 @@
     "assembly-data-1.json",
     "assembly-data-2.json",
     "assembly-data-3.json",
+    "assembly-data-4.json",
     "assembly-model.json",
     "assembly-viewer.js",
     "assembly.html",

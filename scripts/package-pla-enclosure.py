@@ -15,7 +15,7 @@ assert slice_report['geometry_plate_sha256']==hashlib.sha256((OUT/'ESP32-Reader-
 def archive(path,entries):
  with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
   for name,p in entries.items():
-   info=zipfile.ZipInfo(name,date_time=(2026,12,4,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED
+   info=zipfile.ZipInfo(name,date_time=(2026,12,6,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED
    z.writestr(info,p.read_bytes())
 archive(OUT/'ESP32-Reader-PLA-STLs.zip',{**{n+'.stl':OUT/'print'/(n+'.stl') for n in names},'PRINTING.md':OUT/'PRINTING.md','mesh-check.json':OUT/'mesh-check.json'})
 entries={**{'STEP/'+n+'.step':OUT/'step'/(n+'.step') for n in names},'STEP/enclosure-assembly.step':OUT/'enclosure-assembly.step','ESP32-Reader-Engineering-Drawings.pdf':OUT/'ESP32-Reader-Engineering-Drawings.pdf'}

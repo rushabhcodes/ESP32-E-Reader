@@ -1,8 +1,8 @@
-# Rev. L: robust snap-fit PLA enclosure for Bambu A1
+# Rev. M: slim snap-fit PLA enclosure for Bambu A1
 
 Open **ESP32-Reader-PLA-A1-project.3mf** in Bambu Studio. This is the new
 **five-piece** version: bezel, screen/PCB carrier, back and two solid rocker
-bars. It replaces Rev. J/K; do not mix their parts. Outside: **76 × 132 × 23.4 mm**.
+bars. It replaces Rev. J/K/L; do not mix their parts. Outside: **76 × 125 × 21.3 mm**.
 
 [Interactive 3D assembly](assembly.html) - rotate, zoom, separate and hide layers.
 [Engineering drawings (PDF)](ESP32-Reader-Engineering-Drawings.pdf) - five A3
@@ -10,14 +10,34 @@ sheets with overall dimensions, part views and interface details.
 
 ## What changed
 
-- Four broad upright snap tabs replace the thin horizontal catches. Each tab
-  is 12 mm wide and at least 1.4 mm thick, with a flared root and sloping hook.
-- Two rigid rocker bars operate the four navigation switches. There are no
-  flexible PLA button leaves, separate button pins or loose tiny keycaps.
-- Broad edge fences locate the PCB. Full-depth ribs support its retaining
-  feet; the old locating pins and projecting retaining arms are gone.
-- The battery is shifted 7.25 mm right and 2.8 mm toward the back. This makes
-  space for the supported ribs; the case is consequently wider and thicker.
+- Overall depth is **21.3 mm instead of 23.4 mm** (2.1 mm / 9% less).
+- Top-to-bottom height is **125 mm instead of 132 mm**. The carrier is
+  shortened to 119.5 mm, the lower catches move upward and the hard stops move
+  onto the carrier border. Display, PCB, ports and button positions stay fixed.
+- Side walls and the back are **2.0 mm instead of 2.4 mm**. The glass ledge,
+  carrier, rocker bars and 2.4 mm snap receiver lands retain local thickness.
+- The battery center is now **X -3.8, Y +7.5, Z +7.6 mm** in the PCB frame.
+  It sits 1.7 mm lower while clearing the tall battery connector to its right.
+  The battery guides leave 0.5 mm nominal clearance around the pouch.
+- Four broad upright snap tabs, supported PCB feet and two rigid rocker bars
+  remain. There are no flexible PLA button leaves or loose tiny keycaps.
+
+### Online design basis
+
+[Protolabs Network's enclosure guide](https://www.hubs.com/knowledge-base/enclosure-design-3d-printing-step-step-guide/)
+recommends starting with 2 mm walls, component clearance and reinforcing ribs.
+[Prusa's modeling guidance](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135)
+places four 0.4 mm nozzle perimeters around 1.8 mm, depending on slicer settings.
+We chose 2.0 mm shell walls and kept extra material at the catches and glass.
+
+[Protolabs' snap-fit guidance](https://www.hubs.com/knowledge-base/how-design-snap-fit-joints-3d-printing/)
+cautions that PLA and vertically printed clips have lower suitability for
+repeated flexing. Our wide tabs retain flared roots and are intended for
+occasional opening. The material guidance and successful slice establish a
+reasonable prototype, not tested snap life or drop strength. An empty printed
+fit check is still required. [Adafruit's Feather DVI case](https://learn.adafruit.com/case-for-feather-rp2040-dvi?view=all)
+is a published example of a PLA enclosure printed without support material;
+its tested result does not certify our different enclosure.
 
 The [Adafruit Feather DVI case](https://learn.adafruit.com/case-for-feather-rp2040-dvi?view=all)
 and [Soldered Inkplate PLA case](https://soldered.com/products/enclosure-for-inkplate-7spectra-black)
@@ -36,15 +56,15 @@ The saved project has **five oriented objects on one A1 plate**:
 
 The official Bambu Studio slice has zero support extrusion, no floating-region
 warnings and no mesh repairs. It includes short bridges and sloping overhangs;
-this is still a print prototype. Estimated material **79.84 g**, total time
-**2 h 40 min**; actual PLA and printer settings affect these estimates.
+this is still a print prototype. Estimated material **68.08 g**, total time
+**2 h 18 min**; actual PLA and printer settings affect these estimates.
 Choose your actual filament and bed in Bambu Studio, then reslice.
 Do not send the bundled G-code directly to a different printer.
 
 The five bed-oriented STLs are also independently checked for one closed
-shell each, consistent winding and no collapsed triangles. The rear-shell
-STL export was cleaned without changing any nonzero facets or dimensions;
-the A1 3MF already used the clean mesh. See `mesh-check.json` for file hashes.
+shell each, consistent winding and no collapsed triangles. The
+STL exporter uses the same welded shell as the A1 3MF.
+See `mesh-check.json` for file hashes.
 
 Clear strings and first-layer lips from the catches and button openings.
 Keep the broad tabs intact; press them inward to release instead of pulling
@@ -64,8 +84,8 @@ These supplies are required and are not printed:
 - Rear U-shaped border frame: installed thickness **0.35 mm** for 1.10 mm glass.
 - Four soft PCB retaining pads: **4.4 mm OD / 2.8 mm ID**, installed **0.30 mm**.
 - Existing **0.2 mm battery liner** and two **0.5 mm insulating adhesive strips**.
-- Battery lead pair with **at least 100 mm free length** for the revised route.
-  The CAD routes are 91.7/84.1 mm before allowance. Check your actual leads,
+- Battery lead pair with **at least 120 mm free length** for the revised route.
+  The CAD routes are 101.4/104.6 mm before allowance. Check your actual leads,
   connector polarity and battery size before installation. Do not stretch wires
   or modify a live cell to make them fit.
 
@@ -75,8 +95,9 @@ Keep adhesive off the active display and ribbon bond. Measure the actual glass:
 the rigid support gap is 1.60 mm; required installed rear padding is
 **1.45 mm minus glass thickness**. Use soft padding with light compression.
 Hard stops carry closure loads around the glass; never use the snaps to crush
-an oversized pad stack. The modeled liner sits 0.45 mm above the tallest BT1
-housing; verify insulation and real clearances before connecting the battery.
+an oversized pad stack. The liner sits 0.59 mm above the ESP32 module; the pack is beside BT1
+rather than above it. Verify insulation and real clearances before connecting
+the battery.
 
 ## Assembly
 

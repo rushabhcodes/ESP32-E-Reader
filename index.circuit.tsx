@@ -3,21 +3,21 @@
  *
  * Device assembly; board circuitry and layout live in reader-board.tsx.
  */
-
 import design from "./assets/enclosure/pla/design.json";
-import navigationRockersUrl from "./assets/enclosure/pla/navigation-rockers.glb";
 import { assembly } from "tscircuit";
 import { SparkFun_PRT_13855 } from "./imports/SparkFun_PRT_13855";
-import antennaEnvelopeUrl from "./assets/enclosure/antenna-envelope-DO-NOT-PRINT.glb";
-import batteryLinerUrl from "./assets/enclosure/battery-liner-DO-NOT-PRINT.glb";
-import batteryAdhesiveUrl from "./assets/enclosure/battery-adhesive-DO-NOT-PRINT.glb";
 import { Waveshare_3_97inch_ePaper_G } from "./imports/Waveshare_3_97inch_ePaper_G";
-import frontChassisUrl from "./assets/enclosure/pla/front-bezel.glb";
-import displayCushioningUrl from "./assets/enclosure/pla/screen-padding.glb";
-import rearCoverUrl from "./assets/enclosure/pla/rear-shell.glb";
-import carrierUrl from "./assets/enclosure/pla/display-carrier.glb";
-
 import { EReaderBoard } from "./reader-board";
+import { cadAssetUrl } from "./cad-asset-url";
+
+const navigationRockersUrl = cadAssetUrl("assets/enclosure/pla/navigation-rockers.glb");
+const antennaEnvelopeUrl = cadAssetUrl("assets/enclosure/antenna-envelope-DO-NOT-PRINT.glb");
+const batteryLinerUrl = cadAssetUrl("assets/enclosure/battery-liner-DO-NOT-PRINT.glb");
+const batteryAdhesiveUrl = cadAssetUrl("assets/enclosure/battery-adhesive-DO-NOT-PRINT.glb");
+const frontChassisUrl = cadAssetUrl("assets/enclosure/pla/front-bezel.glb");
+const displayCushioningUrl = cadAssetUrl("assets/enclosure/pla/screen-padding.glb");
+const rearCoverUrl = cadAssetUrl("assets/enclosure/pla/rear-shell.glb");
+const carrierUrl = cadAssetUrl("assets/enclosure/pla/display-carrier.glb");
 
 export default function ESP32EReader() {
 	return (

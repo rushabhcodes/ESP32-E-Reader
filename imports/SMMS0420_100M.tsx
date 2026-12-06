@@ -1,5 +1,7 @@
-import objPath from "../assets/components/C133195.obj"
 import type { InductorProps } from "@tscircuit/props"
+import { cadAssetUrl } from "../cad-asset-url";
+
+const objPath = cadAssetUrl("assets/components/C133195.obj");
 
 export const SMMS0420_100M = (props: Omit<InductorProps, "inductance">) => {
   return (

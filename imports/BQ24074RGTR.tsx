@@ -1,5 +1,7 @@
-import localC54313obj from "../assets/components/C54313.obj";
 import type { ChipProps } from "@tscircuit/props"
+import { cadAssetUrl } from "../cad-asset-url";
+
+const localC54313obj = cadAssetUrl("assets/components/C54313.obj");
 
 export const pinLabels = {
   pin1: ["TS"],

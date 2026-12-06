@@ -49,6 +49,11 @@ try {
   const sources = Object.fromEntries(await Promise.all(files.map(async (file) => [file, await readFile(path.join(project, file))])));
   sources["package.json"] = Buffer.from(JSON.stringify({ ...pkg, version }, null, 2) + "\n");
   const commitSha = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
+  // Each release resolves models from its own immutable Git snapshot, including
+  // binary inputs omitted from the registry's runtime-source upload.
+  sources["cad-asset-source.json"] = Buffer.from(JSON.stringify({
+    repository: "rushabhcodes/ESP32-E-Reader", commit: commitSha,
+  }, null, 2) + "\n");
   await publishRelease({ packageName, version, commitSha, sources, post: authenticatedPost });
   console.log(`Verified ${files.length} committed runtime files for ${packageName}@${version}; queued cloud build.`);
 } finally {

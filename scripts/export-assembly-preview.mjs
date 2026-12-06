@@ -4,6 +4,7 @@ import { spawn } from "node:child_process";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { localCadAssetPath } from "../cad-asset-url.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = path.resolve(process.argv[2] ?? path.join(root, "dist/index/assembly.glb"));
@@ -16,8 +17,9 @@ if (circuit.some((item) => item.type.endsWith("_error")))
 const localModels = new Map();
 for (const item of circuit.filter((item) => item.type === "cad_component")) {
 	for (const key of ["model_glb_url", "model_obj_url", "model_step_url"]) {
-		if (!item[key]?.startsWith("./")) continue;
-		const relative = item[key].slice(2);
+		if (typeof item[key] !== "string") continue;
+		const relative = localCadAssetPath(item[key]);
+		if (!relative) continue;
 		const absolute = path.resolve(root, relative);
 		if (!absolute.startsWith(root) || ![".glb", ".obj", ".step"].includes(path.extname(absolute)))
 			throw new Error(`Unsupported local CAD path: ${relative}`);
@@ -40,7 +42,10 @@ try {
 	const base = `http://127.0.0.1:${server.address().port}`;
 	for (const item of circuit.filter((item) => item.type === "cad_component")) {
 		for (const key of ["model_glb_url", "model_obj_url", "model_step_url"])
-			if (item[key]?.startsWith("./")) item[key] = base + "/" + item[key].slice(2);
+			if (typeof item[key] === "string") {
+				const relative = localCadAssetPath(item[key]);
+				if (relative) item[key] = base + "/" + relative;
+			}
 	}
 	const input = path.join(temporary, "assembly.circuit.json");
 	await writeFile(input, JSON.stringify(circuit));

@@ -1,5 +1,7 @@
-import localC388883obj from "../assets/components/C388883.obj";
 import type { PushButtonProps } from "@tscircuit/props";
+import { cadAssetUrl } from "../cad-asset-url";
+
+const localC388883obj = cadAssetUrl("assets/components/C388883.obj");
 
 const pinLabels = {
 	pin1: ["pin1"],

@@ -1,6 +1,8 @@
 import { createElement, Fragment } from "react";
-import localC431541obj from "../assets/components/C431541.obj";
 import type { SwitchProps } from "@tscircuit/props";
+import { cadAssetUrl } from "../cad-asset-url";
+
+const localC431541obj = cadAssetUrl("assets/components/C431541.obj");
 
 // The four case feet need separate pad aliases, sharing the electrical CASE alias.
 // Supplier numbering: common is 2, throws are 1/3, and the case feet share 4.

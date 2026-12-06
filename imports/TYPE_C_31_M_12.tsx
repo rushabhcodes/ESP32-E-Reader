@@ -1,5 +1,7 @@
-import objPath from "../assets/components/C165948.obj";
 import type { ConnectorProps } from "@tscircuit/props";
+import { cadAssetUrl } from "../cad-asset-url";
+
+const objPath = cadAssetUrl("assets/components/C165948.obj");
 
 export const pinLabels = {
 	pin1: ["EH2"],

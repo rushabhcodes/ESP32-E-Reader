@@ -1,6 +1,8 @@
 // Temporary polarity workaround: tsci import C82046 --jlcpcb --use-exact-footprint
-import localC82046obj from "../assets/components/C82046.obj";
 import type { DiodeProps } from "@tscircuit/props";
+import { cadAssetUrl } from "../cad-asset-url";
+
+const localC82046obj = cadAssetUrl("assets/components/C82046.obj");
 
 const pinLabels = {
 	pin1: ["cathode", "neg"],

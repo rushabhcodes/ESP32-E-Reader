@@ -1,6 +1,8 @@
 import { Fragment } from "react";
-import localC2830320obj from "../assets/components/C2830320.obj";
 import type { ChipProps } from "@tscircuit/props";
+import { cadAssetUrl } from "../cad-asset-url";
+
+const localC2830320obj = cadAssetUrl("assets/components/C2830320.obj");
 
 const pinLabels = {
 	pin1: ["S1"],

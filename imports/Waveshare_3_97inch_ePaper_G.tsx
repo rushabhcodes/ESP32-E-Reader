@@ -1,6 +1,8 @@
 import { assembly } from "tscircuit";
-import modelUrl from "../assets/enclosure/display-panel.glb";
 import connection from "../assets/enclosure/display-connection.json";
+import { cadAssetUrl } from "../cad-asset-url";
+
+const modelUrl = cadAssetUrl("assets/enclosure/display-panel.glb");
 
 /** The authored panel/flex model is relative to J2's CAD origin. Mount it
  * explicitly: assembly.screen now anchors at the cable insertion edge,

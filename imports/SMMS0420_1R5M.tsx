@@ -1,5 +1,7 @@
-import localC133190obj from "../assets/components/C133190.obj";
 import type { InductorProps } from "@tscircuit/props"
+import { cadAssetUrl } from "../cad-asset-url";
+
+const localC133190obj = cadAssetUrl("assets/components/C133190.obj");
 
 export const SMMS0420_1R5M = (props: Omit<InductorProps, "inductance">) => {
   return (

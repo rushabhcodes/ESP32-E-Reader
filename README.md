@@ -1,10 +1,10 @@
-# ESP32 E-Reader Rev. B
+# ESP32 E-Reader — Rev. L PLA enclosure
 
 A four-layer, battery-powered e-reader PCB built around the ESP32-C3 and a
 high-resolution four-color e-paper display. This repository contains the
-[tscircuit](https://tscircuit.com/) implementation of the Rev. B hardware,
-including the schematic, PCB layout, component data, and fabrication export
-workflow.
+[tscircuit](https://tscircuit.com/) implementation of the **Rev. B PCB and Rev. L enclosure**,
+including the schematic, PCB layout, component data, printable case, and
+fabrication export workflow.
 
 ## At a glance
 
@@ -24,16 +24,17 @@ This repository is the **hardware and printable enclosure prototype**. It
 does not contain e-reader firmware. Battery runtime, display cable fit, and
 final printed fit have not been measured on an assembled device.
 
-[**Open the interactive 3D assembly**](assets/enclosure/pla/assembly.html) -
+[**View the enclosure on tscircuit.com**](https://tscircuit.com/rushabhcodes/ESP32-E-Reader#3d) ·
+[**Open the exploded assembly viewer**](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/assembly.html) -
 rotate, zoom, separate layers and toggle the bezel, rockers, screen, carrier,
-PCB, battery and rear shell. [Engineering drawings (five A3 sheets, PDF)](assets/enclosure/pla/ESP32-Reader-Engineering-Drawings.pdf)
+PCB, battery and rear shell. [Engineering drawings (five A3 sheets, PDF)](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/ESP32-Reader-Engineering-Drawings.pdf)
 include overall dimensions, printed-part views, snap details and mounting interfaces.
 
 Built with **tscircuit 0.0.3313** and CLI **0.1.2497**, pinned in the lockfile.
 
-![Front of the dimensioned e-reader print prototype](assets/enclosure/pla/assembled.png)
+![Front of the dimensioned e-reader print prototype](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/assembled.png)
 
-![Exploded view of the screen, PCB, battery and rear cover](assets/enclosure/pla/exploded.png)
+![Exploded view of the screen, PCB, battery and rear cover](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/exploded.png)
 
 ## Display
 
@@ -54,11 +55,11 @@ It has 24 contacts at 0.5 mm pitch and accepts either contact face. The exact
 supplier footprint and local OBJ/STEP are bundled. Its recommended tail has a
 shorter exposed area than FH12, but the panel's full tolerances are not contained
 in Hirose's recommended drawing. Nominal matching dimensions alone cannot
-establish acceptance. See [the ordering gate](ORDERING.md) and
-[interface report](assets/enclosure/stl/display-interface-check.json).
+establish acceptance. See [the ordering gate](https://github.com/rushabhcodes/ESP32-E-Reader/blob/main/ORDERING.md) and
+[interface report](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/stl/display-interface-check.json).
 
-The [display import](imports/Waveshare_3_97inch_ePaper_G.tsx) and
-[shared dimensions](assets/enclosure/display-connection.json) position the
+The [display import](https://github.com/rushabhcodes/ESP32-E-Reader/blob/main/imports/Waveshare_3_97inch_ePaper_G.tsx) and
+[shared dimensions](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/display-connection.json) position the
 56.24 × 96.62 mm glass at Y +15.31 and model its maximum 1.10 mm thickness.
 Its 51.84 × 86.40 mm active area is at Y +18.22. The offset L-shaped tail has a
 12.50 mm tip at X +21.87, a 33.66 mm longitudinal projection, 3.00 ± 0.30 mm
@@ -73,7 +74,7 @@ Socket pin 1 is +X in the canonical footprint. The panel mechanical drawing
 does not establish its pin-1 direction; CAD finger numbering is only socket
 numbering. Verify panel numbering independently before ordering/powering.
 The two main 0.6 mm bends remain installation assumptions, not an OEM rating.
-The [ribbon preview](assets/enclosure/display-ribbon-connection.png) shows
+The [ribbon preview](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/display-ribbon-connection.png) shows
 this nominal route.
 
 The current Rev. L enclosure is a rigid PLA sandwich with a front bezel,
@@ -132,7 +133,7 @@ that evidence is recorded; no physical sample has been tested.
 | Printed parts | Five: bezel, screen/PCB carrier, snap-on rear, two solid rocker bars |
 | Assembly supplies | No screws or nuts; screen/PCB pads, battery liner and adhesive; see the PLA guide |
 
-The [source component list and LCSC/JLCPCB mappings](design-data.ts) and the
+The [source component list and LCSC/JLCPCB mappings](https://github.com/rushabhcodes/ESP32-E-Reader/blob/main/design-data.ts) and the
 [generated BOM](#fabrication-files) cover the remaining passives, charger,
 protection devices, ESD device, and e-paper bias circuit. The USB-C body is
 checked against the printable case using the local GCT manufacturer OBJ;
@@ -178,13 +179,13 @@ slice has zero support toolpaths, no floating-region warnings and no mesh
 repairs. Short bridges remain. Estimated total: **2 h 40 min / 79.84 g PLA**.
 Physical fit, latch force and PLA fatigue still need an empty prototype print.
 
-![Five-piece PLA enclosure](assets/enclosure/pla/assembled.png)
-![Screen, carrier, PCB and snap-on rear](assets/enclosure/pla/exploded.png)
+![Five-piece PLA enclosure](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/assembled.png)
+![Screen, carrier, PCB and snap-on rear](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/exploded.png)
 
-Use the [A1 PLA project](assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf),
-[five-STL ZIP](assets/enclosure/pla/ESP32-Reader-PLA-STLs.zip), or
-[editable STEP/source ZIP](assets/enclosure/pla/ESP32-Reader-PLA-CAD.zip).
-The [assembly guide](assets/enclosure/pla/PRINTING.md) explains padding,
+Use the [A1 PLA project](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf),
+[five-STL ZIP](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-STLs.zip), or
+[editable STEP/source ZIP](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-CAD.zip).
+The [assembly guide](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/PRINTING.md) explains padding,
 battery routing, rocker installation and release. Rev. J/K files are superseded;
 do not mix revisions. Original Rev. H PETG assets remain an archive.
 
@@ -210,7 +211,7 @@ annulus. Routing requires 0.20 mm hole-to-trace and via-hole-to-via-hole
 clearance, 0.45 mm plated-hole-to-hole clearance, and 0.30 mm board-edge
 clearance. Via-in-pad routing is disabled.
 
-![PCB layout](__snapshots__/index.circuit-pcb.snap.svg)
+![PCB layout](https://raw.githubusercontent.com/rushabhcodes/ESP32-E-Reader/main/__snapshots__/index.circuit-pcb.snap.svg)
 
 ### JLCPCB fabrication settings
 
@@ -354,18 +355,18 @@ PCB/CAD and supplier placement rotation. The edge-access heuristic warns
 because +X is the nearest outer edge; the actual internal tail enters from −Y
 with the case open, and is checked separately in CAD.
 The current PLA checks are recorded in
-[geometry](assets/enclosure/pla/geometry-check.json),
-[mechanics](assets/enclosure/pla/mechanics-check.json),
-[electronics](assets/enclosure/pla/electronics-check.json),
-[display mating](assets/enclosure/pla/display-connection-check.json), and
-[slicing](assets/enclosure/pla/slicer-check.json) reports. These cover nominal
+[geometry](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/geometry-check.json),
+[mechanics](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/mechanics-check.json),
+[electronics](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/electronics-check.json),
+[display mating](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/display-connection-check.json), and
+[slicing](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/slicer-check.json) reports. These cover nominal
 geometry and sliced toolpaths, not physical forces or durability. Older Rev. H
 PETG reports remain archived alongside the older files.
 
 ## Printable enclosure
 
-Use the [A1 PLA project](assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf)
-and [PLA guide](assets/enclosure/pla/PRINTING.md). It has five independently
+Use the [A1 PLA project](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf)
+and [PLA guide](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/PRINTING.md). It has five independently
 oriented objects and uses one PLA filament; the illustrated colors are optional.
 The project includes printer settings and a checked slice. Review your actual
 filament and build plate in Bambu Studio before printing.
@@ -404,6 +405,11 @@ python3 scripts/package-build-assets.py
 bun run build:preview-assets
 bun run check:cad-assets
 ```
+
+CAD model URLs use an immutable Git commit so the enclosure and component
+models load in tscircuit.com's embedded 3D tab as well as the standalone site.
+The publisher pins `cad-asset-source.json` to the commit being published;
+`export:assembly` serves the corresponding local files for offline export.
 
 Prebuild restores checksum-verified binary assets from compressed JSON sources
 when Git imports omit them. The source publisher uploads the complete committed

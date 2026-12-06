@@ -1,5 +1,7 @@
-import localC520357obj from "../assets/components/C520357.obj";
 import type { InductorProps } from "@tscircuit/props";
+import { cadAssetUrl } from "../cad-asset-url";
+
+const localC520357obj = cadAssetUrl("assets/components/C520357.obj");
 
 export const CR5040_470M = (props: Omit<InductorProps, "inductance">) => {
 	return (

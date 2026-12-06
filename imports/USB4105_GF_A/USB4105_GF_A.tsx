@@ -1,5 +1,7 @@
-import objPath from "./USB4105_GF_A.obj";
 import type { ConnectorProps } from "@tscircuit/props";
+import { cadAssetUrl } from "../../cad-asset-url";
+
+const objPath = cadAssetUrl("imports/USB4105_GF_A/USB4105_GF_A.obj");
 
 const pinLabels = {
 	pin1: ["EH1"],

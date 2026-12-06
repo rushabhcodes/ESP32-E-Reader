@@ -1,6 +1,8 @@
 import { createElement } from "react";
-import localC139797obj from "../assets/components/C139797.obj";
 import type { SwitchProps } from "@tscircuit/props";
+import { cadAssetUrl } from "../cad-asset-url";
+
+const localC139797obj = cadAssetUrl("assets/components/C139797.obj");
 
 // A normally-open momentary switch; the active physical terminals are 1 and 4.
 export const SKRPACE010 = (props: SwitchProps) =>

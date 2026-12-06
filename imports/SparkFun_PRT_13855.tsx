@@ -1,8 +1,10 @@
 import design from "../assets/enclosure/pla/design.json";
 import { assembly } from "tscircuit";
-import packUrl from "../assets/enclosure/battery-pack.glb";
-import leadsUrl from "../assets/enclosure/pla/battery-leads.glb";
-import plugUrl from "../assets/enclosure/battery-plug.glb";
+import { cadAssetUrl } from "../cad-asset-url";
+
+const packUrl = cadAssetUrl("assets/enclosure/battery-pack.glb");
+const leadsUrl = cadAssetUrl("assets/enclosure/pla/battery-leads.glb");
+const plugUrl = cadAssetUrl("assets/enclosure/battery-plug.glb");
 
 /** External pack and installed harness; BT1 is the separately assembled header. */
 export function SparkFun_PRT_13855() {

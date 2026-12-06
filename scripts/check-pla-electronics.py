@@ -99,6 +99,22 @@ envelope=[(-spec['outside_mm'][0]/2,spec['outside_mm'][0]/2),
 for item in supplies:
     if any(low<limit[0]-1e-3 or high>limit[1]+1e-3 for (low,high),limit in zip(bounds(item),envelope)):
         failures.append({'component':item.name,'reason':'Outside enclosure bounds','bounds_mm':bounds(item)})
+guide_clearances={}
+rear_tree=tree(printed[2])
+for name in ('BT1','J1'):
+    component=bounds(native[name]);x=component[0][0];y=sum(component[1])/2
+    hit,_,_,_=rear_tree.ray_cast(Vector((x,y,5.0)),Vector((-1,0,0)))
+    assert hit is not None and 20<hit.x<23.1, 'Battery guide not found near '+name
+    gap=x-hit.x
+    assert gap>=.5-1e-4, f'Battery guide / {name}: only {gap:.3f} mm lateral clearance'
+    guide_clearances[name]=round(gap,3)
+liner=bounds(native['battery_liner']);under_liner=[]
+for item in electronics:
+    b=bounds(item)
+    if all(min(b[i][1],liner[i][1])-max(b[i][0],liner[i][0])>0 for i in (0,1)) and b[2][1]<=liner[2][0]:
+        under_liner.append((liner[2][0]-b[2][1],item.name))
+liner_gap,liner_component=min(under_liner)
+assert liner_gap>=.5-1e-4, f'Battery liner / {liner_component}: only {liner_gap:.3f} mm clearance'
 for part in printed:
     for item in electronics+supplies:clear(part,item)
 
@@ -118,7 +134,7 @@ for y in (-31.007,23.073):
     for item in printed[:3]+[pcb]+supplies[1:]:clear(probe,item)
     bpy.data.objects.remove(probe,do_unlink=True)
 
-report={'status':'fail' if failures else 'pass','tested_pairs':tested,'containment_checks':len(supplies),'native_electronics':len(electronics),
+report={'status':'fail' if failures else 'pass','tested_pairs':tested,'containment_checks':len(supplies),'guide_lateral_clearance_mm':guide_clearances,'minimum_liner_clearance_mm':round(liner_gap,3),'liner_limiting_component':liner_component,'native_electronics':len(electronics),
         'failures':failures,'scope':'Native electronic and supply geometry at nominal assembly positions; no physical prototype or force test.'}
 (OUT/'electronics-check.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2),flush=True)

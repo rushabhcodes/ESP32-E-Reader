@@ -74,38 +74,38 @@
   {
     "path": "assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf",
     "source": "assets/enclosure/binary-sources/6954c2c0b467ca63.json",
-    "bytes": 1535138,
-    "sha256": "9c21c72fbbcb594610ecb8031493cc8c81048f6773fb29d9e9cf51adb6acb727"
+    "bytes": 1539368,
+    "sha256": "30efde5f41e535751644d1c3993e425e7e57af9b07074e18ca135a2ea6b2fa46"
   },
   {
     "path": "assets/enclosure/pla/ESP32-Reader-PLA-A1.3mf",
     "source": "assets/enclosure/binary-sources/17eb63471d9ee695.json",
-    "bytes": 425299,
-    "sha256": "a8c0f612f75e6045502299bf06ce92e9f9181983a9a432514606e7b81db61a92"
+    "bytes": 425383,
+    "sha256": "7b2c3c4937e366f568c63bf45fcac507fa967126b495a3401775790ab2345f74"
   },
   {
     "path": "assets/enclosure/pla/ESP32-Reader-PLA-CAD.zip",
     "source": "assets/enclosure/binary-sources/4b34d31506bec810.json",
-    "bytes": 1964597,
-    "sha256": "9bfe63f46810dd621606db7e8be6c002dc6870027a45a3352b73ef46f823c1f3"
+    "bytes": 1964758,
+    "sha256": "656538a55d3f6f879385a2fa0d9a569ecbae12a286c9bbca5b73a55134d747d2"
   },
   {
     "path": "assets/enclosure/pla/ESP32-Reader-PLA-STLs.zip",
     "source": "assets/enclosure/binary-sources/38e63a611b0d0492.json",
-    "bytes": 561247,
-    "sha256": "68c31a7b72beb6189a91a133e5cc3f437592b5678a1eebf3b3f52f1d2c503fe7"
+    "bytes": 561322,
+    "sha256": "24d2587accda38265ba1a4b36b276663c72f8b6f34c9e83565ac7f16817cd5c5"
   },
   {
     "path": "assets/enclosure/pla/assembled.png",
     "source": "assets/enclosure/binary-sources/b7b99ecaa56c6967.json",
-    "bytes": 1206903,
-    "sha256": "d896da5981a35189512a220d3a4b03acf44fa9595579944f246140237be2169b"
+    "bytes": 1206859,
+    "sha256": "24095b27c15ce3ebde6cdf6bdce65a447246ce009eed2a0371773e6cddcdb77f"
   },
   {
     "path": "assets/enclosure/pla/battery-leads.glb",
     "source": "assets/enclosure/binary-sources/8d87045dd4af5218.json",
-    "bytes": 153892,
-    "sha256": "bf269062b6aaf3037c0c92e50abc28d0ffe57a2b960859ebd3d3b8313d1f37b5"
+    "bytes": 153896,
+    "sha256": "e9924cabdf4c2356dc68fff351a363ea414836cae7f068b82034ca2d00ec7412"
   },
   {
     "path": "assets/enclosure/pla/display-carrier.glb",
@@ -116,8 +116,8 @@
   {
     "path": "assets/enclosure/pla/exploded.png",
     "source": "assets/enclosure/binary-sources/a00af64d14169191.json",
-    "bytes": 1401863,
-    "sha256": "79ec65a5825b64221875137ca34340480b8f2a77d2819a26ee07c19b39e1fee6"
+    "bytes": 1402269,
+    "sha256": "5a9a308bffdd0676e698c3741a9a2673ded93724c7fef3563d34a5073720f2b5"
   },
   {
     "path": "assets/enclosure/pla/front-bezel.glb",
@@ -147,7 +147,7 @@
     "path": "assets/enclosure/pla/print/rear-shell.stl",
     "source": "assets/enclosure/binary-sources/d38a61b8d5db8ba2.json",
     "bytes": 1013784,
-    "sha256": "0c8edb127f14327da00c1b858c9ab44411c13f81b5f9b00c9993e29bac14541a"
+    "sha256": "6b382240e782a53d3c35dc57e62f7b22dc92df2dd4b9fb8ee2ca9ee509162881"
   },
   {
     "path": "assets/enclosure/pla/print/rocker-left.stl",
@@ -165,13 +165,13 @@
     "path": "assets/enclosure/pla/rear-shell.glb",
     "source": "assets/enclosure/binary-sources/e8d35794842d731a.json",
     "bytes": 1460516,
-    "sha256": "e38729456cb9f9080e06c0fa8467299a22673d1de8599e79f71ab23cbd263f23"
+    "sha256": "a2ea5d85d459cb8b864ff1781af423464aa87f7ae592f072010fc79059d4b3a9"
   },
   {
     "path": "assets/enclosure/pla/rear-view.png",
     "source": "assets/enclosure/binary-sources/b9589b4ac0eb2899.json",
-    "bytes": 1210173,
-    "sha256": "4671ed9866e507c126f0d944e32b0f93ba8c3286488746fc9cfe480b29607ec1"
+    "bytes": 1210089,
+    "sha256": "de1e806bb022ed7ff476a0971ca55de66fd9026793eea4487c7df2b32ed0be2d"
   },
   {
     "path": "assets/enclosure/pla/rocker-left.glb",
@@ -207,13 +207,13 @@
     "path": "assets/enclosure/pla/stl/rear-rigid-DO-NOT-PRINT.stl",
     "source": "assets/enclosure/binary-sources/2631654e3b0795a3.json",
     "bytes": 864834,
-    "sha256": "6f02b9160db6bfd89e9676aac520fd204ba7f42700c8611d18ec6970fae205d1"
+    "sha256": "e1ed92a2eb93d2de7c3471f07de3cdb9fa8eeb5d0e65255e1b702b0d0f58ae21"
   },
   {
     "path": "assets/enclosure/pla/stl/rear-shell.stl",
     "source": "assets/enclosure/binary-sources/975f8d190f79605b.json",
     "bytes": 1013834,
-    "sha256": "f905176fe7114bf2ed6a5ecc10f7662372cb3a21ac55e7da219942e31b6b92f2"
+    "sha256": "e9af08dd4e00d827db36e775222cba9a9955ae8f60b695504010902054e8fec0"
   },
   {
     "path": "assets/enclosure/pla/stl/rocker-left.stl",

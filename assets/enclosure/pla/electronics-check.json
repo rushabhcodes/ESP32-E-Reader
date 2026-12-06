@@ -2,6 +2,12 @@
   "status": "pass",
   "tested_pairs": 937,
   "containment_checks": 7,
+  "guide_lateral_clearance_mm": {
+    "BT1": 0.525,
+    "J1": 0.935
+  },
+  "minimum_liner_clearance_mm": 0.59,
+  "liner_limiting_component": "U4",
   "native_electronics": 88,
   "failures": [],
   "scope": "Native electronic and supply geometry at nominal assembly positions; no physical prototype or force test."

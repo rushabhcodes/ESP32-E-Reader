@@ -44,7 +44,7 @@ def title(name,num):
  line(10,33,410,33);line(260,10,260,33);line(345,10,345,33)
  text(16,25,'REV. M - PLA FDM PROTOTYPE',3.5,True);text(16,18,'Nominal design dimensions. Test empty prints before fitting glass.',2.8)
  text(16,13,'Do not scale the PDF. View directions refer to the PCB coordinate frame.',2.6)
- text(266,25,f'DRAWING ER-M-00{num}     REV M',3.2,True);text(266,18,'UNITS mm   SCALE 1:1 unless noted',2.8);text(266,13,'DATE 2026-12-06',2.8)
+ text(266,25,f'DRAWING ER-M-00{num}     REV M',3.2,True);text(266,18,'UNITS mm   SCALE 1:1 unless noted',2.8);text(266,13,'DATE 2026-12-07',2.8)
  text(351,25,f'SHEET {num} OF 5',3.5,True);text(351,18,'MATERIAL PLA',2.8);text(351,13,'A3 / 420 x 297',2.8)
 def end():c.restoreState();c.showPage()
 cache={}
@@ -122,7 +122,7 @@ clip=cq.Workplane('XY').box(13,4,30).val().translate((33.5,58,5))
 local=p.intersect(clip)
 view(local,(53,120),(0,-1,0),(1,0,0),scale=4,hidden=False);text(158,190,'UPPER SNAP / 4:1',3.3,True)
 notes(155,104,['SNAP DIMENSIONS','4 tabs: 12.00 wide, 1.40 minimum thickness','Flared root: 2.20 x 14.00','Beam start/end Z: -3.20 to +8.95','Hook tip: Z -3.80','Maximum assumed inward retraction: 0.45','Catch engagement: 0.25 / closure Z play: 0.15'])
-notes(295,239,['REAR STRUCTURE','Nominal back wall: 2.00','Body seam: Z -0.30','Body top: Z +12.90','PCB feet: dia 4.40, tip at Z +1.10','Feet supported by full-depth ribs.','Battery guides: 1.60 thick','Pack: 49.20 x 68.80 x 5.60','Pack center: X -3.80, Y +7.50, Z +7.60'])
+notes(295,239,['REAR STRUCTURE','Nominal back wall: 2.00','Body seam: Z -0.30','Body top: Z +12.90','PCB feet: dia 4.40, tip at Z +1.10','Feet supported by full-depth ribs.','Battery guides: 1.60 thick','Pack: 49.20 x 68.80 x 5.60','Pack center: X -4.20, Y +7.50, Z +7.60','Guide / BT1 lateral gap: 0.525','Liner / ESP32 vertical gap: 0.59'])
 notes(295,176,['ASSEMBLY / PRINT','Print exterior face down; supports off.','Tabs grow upright with sloping hooks.','Press beside catches to close.','Press tabs inward to release.','For occasional opening; fatigue untested.','Keep wires out of the seam and catches.','Battery leads: 120 mm free length minimum.'])
 end()
 # Rocker detail + assembly BOM.

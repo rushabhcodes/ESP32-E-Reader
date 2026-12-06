@@ -131,7 +131,7 @@
         10.100000000000001,
         11.3
       ],
-      "moves": 181
+      "moves": 177
     },
     {
       "name": "PCB-pressure-foot-3",
@@ -143,7 +143,7 @@
         10.100000000000001,
         11.3
       ],
-      "moves": 175
+      "moves": 173
     },
     {
       "name": "PCB-edge-fence--1--40",
@@ -267,9 +267,9 @@
     }
   ],
   "model_moves": {
-    "front-bezel": 48541,
+    "front-bezel": 48543,
     "display-carrier": 15193,
-    "rear-shell": 35583,
+    "rear-shell": 35591,
     "rocker-left": 3896,
     "rocker-right": 3889
   },
@@ -282,6 +282,6 @@
   },
   "support_extrusion_moves": 0,
   "mesh_repairs": 0,
-  "project_sha256": "9c21c72fbbcb594610ecb8031493cc8c81048f6773fb29d9e9cf51adb6acb727",
+  "project_sha256": "30efde5f41e535751644d1c3993e425e7e57af9b07074e18ca135a2ea6b2fa46",
   "scope": "Actual extrusion in 22 functional zones and all five first layers, zero support toolpaths and no slicer floating-region warnings. Physical print performance remains untested."
 }

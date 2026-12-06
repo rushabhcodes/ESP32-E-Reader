@@ -16,9 +16,11 @@ sheets with overall dimensions, part views and interface details.
   onto the carrier border. Display, PCB, ports and button positions stay fixed.
 - Side walls and the back are **2.0 mm instead of 2.4 mm**. The glass ledge,
   carrier, rocker bars and 2.4 mm snap receiver lands retain local thickness.
-- The battery center is now **X -3.8, Y +7.5, Z +7.6 mm** in the PCB frame.
+- The battery center is now **X -4.2, Y +7.5, Z +7.6 mm** in the PCB frame.
   It sits 1.7 mm lower while clearing the tall battery connector to its right.
   The battery guides leave 0.5 mm nominal clearance around the pouch.
+  Mesh measurements leave 0.525 mm between the right guide and BT1, and
+  0.59 mm between the insulating liner and the ESP32 module.
 - Four broad upright snap tabs, supported PCB feet and two rigid rocker bars
   remain. There are no flexible PLA button leaves or loose tiny keycaps.
 
@@ -85,7 +87,7 @@ These supplies are required and are not printed:
 - Four soft PCB retaining pads: **4.4 mm OD / 2.8 mm ID**, installed **0.30 mm**.
 - Existing **0.2 mm battery liner** and two **0.5 mm insulating adhesive strips**.
 - Battery lead pair with **at least 120 mm free length** for the revised route.
-  The CAD routes are 101.4/104.6 mm before allowance. Check your actual leads,
+  The CAD routes are 101.8/105.0 mm before allowance. Check your actual leads,
   connector polarity and battery size before installation. Do not stretch wires
   or modify a live cell to make them fit.
 

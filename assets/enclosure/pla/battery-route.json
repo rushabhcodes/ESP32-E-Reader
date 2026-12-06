@@ -6,12 +6,12 @@
     "negativeColor": "black",
     "positiveWaypoints": [
       [
-        -4.6,
+        -5.0,
         41.6,
         7.6
       ],
       [
-        -4.6,
+        -5.0,
         46.0,
         9.200000000000001
       ],
@@ -38,12 +38,12 @@
     ],
     "negativeWaypoints": [
       [
-        -3.0,
+        -3.4000000000000004,
         41.6,
         7.6
       ],
       [
-        -3.0,
+        -3.4000000000000004,
         44.8,
         7.6000000000000005
       ],
@@ -71,8 +71,8 @@
     "scope": "Designed installation route, not a measured supplier cable. Wire diameter, exit positions, free lead length and bend radius require verification on the delivered pack."
   },
   "wire_centerline_length_mm": {
-    "positive": 101.44371465539797,
-    "negative": 104.55364850426199
+    "positive": 101.84371423556563,
+    "negative": 104.95364738207068
   },
   "required_free_lead_length_mm": 114,
   "scope": "Nominal installation route for the repositioned pack; actual pack cable and polarity must be checked."

@@ -1,7 +1,7 @@
 {
   "format": "gzip-base64-chunks",
-  "bytes": 20003092,
-  "sha256": "0be03e36eac8ef2f1ca8f03331840b1255810ca4ef98c868f870a82699acaa01",
+  "bytes": 20003096,
+  "sha256": "b6b8fac84facdb2f7564e71f897efc71e8e6d245239c38c4f42d26132a48ac21",
   "chunks": [
     "assembly-data-1.json",
     "assembly-data-2.json",

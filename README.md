@@ -25,16 +25,16 @@ does not contain e-reader firmware. Battery runtime, display cable fit, and
 final printed fit have not been measured on an assembled device.
 
 [**View the enclosure on tscircuit.com**](https://tscircuit.com/rushabhcodes/ESP32-E-Reader#3d) ·
-[**Open the exploded assembly viewer**](https://rushabhcodes--esp32-e-reader-v1-0-100.tscircuit.app/assets/enclosure/pla/assembly.html) -
+[**Open the exploded assembly viewer**](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/assembly.html) -
 rotate, zoom, separate layers and toggle the bezel, rockers, screen, carrier,
-PCB, battery and rear shell. [Engineering drawings (five A3 sheets, PDF)](https://rushabhcodes--esp32-e-reader-v1-0-100.tscircuit.app/assets/enclosure/pla/ESP32-Reader-Engineering-Drawings.pdf)
+PCB, battery and rear shell. [Engineering drawings (five A3 sheets, PDF)](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/ESP32-Reader-Engineering-Drawings.pdf)
 include overall dimensions, printed-part views, snap details and mounting interfaces.
 
 Built with **tscircuit 0.0.3313** and CLI **0.1.2497**, pinned in the lockfile.
 
-![Front of the dimensioned e-reader print prototype](https://rushabhcodes--esp32-e-reader-v1-0-100.tscircuit.app/assets/enclosure/pla/assembled.png)
+![Front of the dimensioned e-reader print prototype](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/assembled.png)
 
-![Exploded view of the screen, PCB, battery and rear cover](https://rushabhcodes--esp32-e-reader-v1-0-100.tscircuit.app/assets/enclosure/pla/exploded.png)
+![Exploded view of the screen, PCB, battery and rear cover](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/exploded.png)
 
 ## Display
 
@@ -172,7 +172,7 @@ Its height is **125 mm instead of 132 mm**: the carrier ends are trimmed and
 the lower catches and closure stops are repositioned. PCB, display and buttons
 keep their positions. Nominal side/back walls are **2.0 mm instead of 2.4 mm**; snap receiver lands
 remain 2.4 mm, and the glass ledge, carrier and solid rockers retain their
-reinforcement. The pack center moves to X -3.8, Y +7.5, Z +7.6 mm in the PCB
+reinforcement. The pack center moves to X -4.2, Y +7.5, Z +7.6 mm in the PCB
 frame so the battery can sit 1.7 mm lower beside BT1. Guides provide 0.5 mm
 nominal pouch clearance. The new route requires **120 mm free battery leads**.
 
@@ -187,10 +187,10 @@ slice has zero support toolpaths, no floating-region warnings and no mesh
 repairs. Short bridges remain. Estimated total: **2 h 18 min / 68.08 g PLA**.
 Physical fit, latch force and PLA fatigue still need an empty prototype print.
 
-![Five-piece PLA enclosure](https://rushabhcodes--esp32-e-reader-v1-0-100.tscircuit.app/assets/enclosure/pla/assembled.png)
-![Screen, carrier, PCB and snap-on rear](https://rushabhcodes--esp32-e-reader-v1-0-100.tscircuit.app/assets/enclosure/pla/exploded.png)
+![Five-piece PLA enclosure](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/assembled.png)
+![Screen, carrier, PCB and snap-on rear](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/exploded.png)
 
-Use the [A1 PLA project](https://rushabhcodes--esp32-e-reader-v1-0-100.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf),
+Use the [A1 PLA project](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf),
 [five-STL ZIP](https://raw.githubusercontent.com/rushabhcodes/ESP32-E-Reader/main/assets/enclosure/pla/ESP32-Reader-PLA-STLs.zip), or
 [editable STEP/source ZIP](https://raw.githubusercontent.com/rushabhcodes/ESP32-E-Reader/main/assets/enclosure/pla/ESP32-Reader-PLA-CAD.zip).
 The [assembly guide](https://github.com/rushabhcodes/ESP32-E-Reader/blob/main/assets/enclosure/pla/PRINTING.md) explains padding,
@@ -363,17 +363,17 @@ PCB/CAD and supplier placement rotation. The edge-access heuristic warns
 because +X is the nearest outer edge; the actual internal tail enters from −Y
 with the case open, and is checked separately in CAD.
 The current PLA checks are recorded in
-[geometry](https://rushabhcodes--esp32-e-reader-v1-0-100.tscircuit.app/assets/enclosure/pla/geometry-check.json),
-[mechanics](https://rushabhcodes--esp32-e-reader-v1-0-100.tscircuit.app/assets/enclosure/pla/mechanics-check.json),
-[electronics](https://rushabhcodes--esp32-e-reader-v1-0-100.tscircuit.app/assets/enclosure/pla/electronics-check.json),
-[display mating](https://rushabhcodes--esp32-e-reader-v1-0-100.tscircuit.app/assets/enclosure/pla/display-connection-check.json), and
-[slicing](https://rushabhcodes--esp32-e-reader-v1-0-100.tscircuit.app/assets/enclosure/pla/slicer-check.json) reports. These cover nominal
+[geometry](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/geometry-check.json),
+[mechanics](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/mechanics-check.json),
+[electronics](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/electronics-check.json),
+[display mating](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/display-connection-check.json), and
+[slicing](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/slicer-check.json) reports. These cover nominal
 geometry and sliced toolpaths, not physical forces or durability. Older Rev. H
 PETG reports remain archived alongside the older files.
 
 ## Printable enclosure
 
-Use the [A1 PLA project](https://rushabhcodes--esp32-e-reader-v1-0-100.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf)
+Use the [A1 PLA project](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf)
 and [PLA guide](https://github.com/rushabhcodes/ESP32-E-Reader/blob/main/assets/enclosure/pla/PRINTING.md). It has five independently
 oriented objects and uses one PLA filament; the illustrated colors are optional.
 The project includes printer settings and a checked slice. Review your actual

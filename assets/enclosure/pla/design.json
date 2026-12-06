@@ -104,12 +104,12 @@
     "https://www.hubs.com/knowledge-base/how-design-snap-fit-joints-3d-printing/"
   ],
   "battery_offset_mm": [
-    2.2,
+    1.8,
     16,
     1.1
   ],
   "battery_center_mm": [
-    -3.8,
+    -4.2,
     7.5,
     7.6
   ],

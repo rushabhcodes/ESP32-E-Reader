@@ -4,8 +4,11 @@ import hashlib,json,zipfile
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'assets/enclosure/pla'
 spec=json.loads((OUT/'design.json').read_text());names=spec['printed_parts']
 assert len(names)==5
-for n in ['mechanics-check','electronics-check','slicer-check','toolpath-check']:
+for n in ['mechanics-check','electronics-check','slicer-check','toolpath-check','mesh-check']:
  assert json.loads((OUT/(n+'.json')).read_text())['status']=='pass',n
+mesh_report=json.loads((OUT/'mesh-check.json').read_text())
+for name in names:
+ assert mesh_report['parts'][name]['sha256']==hashlib.sha256((OUT/'print'/(name+'.stl')).read_bytes()).hexdigest(), 'Stale mesh check: '+name
 slice_report=json.loads((OUT/'slicer-check.json').read_text())
 assert slice_report['project_sha256']==hashlib.sha256((OUT/'ESP32-Reader-PLA-A1-project.3mf').read_bytes()).hexdigest()
 assert slice_report['geometry_plate_sha256']==hashlib.sha256((OUT/'ESP32-Reader-PLA-A1.3mf').read_bytes()).hexdigest()
@@ -14,11 +17,11 @@ def archive(path,entries):
   for name,p in entries.items():
    info=zipfile.ZipInfo(name,date_time=(2026,12,4,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED
    z.writestr(info,p.read_bytes())
-archive(OUT/'ESP32-Reader-PLA-STLs.zip',{**{n+'.stl':OUT/'print'/(n+'.stl') for n in names},'PRINTING.md':OUT/'PRINTING.md'})
+archive(OUT/'ESP32-Reader-PLA-STLs.zip',{**{n+'.stl':OUT/'print'/(n+'.stl') for n in names},'PRINTING.md':OUT/'PRINTING.md','mesh-check.json':OUT/'mesh-check.json'})
 entries={**{'STEP/'+n+'.step':OUT/'step'/(n+'.step') for n in names},'STEP/enclosure-assembly.step':OUT/'enclosure-assembly.step','ESP32-Reader-Engineering-Drawings.pdf':OUT/'ESP32-Reader-Engineering-Drawings.pdf'}
-for name in ['scripts/generate-pla-enclosure.py','scripts/generate-pla-harness.py','scripts/generate-engineering-drawings.py','scripts/prepare-pla-assets.py','scripts/check-pla-mechanics.py','assets/enclosure/pla/design.json','assets/enclosure/pla/battery-route.json','assets/enclosure/pla/PRINTING.md','assets/enclosure/display-connection.json','assets/enclosure/battery-connection.json','assets/enclosure/pcb-mounts.json']:entries[name]=ROOT/name
+for name in ['scripts/generate-pla-enclosure.py','scripts/generate-pla-harness.py','scripts/generate-engineering-drawings.py','scripts/prepare-pla-assets.py','scripts/check-pla-mechanics.py','scripts/check-pla-meshes.py','assets/enclosure/pla/design.json','assets/enclosure/pla/battery-route.json','assets/enclosure/pla/PRINTING.md','assets/enclosure/display-connection.json','assets/enclosure/battery-connection.json','assets/enclosure/pcb-mounts.json']:entries[name]=ROOT/name
 archive(OUT/'ESP32-Reader-PLA-CAD.zip',entries)
-files=['ESP32-Reader-PLA-A1-project.3mf','ESP32-Reader-PLA-A1.3mf','ESP32-Reader-PLA-STLs.zip','ESP32-Reader-PLA-CAD.zip','PRINTING.md','design.json','battery-route.json','geometry-check.json','mechanics-check.json','electronics-check.json','display-connection-check.json','slicer-check.json','toolpath-check.json','plate-check.json','assembled.png','rear-view.png','exploded.png']
+files=['ESP32-Reader-PLA-A1-project.3mf','ESP32-Reader-PLA-A1.3mf','ESP32-Reader-PLA-STLs.zip','ESP32-Reader-PLA-CAD.zip','PRINTING.md','design.json','battery-route.json','geometry-check.json','mechanics-check.json','electronics-check.json','display-connection-check.json','slicer-check.json','toolpath-check.json','mesh-check.json','plate-check.json','assembled.png','rear-view.png','exploded.png']
 files += ['ESP32-Reader-Engineering-Drawings.pdf','assembly.html','assembly-viewer.js','assembly-model.json','THIRD_PARTY_NOTICES.txt']+[p.name for p in OUT.glob('assembly-data-*.json')]
 files += [p.name for p in OUT.glob('*.glb')]+['print/'+n+'.stl' for n in names]
 (OUT/'downloads.json').write_text(json.dumps({'revision':spec['revision'],'files':sorted(files)},indent=2)+'\n')

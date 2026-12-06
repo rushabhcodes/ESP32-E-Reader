@@ -4,6 +4,7 @@ import { readFile, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { previewImages } from "./prepare-preview-archives.mjs";
+import { localCadAssetPath } from "../cad-asset-url.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const circuitFile = path.resolve(process.argv[2] ?? path.join(root, "dist/index/circuit.json"));
@@ -15,8 +16,9 @@ for (const name of pla.files) paths.add("assets/enclosure/pla/" + name);
 for (const cad of circuit.filter((item) => item.type === "cad_component")) {
 	for (const key of ["model_obj_url", "model_step_url", "model_glb_url"]) {
 		if (!cad[key]) continue;
-		assert(cad[key].startsWith("./"), `Unbundled model: ${cad[key]}`);
-		paths.add(cad[key].slice(2));
+		const localPath = localCadAssetPath(cad[key]);
+		assert(localPath, `Unbundled model: ${cad[key]}`);
+		paths.add(localPath);
 	}
 }
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");

@@ -41,12 +41,17 @@ this is still a print prototype. Estimated material **79.84 g**, total time
 Choose your actual filament and bed in Bambu Studio, then reslice.
 Do not send the bundled G-code directly to a different printer.
 
+The five bed-oriented STLs are also independently checked for one closed
+shell each, consistent winding and no collapsed triangles. The rear-shell
+STL export was cleaned without changing any nonzero facets or dimensions;
+the A1 3MF already used the clean mesh. See `mesh-check.json` for file hashes.
+
 Clear strings and first-layer lips from the catches and button openings.
 Keep the broad tabs intact; press them inward to release instead of pulling
 on their tips. PLA catches are for occasional opening and remain the parts
 that flex. No claim of unbreakable parts or tested fatigue life is made.
 
-`ESP32-Reader-PLA-STLs.zip` has exactly five bed-oriented STLs and this guide.
+`ESP32-Reader-PLA-STLs.zip` has five bed-oriented STLs, this guide and the mesh report.
 The CAD ZIP includes editable STEP solids, assembly and generators. Files
 marked `DO-NOT-PRINT` are inspection gauges. The 3MF without `-project` is a
 geometry-only fallback.

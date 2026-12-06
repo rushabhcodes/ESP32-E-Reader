@@ -35,6 +35,22 @@ def mesh(shape):
     return welded, faces
 
 
+def write_stl(path, vertices, triangles):
+    # Reuse the closed, welded 3MF shell. The CAD STL exporter can retain
+    # collapsed edge facets that make an otherwise valid solid nonmanifold.
+    with path.open("wb") as output:
+        output.write(b"ESP32 Reader validated PLA mesh".ljust(80, b"\0"))
+        output.write(struct.pack("<I", len(triangles)))
+        for ids in triangles:
+            a, b, c = [vertices[i] for i in ids]
+            u, v = [b[i]-a[i] for i in range(3)], [c[i]-a[i] for i in range(3)]
+            normal = [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]]
+            length = math.sqrt(sum(q*q for q in normal))
+            assert length > 1e-12, "Zero-area STL triangle"
+            values = [q/length for q in normal] + list(a) + list(b) + list(c)
+            output.write(struct.pack("<12fH", *values, 0))
+
+
 def glb(name, shapes, color):
     buffer = bytearray()
     doc = {"asset": {"version": "2.0", "generator": "ESP32 reader PLA CAD"},
@@ -109,8 +125,8 @@ for object_id, (name, shape) in enumerate(parts.items(), 1):
     low = [min(p[i] for p in points) for i in range(3)]
     high = [max(p[i] for p in points) for i in range(3)]
     shape = shape.translate((-(low[0]+high[0])/2, -(low[1]+high[1])/2, -low[2]))
-    cq.exporters.export(shape, str(OUT / "print" / (name+".stl")), tolerance=.025, angularTolerance=.08)
     vertices, triangles = mesh(shape)
+    write_stl(OUT / "print" / (name+".stl"), vertices, triangles)
     obj = ET.SubElement(resources, tag("object"), id=str(object_id), type="model", name=name)
     data = ET.SubElement(obj, tag("mesh"));vs, ts = ET.SubElement(data,tag("vertices")), ET.SubElement(data,tag("triangles"))
     for v in vertices:ET.SubElement(vs,tag("vertex"),**{axis:f"{v[i]:.6f}" for i,axis in enumerate("xyz")})

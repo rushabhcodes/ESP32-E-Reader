@@ -18,13 +18,13 @@ for kind,name in [('machine','Bambu Lab A1 0.4 nozzle'),('process','0.20mm Stand
  if kind=='machine':d['curr_bed_type']='Textured PEI Plate'
  if kind=='process':d.update({'wall_loops':'4','top_shell_layers':'5','bottom_shell_layers':'5','sparse_infill_density':'20%','sparse_infill_pattern':'gyroid','enable_support':'0','bridge_no_support':'1','support_type':'normal(auto)','support_on_build_plate_only':'0','brim_type':'no_brim','print_sequence':'by layer'})
  (work/(kind+'.json')).write_text(json.dumps(d,indent=2)+'\n')
-version=subprocess.run([args.bambu,'--help'],cwd=work,capture_output=True,text=True,check=True).stdout.splitlines()[0].rstrip(':')
 project=OUT/'ESP32-Reader-PLA-A1-project.3mf'
 cmd=[args.bambu,'--debug','2','--load-settings',str(work/'machine.json')+';'+str(work/'process.json'),'--load-filaments',str(work/'filament.json'),'--arrange','0','--orient','0','--ensure-on-bed','--slice','0','--export-3mf',str(project),str(OUT/'ESP32-Reader-PLA-A1.3mf')]
 with (work/'slicer.log').open('w') as log:subprocess.run(cmd,cwd=work,stdout=log,stderr=subprocess.STDOUT,check=True)
 result=json.loads((work/'result.json').read_text());assert result['return_code']==0,result
 with zipfile.ZipFile(project) as z:
  config=json.loads(z.read('Metadata/project_settings.config'));gcode=z.read('Metadata/plate_1.gcode').decode()
+ version=re.search(r'^; (BambuStudio [^\n]+)$',gcode,re.M).group(1)
  assert config['printer_model']=='Bambu Lab A1' and config['filament_type']==['PLA']
  assert config['nozzle_diameter']==['0.4'] and config['wall_loops']=='4'
  assert config['enable_support']=='0','Support setting changed'

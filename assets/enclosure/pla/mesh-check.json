@@ -1,0 +1,128 @@
+{
+  "revision": "L-PLA-SUPPORT-FREE",
+  "parts": {
+    "front-bezel": {
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "degenerate_triangles": 0,
+      "triangles": 8784,
+      "volume_mm3": 26791.0551,
+      "cad_volume_error_percent": 0.00068,
+      "bounds_mm": [
+        [
+          -38.0,
+          38.0
+        ],
+        [
+          -66.0,
+          66.0
+        ],
+        [
+          0.0,
+          7.9
+        ]
+      ],
+      "sha256": "f4787880b4726ec42245fd7d8c8f4f591e0887b6709162f8d6e5cb02ed98f78d"
+    },
+    "display-carrier": {
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "degenerate_triangles": 0,
+      "triangles": 8894,
+      "volume_mm3": 5640.8283,
+      "cad_volume_error_percent": 0.00056,
+      "bounds_mm": [
+        [
+          -32.799999,
+          32.799999
+        ],
+        [
+          -62.0,
+          62.0
+        ],
+        [
+          0.0,
+          4.6
+        ]
+      ],
+      "sha256": "c9de676f4dd8807e40f4bbc16aaad44b1821764ca804e196f6464237e4c7e393"
+    },
+    "rear-shell": {
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "degenerate_triangles": 0,
+      "triangles": 19180,
+      "volume_mm3": 41321.2864,
+      "cad_volume_error_percent": 0.00092,
+      "bounds_mm": [
+        [
+          -38.0,
+          38.0
+        ],
+        [
+          -66.0,
+          66.0
+        ],
+        [
+          0.0,
+          18.799999
+        ]
+      ],
+      "sha256": "85600d0cb10ed7fdf28fc572da7e8218eedf262c0645e6883532da91bd67cc5f"
+    },
+    "rocker-left": {
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "degenerate_triangles": 0,
+      "triangles": 3460,
+      "volume_mm3": 428.4961,
+      "cad_volume_error_percent": 0.00511,
+      "bounds_mm": [
+        [
+          -10.5,
+          10.5
+        ],
+        [
+          -3.099802,
+          3.099802
+        ],
+        [
+          0.0,
+          6.0
+        ]
+      ],
+      "sha256": "b362bc407bcc030ab5ad5726712fc4603ed9c9975323733e45d20e429a823819"
+    },
+    "rocker-right": {
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "degenerate_triangles": 0,
+      "triangles": 3460,
+      "volume_mm3": 428.4961,
+      "cad_volume_error_percent": 0.00511,
+      "bounds_mm": [
+        [
+          -10.5,
+          10.5
+        ],
+        [
+          -3.099802,
+          3.099802
+        ],
+        [
+          0.0,
+          6.0
+        ]
+      ],
+      "sha256": "cb066a3145ac200111eb9f370e7ea516b642147ca33964520c34a9579e9e4f39"
+    }
+  },
+  "scope": "Mesh topology, nominal dimensions and file consistency; physical printed performance untested.",
+  "plate_in_bounds_and_separated": true,
+  "status": "pass"
+}

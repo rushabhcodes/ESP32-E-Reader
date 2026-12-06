@@ -86,14 +86,14 @@
   {
     "path": "assets/enclosure/pla/ESP32-Reader-PLA-CAD.zip",
     "source": "assets/enclosure/binary-sources/4b34d31506bec810.json",
-    "bytes": 2045495,
-    "sha256": "a939e3d3d1d0beda79fe51176e0d9e719513ac4961dacaddb2ed28a478a23f06"
+    "bytes": 2047533,
+    "sha256": "37effaac5370a4945e043c7edfb2822efff981616cdb4d2583c206673dcbfd12"
   },
   {
     "path": "assets/enclosure/pla/ESP32-Reader-PLA-STLs.zip",
     "source": "assets/enclosure/binary-sources/38e63a611b0d0492.json",
-    "bytes": 544277,
-    "sha256": "6328cc62748674db8b9174064a44c825d17b32809608b75f6bbd726ec3dcf1c5"
+    "bytes": 545238,
+    "sha256": "5c68439d8c6eba07fb609bff5987a061bdfc97c7a1ed46bbee794556158e52f0"
   },
   {
     "path": "assets/enclosure/pla/assembled.png",
@@ -146,8 +146,8 @@
   {
     "path": "assets/enclosure/pla/print/rear-shell.stl",
     "source": "assets/enclosure/binary-sources/d38a61b8d5db8ba2.json",
-    "bytes": 959134,
-    "sha256": "8ee37cd990aa4b2f1c6d012ead7fcbe2b03dc696b3901859d44c71fc6f5f259a"
+    "bytes": 959084,
+    "sha256": "85600d0cb10ed7fdf28fc572da7e8218eedf262c0645e6883532da91bd67cc5f"
   },
   {
     "path": "assets/enclosure/pla/print/rocker-left.stl",

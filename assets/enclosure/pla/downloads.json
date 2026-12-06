@@ -25,6 +25,7 @@
     "front-bezel.glb",
     "geometry-check.json",
     "mechanics-check.json",
+    "mesh-check.json",
     "navigation-rockers.glb",
     "plate-check.json",
     "print/display-carrier.stl",

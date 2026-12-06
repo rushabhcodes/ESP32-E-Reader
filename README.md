@@ -183,9 +183,9 @@ Physical fit, latch force and PLA fatigue still need an empty prototype print.
 ![Screen, carrier, PCB and snap-on rear](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/exploded.png)
 
 Use the [A1 PLA project](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf),
-[five-STL ZIP](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-STLs.zip), or
-[editable STEP/source ZIP](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-CAD.zip).
-The [assembly guide](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/PRINTING.md) explains padding,
+[five-STL ZIP](https://raw.githubusercontent.com/rushabhcodes/ESP32-E-Reader/main/assets/enclosure/pla/ESP32-Reader-PLA-STLs.zip), or
+[editable STEP/source ZIP](https://raw.githubusercontent.com/rushabhcodes/ESP32-E-Reader/main/assets/enclosure/pla/ESP32-Reader-PLA-CAD.zip).
+The [assembly guide](https://github.com/rushabhcodes/ESP32-E-Reader/blob/main/assets/enclosure/pla/PRINTING.md) explains padding,
 battery routing, rocker installation and release. Rev. J/K files are superseded;
 do not mix revisions. Original Rev. H PETG assets remain an archive.
 
@@ -366,10 +366,16 @@ PETG reports remain archived alongside the older files.
 ## Printable enclosure
 
 Use the [A1 PLA project](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf)
-and [PLA guide](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/pla/PRINTING.md). It has five independently
+and [PLA guide](https://github.com/rushabhcodes/ESP32-E-Reader/blob/main/assets/enclosure/pla/PRINTING.md). It has five independently
 oriented objects and uses one PLA filament; the illustrated colors are optional.
 The project includes printer settings and a checked slice. Review your actual
 filament and build plate in Bambu Studio before printing.
+
+All five printable STLs pass an independent [mesh check](https://raw.githubusercontent.com/rushabhcodes/ESP32-E-Reader/main/assets/enclosure/pla/mesh-check.json):
+one watertight shell per part, consistent winding, no collapsed triangles and
+separate objects inside the A1 bed. A duplicate zero-area rear-shell facet was
+removed; all nonzero facets and dimensions are unchanged. The 3MF already used
+the clean mesh. Print and dry-fit the empty enclosure before installing glass.
 
 To regenerate exact CAD, GLBs, oriented STLs and the geometry-only fallback
 plate, install Python 3 with CadQuery 2.7 and run:
@@ -400,6 +406,7 @@ lossless build backups:
 
 ```sh
 python3 scripts/check-pla-toolpaths.py
+python3 scripts/check-pla-meshes.py
 python3 scripts/package-pla-enclosure.py
 python3 scripts/package-build-assets.py
 bun run build:preview-assets

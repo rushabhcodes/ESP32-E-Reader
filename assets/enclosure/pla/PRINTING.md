@@ -1,0 +1,115 @@
+# Rev. L: robust snap-fit PLA enclosure for Bambu A1
+
+Open **ESP32-Reader-PLA-A1-project.3mf** in Bambu Studio. This is the new
+**five-piece** version: bezel, screen/PCB carrier, back and two solid rocker
+bars. It replaces Rev. J/K; do not mix their parts. Outside: **76 × 132 × 23.4 mm**.
+
+[Interactive 3D assembly](assembly.html) - rotate, zoom, separate and hide layers.
+[Engineering drawings (PDF)](ESP32-Reader-Engineering-Drawings.pdf) - five A3
+sheets with overall dimensions, part views and interface details.
+
+## What changed
+
+- Four broad upright snap tabs replace the thin horizontal catches. Each tab
+  is 12 mm wide and at least 1.4 mm thick, with a flared root and sloping hook.
+- Two rigid rocker bars operate the four navigation switches. There are no
+  flexible PLA button leaves, separate button pins or loose tiny keycaps.
+- Broad edge fences locate the PCB. Full-depth ribs support its retaining
+  feet; the old locating pins and projecting retaining arms are gone.
+- The battery is shifted 7.25 mm right and 2.8 mm toward the back. This makes
+  space for the supported ribs; the case is consequently wider and thicker.
+
+The [Adafruit Feather DVI case](https://learn.adafruit.com/case-for-feather-rp2040-dvi?view=all)
+and [Soldered Inkplate PLA case](https://soldered.com/products/enclosure-for-inkplate-7spectra-black)
+are screwless/e-paper packaging references. This revision uses custom CAD,
+solid rockers and upright catches; it does not reuse their enclosure files.
+No screws, nuts or magnets are needed.
+
+## Print
+
+The saved project has **five oriented objects on one A1 plate**:
+
+- A1, 0.4 mm nozzle, Generic PLA, textured PEI plate.
+- 0.20 mm layers, four walls, five top/bottom layers, 20% gyroid.
+- **Supports disabled; no brim.** Keep the saved orientations: bezel and back
+  outside-face down, carrier screen-face down, rocker bars on their sides.
+
+The official Bambu Studio slice has zero support extrusion, no floating-region
+warnings and no mesh repairs. It includes short bridges and sloping overhangs;
+this is still a print prototype. Estimated material **79.84 g**, total time
+**2 h 40 min**; actual PLA and printer settings affect these estimates.
+Choose your actual filament and bed in Bambu Studio, then reslice.
+Do not send the bundled G-code directly to a different printer.
+
+Clear strings and first-layer lips from the catches and button openings.
+Keep the broad tabs intact; press them inward to release instead of pulling
+on their tips. PLA catches are for occasional opening and remain the parts
+that flex. No claim of unbreakable parts or tested fatigue life is made.
+
+`ESP32-Reader-PLA-STLs.zip` has exactly five bed-oriented STLs and this guide.
+The CAD ZIP includes editable STEP solids, assembly and generators. Files
+marked `DO-NOT-PRINT` are inspection gauges. The 3MF without `-project` is a
+geometry-only fallback.
+
+## Padding, battery and wires
+
+These supplies are required and are not printed:
+
+- Front screen border frame: installed thickness **0.15 mm**.
+- Rear U-shaped border frame: installed thickness **0.35 mm** for 1.10 mm glass.
+- Four soft PCB retaining pads: **4.4 mm OD / 2.8 mm ID**, installed **0.30 mm**.
+- Existing **0.2 mm battery liner** and two **0.5 mm insulating adhesive strips**.
+- Battery lead pair with **at least 100 mm free length** for the revised route.
+  The CAD routes are 91.7/84.1 mm before allowance. Check your actual leads,
+  connector polarity and battery size before installation. Do not stretch wires
+  or modify a live cell to make them fit.
+
+Front padding outline: 59 × 99 mm, 52.8 × 87.2 mm window offset upward.
+Rear outline: 59 × 99 mm, 54.4 × 92.3 mm window and 24.4 mm bottom notch.
+Keep adhesive off the active display and ribbon bond. Measure the actual glass:
+the rigid support gap is 1.60 mm; required installed rear padding is
+**1.45 mm minus glass thickness**. Use soft padding with light compression.
+Hard stops carry closure loads around the glass; never use the snaps to crush
+an oversized pad stack. The modeled liner sits 0.45 mm above the tallest BT1
+housing; verify insulation and real clearances before connecting the battery.
+
+## Assembly
+
+1. **Dry-fit all five empty prints.** Lay the bezel face down. Place a rocker in
+   each lower pocket with its two button faces toward the front and its two
+   plungers toward the PCB. The center cylindrical pivot rests on the bezel's
+   central support. The carrier captures both rockers without clips or glue.
+2. Check the carrier drops in and both rockers tilt freely. Close the back by
+   pressing beside the four catches. Release through the side windows with a
+   plastic pick; press each tab inward while gently lifting that corner.
+3. Open again, fit the front padding and display, then lower the padded carrier.
+   Leave the bonded first 15 mm of the display tail flat and preserve the
+   existing bottom-edge ribbon route through the central corridor.
+4. Lay the PCB between the carrier's edge fences, components toward the back.
+   Connect and lock the display ribbon in J2. The four underside switches
+   align with the two rocker bars.
+5. Put the four soft retaining pads around the PCB mounting holes. Rear feet
+   hold these borders against the carrier; no loose board fasteners are used.
+6. Fit the insulated battery to the rear guides with adhesive. Route the lead
+   pair around the upper and right pack edges using the modeled clearances.
+   Keep wires and antenna coax out of catches, ribs and the seam. The antenna
+   film is centered at X 25, Y 51 mm against the back, above the upper PCB edge. Check actual
+   lead length and plug polarity while disconnected.
+7. Connect the battery and close gently at the catch positions. Verify each
+   rocker end returns and registers, the screen/PCB remain flat and the seam
+   seats on its hard stops. Reopen and adjust if closing needs force.
+
+Power is reached through the recessed side opening. Reset/wake use the two
+angled left-side holes and a 1 mm nonconductive probe. Nominal rocker travel
+is ±5.5°, about 0.53 mm at a switch, with 0.29 mm free play and about 0.24 mm
+switch compression. Metal tactile switches provide return force.
+
+## Validation limits
+
+Reports check single valid solids, nominal glass/battery/electronics clearance,
+rocker motion, carrier insertion, assumed snap retraction envelopes, and the
+actual A1 extrusion paths through all 22 critical feature zones. Snap force,
+layer adhesion, drop resistance, button feel and fatigue require a physical
+print. Start with the empty enclosure before installing glass. PLA remains
+heat-sensitive. The repository's delivered-screen-tail compatibility gate
+still applies; no physical panel sample has been validated.

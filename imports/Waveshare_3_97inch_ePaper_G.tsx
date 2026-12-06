@@ -2,14 +2,21 @@ import { assembly } from "tscircuit";
 import modelUrl from "../assets/enclosure/display-panel.glb";
 import connection from "../assets/enclosure/display-connection.json";
 
-/** Raw SSD2677 panel. The generated GLB compensates assembly.screen's
- * connector-derived rotation; keep it paired with display-connection.json. */
+/** The authored panel/flex model is relative to J2's CAD origin. Mount it
+ * explicitly: assembly.screen now anchors at the cable insertion edge,
+ * which would shift this already routed model by 2.15 mm. */
 export const Waveshare_3_97inch_ePaper_G = () => (
-  <assembly.screen
+  <assembly.cadassembly
     name="EPD1"
-    connectsTo=".J2"
-    width={`${connection.panel.width}mm`}
-    height={`${connection.panel.height}mm`}
-    modelUrl={modelUrl}
+    cadModel={{
+      glbUrl: modelUrl,
+      modelUnitToMmScale: 1,
+      positionOffset: {
+        x: connection.connector.centerX,
+        y: connection.connector.centerY,
+        z: connection.connector.boardSurfaceZ,
+      },
+      rotationOffset: { x: 0, y: 0, z: connection.connector.screenCadRotationZ },
+    }}
   />
 );

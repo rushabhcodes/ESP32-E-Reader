@@ -10,7 +10,7 @@ workflow.
 
 | Specification | Current design |
 | --- | --- |
-| Enclosure outside | 68.0 × 116.81 × **16.8 mm**; prototype CAD, not a measured print |
+| Enclosure outside | **76 × 132 × 23.4 mm**, Rev. L snap-fit PLA prototype |
 | PCB | 62.5 × 95.08 × 1.6 mm; four copper layers |
 | Display | Waveshare 3.97inch e-Paper (G), raw display only; 480 × 800, four colors, no frontlight |
 | Processor | ESP32-C3-WROOM-02U-N4; 4 MB flash, Wi-Fi, Bluetooth LE, external antenna |
@@ -18,15 +18,22 @@ workflow.
 | Battery | Protected 1-cell LiPo, 3.7 V nominal; modeled around 2000 mAh SparkFun PRT-13855 |
 | Battery model | 49.2 × 68.8 × 5.6 mm nominal pouch, with red/black leads and a keyed JST-PH plug |
 | USB | USB-C for charging and native ESP32-C3 USB data |
-| Input | Four recessed navigation buttons, wake, reset, main power switch |
+| Input | Four integral navigation keys, recessed power switch; reset/wake service holes |
 
 This repository is the **hardware and printable enclosure prototype**. It
 does not contain e-reader firmware. Battery runtime, display cable fit, and
 final printed fit have not been measured on an assembled device.
 
-![Front of the dimensioned e-reader print prototype](assets/enclosure/printable-front.png)
+[**Open the interactive 3D assembly**](assets/enclosure/pla/assembly.html) -
+rotate, zoom, separate layers and toggle the bezel, rockers, screen, carrier,
+PCB, battery and rear shell. [Engineering drawings (five A3 sheets, PDF)](assets/enclosure/pla/ESP32-Reader-Engineering-Drawings.pdf)
+include overall dimensions, printed-part views, snap details and mounting interfaces.
 
-![Exploded view of the screen, PCB, battery and rear cover](assets/enclosure/printable-exploded.png)
+Built with **tscircuit 0.0.3313** and CLI **0.1.2497**, pinned in the lockfile.
+
+![Front of the dimensioned e-reader print prototype](assets/enclosure/pla/assembled.png)
+
+![Exploded view of the screen, PCB, battery and rear cover](assets/enclosure/pla/exploded.png)
 
 ## Display
 
@@ -69,16 +76,14 @@ The two main 0.6 mm bends remain installation assumptions, not an OEM rating.
 The [ribbon preview](assets/enclosure/display-ribbon-connection.png) shows
 this nominal route.
 
-The two-part transparent snap-fit enclosure is **68 × 116.81 × 16.8 mm**.
-The lower end grows 1.00 mm from Rev. F to clear the edge wrap; thickness is
-unchanged. The custom GLB compensates the 180° rotation that `assembly.screen`
-derives from J2’s −Y insertion direction. The fit check compares source solids
-with every native exported display vertex. The navigation switches and complete printed keys now sit in two pairs at
-X ±16.5 and ±27.5 mm, entirely beside the front ribbon corridor. The integral
-front floor shields the tail between the pairs. No key flange is notched for
-the ribbon. The lower mounts are at (−25.5, −36.5) and (+28, −29) mm. R6 and the
-lowest screen clips move to Y −22 mm to clear the right mount. All four PCB
-mounts remain. BT1 stays at X +26, Y −4, with its matching lead notch.
+The current Rev. L enclosure is a rigid PLA sandwich with a front bezel,
+removable screen/PCB carrier and rear shell. It keeps the panel, PCB and J2
+positions. The battery moves 7.25 mm right and 2.8 mm rearward
+to clear the supported retaining ribs. The four navigation faces sit beside the protected central
+ribbon corridor at X ±16.5 and ±27.5 mm. The lower mounts remain at
+(−25.5, −36.5) and (+28, −29) mm. The panel is mounted explicitly at the
+shared J2 CAD origin: connector-edge inference would shift this authored
+panel/flex model by 2.15 mm in the current tscircuit version.
 
 The [Waveshare reference schematic](https://files.waveshare.com/wiki/3.97inch_e-Paper_HAT%2B_G/3.97inch_e-Paper_HAT%2B.pdf)
 specifies a **10 µH** display boost inductor. L1 now uses the exact supplier
@@ -124,8 +129,8 @@ that evidence is recorded; no physical sample has been tested.
 | Battery | Protected 3.7 V nominal single-cell pack; modeled PRT-13855, 2000 mAh, 49.2 × 68.8 × 5.6 mm |
 | Navigation switches | 4 × Alps Alpine SKRPACE010, bottom-side assembly |
 | Other controls | 2 × Panasonic EVQP7C01P (S1/S2); 1 × SHOU HAN MSK12C02-HB / C431541 (SW7) |
-| Printed parts | Two: front chassis with integral keys, screen clips and latch receivers; transparent snap-fit rear cover with PCB supports and battery guides |
-| Assembly supplies | 4 M2.5 × 4 mm internal PCB screws (head ≤5 mm diameter, ≤2.5 mm high), display-border pads, 0.2 mm insulating battery liner and two 0.5 mm nonconductive adhesive strips; zero cover screws |
+| Printed parts | Five: bezel, screen/PCB carrier, snap-on rear, two solid rocker bars |
+| Assembly supplies | No screws or nuts; screen/PCB pads, battery liner and adhesive; see the PLA guide |
 
 The [source component list and LCSC/JLCPCB mappings](design-data.ts) and the
 [generated BOM](#fabrication-files) cover the remaining passives, charger,
@@ -134,7 +139,7 @@ checked against the printable case using the local GCT manufacturer OBJ;
 the antenna cable remains unmodeled. The battery now has a dimensioned pouch,
 two insulated leads and a mating JST-PH housing; the lead route is an installation
 design rather than measured supplier geometry. The display fold is nominal CAD. Confirm the delivered display tail, battery plug polarity,
-antenna cable path, and screw fit before assembly.
+antenna cable path, and latch fit before assembly.
 
 The four navigation buttons share one ESP32 ADC input through a resistor
 ladder. The e-paper display and MicroSD card share the SPI clock and MOSI lines
@@ -147,116 +152,41 @@ BOM](https://github.com/IS7V4N/ESP32_E-Reader). Each switch is 4.2 × 3.2 ×
 2.5 mm, with 0.2 mm travel and 2.55 N operating force according to the
 [manufacturer](https://tech.alpsalpine.com/e/products/category/tact-switch/sub/02/series/skrp/).
 Their X centers are −27.5, −16.5, +16.5 and +27.5 mm within the 62.5 mm board width. The Waveshare glass
-leaves 6.9 mm between its lower edge and the navigation key openings. Four
-slim key caps and independent PETG leaf arms are integral to the front chassis. This requires bottom-side switch assembly. Each key has a nominal
-0.04 mm rest gap and 0.25 mm total stroke, giving about 0.21 mm switch
-compression. Force, return and print fit need a physical prototype. Check the actual
-display ribbon width and fold radius against the edge-wrap route before ordering
-the PCB.
+leaves about 6 mm between its lower edge and the navigation key openings.
+Two solid rocker bars use the switches' metal return springs. Nominal free
+play is 0.29 mm, travel about 0.53 mm, and switch compression about 0.24 mm.
+This requires bottom-side switch assembly. Printed fit and switch forces
+still require a physical prototype.
 
-## Dimensioned enclosure print prototype
+## PLA enclosure: Rev. L
 
-The redesigned Rev. H enclosure uses **two printed parts** in a
-**68.0 × 116.81 × 16.8 mm** envelope. The Waveshare screen and edge wrap add 5.81 mm
-across the upper and lower ends while retaining the 16.8 mm thickness.
-Moving the same battery toward the button end avoids stacking it over the
-ESP32 module. The front chassis combines the screen
-ledge, six releasable padded border clips and four independently moving keys.
-The transparent rear cover combines the PCB cantilever supports, battery guides,
-four integral snap leaves and two extra supports for the upper screen border.
+The enclosure uses **five sturdy printed parts**: a bezel, padded screen/PCB
+carrier, snap-on back and two rigid rocker bars. Four broad upright catches
+replace the thin horizontal hooks. The rockers remove the flexible PLA button
+leaves, broad fences replace PCB locating pins, and full-depth ribs support the
+retaining feet. No screws, nuts or magnets are needed.
 
-The PCB fastens to the rear cover from its display-facing underside. The
-front chassis therefore has a clear path for screen installation. Four side
-snap hooks engage matching receivers in the front chassis. Recessed side
-windows allow releasing them with a plastic pick. Four M2.5 screws retain
-the PCB; the cover uses no screws. The selected protected
-[SparkFun PRT-13855 pack](https://www.sparkfun.com/lithium-ion-battery-2ah.html)
-has **49.2 × 68.8 × 5.6 mm nominal dimensions**. It bonds to the inside rear
-cover with two nonconductive foam adhesive strips; a thin insulating liner
-covers its PCB-facing surface. No separate battery tray needs printing.
-The battery is now centered at X −6.0, Y −8.5 mm and lowered from Z 4.9 to
-Z 3.7. The rear wall remains 1.2 mm thick. The screen's padded ledge, six clips
-and two upper supports are adjusted for the Waveshare glass thickness and active-area offset.
-Print both Rev. H shells as a pair. The battery loads through the open upper
-end of its guides and slides 9.5 mm toward the lower stop before fitting the PCB.
+The **76 × 132 × 23.4 mm** body is wider and thicker to accommodate the supported
+ribs and relocated battery. The new lead route needs **100 mm free battery
+leads**, including allowance; verify actual cable length and polarity. The
+[Adafruit Feather DVI case](https://learn.adafruit.com/case-for-feather-rp2040-dvi?view=all)
+and [Soldered Inkplate PLA case](https://soldered.com/products/enclosure-for-inkplate-7spectra-black)
+remain packaging references; the geometry is custom for this PCB and glass.
 
-The battery's protected short edge faces +Y. Red and black leads go around
-the open upper end of the guides, down the right-side space beside the pouch,
-then into BT1 from −Y. Red is shown connected to **BT1.1 / BATT_P**; black
-to **BT1.2 / BATT_N_RAW**, which returns through the board's protection MOSFETs.
-The plug must follow these nets: a mechanically matching JST-PH plug alone
-does not establish polarity. This route needs at least **94 mm of usable free
-lead**, including 8 mm installation slack. The supplied pack's wire length and
-polarity are not documented by its current product page and need inspection.
-The body, leads and plug are purchased parts; they add no printed pieces or
-device height. See [battery connection geometry](assets/enclosure/battery-connection.json)
-and [nominal connection checks](assets/enclosure/stl/battery-connection-check.json).
+All five parts fit one Bambu A1 plate with **supports disabled**. The official
+slice has zero support toolpaths, no floating-region warnings and no mesh
+repairs. Short bridges remain. Estimated total: **2 h 40 min / 79.84 g PLA**.
+Physical fit, latch force and PLA fatigue still need an empty prototype print.
 
-![Selected battery, red/black harness and mating board connector](assets/enclosure/battery-wired-connection.png)
+![Five-piece PLA enclosure](assets/enclosure/pla/assembled.png)
+![Screen, carrier, PCB and snap-on rear](assets/enclosure/pla/exploded.png)
 
-SparkFun's current product page excludes international battery shipping.
-[LionCircuits' India listing](https://www.lioncircuits.com/parts/PRT-13855)
-currently reports this exact part out of stock (checked 12 October 2026).
-Availability must be confirmed before ordering; another 2000 mAh pack is not
-automatically interchangeable in size, wire length or polarity.
-
-| Thickness contribution | mm |
-| --- | ---: |
-| Front outer face to PCB center | 5.8 |
-| PCB center to battery base | 3.7 |
-| Nominal battery thickness | 5.6 |
-| Battery mounting adhesive | 0.5 |
-| Rear cover | 1.2 |
-| **Modeled outside thickness** | **16.8** |
-
-The battery liner has 0.25 mm nominal clearance above the lower PCB mounting
-bosses; electronic clearances are recorded in the regenerated CAD report. The shifted battery's liner clears the
-ESP32 module by 1.63 mm in Y. These are CAD measurements; actual pack thickness,
-swelling allowance, wires and printed tolerances need a prototype check.
-
-The actual CAD materials use alpha blending: 0.38 opacity for the front,
-0.22 for the rear. The hosted viewer and native export use 0.5 opacity through
-the explicit translucency flags. This lets you see the components inside. Clear PETG FDM
-prints are normally translucent; the CAD appearance does not predict glass-like
-clarity. The design assumes a 0.4 mm nozzle and PETG flexures. Physical fit,
-clip force, key fatigue, battery retention and cable routing need a prototype.
-
-![Display held on padded border ledges and integral side clips](assets/enclosure/display-retainer-installed.png)
-
-The [print ZIP](assets/enclosure/esp32-reader-printable-stls.zip) contains exactly
-**two bed-oriented STLs**, the [220 × 220 mm 3MF plate](assets/enclosure/reader-print-plate.3mf),
-and the [print and assembly guide](assets/enclosure/PRINTING.md). Both parts
-print flat, outside face on the bed. Use removable supports under the spring
-leaves and projecting features, including supports that start on the model.
-The open battery pocket leaves them accessible for removal.
-
-The [component inventory](assets/enclosure/component-inventory.csv) records
-PCB references, footprint sizes and model envelopes. `bun run export:assembly`
-resolves the local CAD and writes `dist/index/assembly.glb`; missing OBJ/GLB
-fetches fail the export. Supplier OBJ models are bundled for browser rendering.
-The supplier STEP archives ([1](assets/components/supplier-step-models-1.zip), [2](assets/components/supplier-step-models-2.zip), [3](assets/components/supplier-step-models-3.zip), [4](assets/components/supplier-step-models-4.zip)) preserve
-original source models without loading large STEP duplicates in the preview.
-Source URLs and hashes remain in `assets/components/sources.json`.
-
-Four PCB mounting holes locate the board: the upper pair is at
-X ±27, Y 44.75 mm; the lower mounts are at (−25.5, −36.5) and (+28, −29) mm. Each 2.7 mm hole has
-a 3.2 mm copper keepout on every layer. The board seats at Z +0.8 on rear-cover
-bosses and the M2.5 × 4 mm screws enter from the underside. The Rev. H connector, middle keys, lower holes and edge-wrap geometry require
-fresh routing; cached copper from earlier geometry is rejected.
-Run `bun scripts/check-pcb-mounts.mjs` after the routed build to check drills,
-board edges and copper. The enclosure check verifies screwdriver access with
-the front chassis removed.
-
-![PCB mounting points in the two-part enclosure](assets/enclosure/printable-pcb-mounts.png)
-
-![Electronics with the rear cover removed](assets/enclosure/printable-open-back.png)
-
-![Transparent side view of the 16.8 mm enclosure](assets/enclosure/printable-side.png)
-
-The front navigation switches remain the low-profile SKRPACE010 parts. The
-power switch is accessible through a side slot; a coupled thumb slider is not
-included. Display flex, battery plug polarity, actual lead lengths and antenna
-coax routing still require sample verification before assembly.
+Use the [A1 PLA project](assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf),
+[five-STL ZIP](assets/enclosure/pla/ESP32-Reader-PLA-STLs.zip), or
+[editable STEP/source ZIP](assets/enclosure/pla/ESP32-Reader-PLA-CAD.zip).
+The [assembly guide](assets/enclosure/pla/PRINTING.md) explains padding,
+battery routing, rocker installation and release. Rev. J/K files are superseded;
+do not mix revisions. Original Rev. H PETG assets remain an archive.
 
 ## Board construction
 
@@ -271,7 +201,7 @@ Bottom   — components and signals
 
 Ground fills are also present on the top and bottom layers. U4 is the
 external-antenna ESP32-C3-WROOM-02U variant. Its antenna cable leads to the
-Taoglas FXP75 film modeled at X = 25, Y = 44 mm under the plastic rear cover.
+Taoglas FXP75 film modeled at X = 25, Y = 51 mm under the plastic rear cover.
 The old PCB-antenna copper keepout has been removed.
 The design requests 0.2 mm ordinary signal traces, 0.5 mm battery/USB/3.3 V
 routes, and 0.4–0.6 mm e-paper charge-pump routes. Fine-pitch escapes may be narrowed by the autorouter; inspect the routed
@@ -423,69 +353,63 @@ open. The canonical C324726 footprint places socket pin 1 on +X, with 0°
 PCB/CAD and supplier placement rotation. The edge-access heuristic warns
 because +X is the nearest outer edge; the actual internal tail enters from −Y
 with the case open, and is checked separately in CAD.
-The regenerated two-part meshes are manifold. PrusaSlicer 2.9.6+arch5 slices
-both parts and their 3MF plate without warnings using the 0.4 mm / 0.2 mm
-reference PETG profile. The plate estimate, including supports, is recorded in the current slice report. Toolpath presence for the springs, clips, snaps and upper screen
-supports, bed bounds and selected layers were checked. See the
-[slice report](assets/enclosure/stl/printability-check.json) and
-[toolpath inspection](assets/enclosure/stl/toolpath-check.json).
-The ribbon's separate drawing check requires supplier/sample acceptance; its
-collision-free CAD does not establish compatibility. A target-printer slice,
-physical screen-tail, battery lead, button travel and printed-fit checks remain
-necessary.
+The current PLA checks are recorded in
+[geometry](assets/enclosure/pla/geometry-check.json),
+[mechanics](assets/enclosure/pla/mechanics-check.json),
+[electronics](assets/enclosure/pla/electronics-check.json),
+[display mating](assets/enclosure/pla/display-connection-check.json), and
+[slicing](assets/enclosure/pla/slicer-check.json) reports. These cover nominal
+geometry and sliced toolpaths, not physical forces or durability. Older Rev. H
+PETG reports remain archived alongside the older files.
 
 ## Printable enclosure
 
-![Two parts arranged for printing on a 220 mm bed](assets/enclosure/reader-print-plate.png)
+Use the [A1 PLA project](assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf)
+and [PLA guide](assets/enclosure/pla/PRINTING.md). It has five independently
+oriented objects and uses one PLA filament; the illustrated colors are optional.
+The project includes printer settings and a checked slice. Review your actual
+filament and build plate in Bambu Studio before printing.
 
-The [print package](assets/enclosure/esp32-reader-printable-stls.zip)
-contains two bed-oriented STLs, a geometry-only
-[3MF plate](assets/enclosure/reader-print-plate.3mf), and the
-[print instructions](assets/enclosure/PRINTING.md). The separate
-[STLs](assets/enclosure/print/) are also available. Files marked `DO-NOT-PRINT`
-are inspection gauges. The integral keys, cover snaps and screen clips require PETG and removable
-supports beneath their projecting leaves. Choose your actual printer and filament
-preset before slicing; no printer-specific G-code is supplied.
-
-To regenerate the meshes from source, install Blender and run:
+To regenerate exact CAD, GLBs, oriented STLs and the geometry-only fallback
+plate, install Python 3 with CadQuery 2.7 and run:
 
 ```sh
-blender --background --python-exit-code 1 --python scripts/generate-printable-enclosure.py
-```
-
-The generator updates the STL files, matching GLBs for the tscircuit
-assembly, mesh checks, and ZIP package. The [print guide](assets/enclosure/PRINTING.md)
-also gives the component-clearance and preview-render commands.
-
-Before release checks, refresh lossless CAD/print backups after editing binary models:
-
-```sh
+python3 scripts/prepare-pla-assets.py
+blender -b --python-exit-code 1 --python scripts/generate-pla-harness.py
+python3 scripts/check-pla-mechanics.py
 python3 scripts/package-build-assets.py
+bun run build:release
+bun run export:assembly
+blender -b --python-exit-code 1 --python scripts/check-pla-electronics.py
+blender -b --python-exit-code 1 --python scripts/check-display-connection.py -- dist/index/assembly.glb --pla
+blender -b --python-exit-code 1 --python scripts/render-pla-enclosure.py
 ```
 
-The prebuild restores missing GLB and STL files from checksum-verified, compressed
-JSON sources. This handles Git imports that omit printable STL binaries. Direct
-publication also omits duplicate PNG/GLB/STL input files and reconstructs them
-before building; the generated website still includes the original binary files.
-
-After the release checks pass, commit the source and publish with
-`bun run push:release`, then push the commit to GitHub. Log in with `tsci login`
-first. This command publishes the committed runtime files, with original STEP
-models in their small ZIP archives. It creates an unready release, uploads every
-file, verifies the complete file list and SHA-256 hashes against the registry,
-and only then marks the release ready to build. Failed uploads or verification
-leave the release unready, so a cloud build cannot start with partial sources.
-The version advances past both the local and latest registry versions. Direct
-`tsci push` does not honor `.gitignore` and can upload local check fixtures and caches.
-Prebuild restores downloads and PNG previews from tracked STEP/STL/JSON sources
-because the Git importer omits ZIP and image files. Re-rendering also refreshes
-the checksummed preview restore sources.
-
-Run the publish sequencing regression checks without registry credentials:
+The printer project must be re-sliced after geometry changes. Run
+`scripts/slice-pla-enclosure.py --help` for Bambu Studio CLI packaging.
+Generate drawings and the interactive assembly after the native export and renders:
 
 ```sh
-node --test scripts/publish-release.test.mjs
+bun run build:assembly-viewer
+bun run drawings
 ```
+
+After final slicing and rendering, verify the functional toolpaths and refresh the downloadable packages and
+lossless build backups:
+
+```sh
+python3 scripts/check-pla-toolpaths.py
+python3 scripts/package-pla-enclosure.py
+python3 scripts/package-build-assets.py
+bun run build:preview-assets
+bun run check:cad-assets
+```
+
+Prebuild restores checksum-verified binary assets from compressed JSON sources
+when Git imports omit them. The source publisher uploads the complete committed
+snapshot, verifies every file and hash, then queues the build. Commit all changes
+before `bun run push:release`; authenticate with `tsci login` first.
+The release sequencing tests run with `node --test scripts/publish-release.test.mjs`.
 
 ## Fabrication files
 

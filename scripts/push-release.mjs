@@ -31,7 +31,8 @@ try {
   execFileSync("git", ["archive", "--format=tar", "--output", archive, "HEAD"], { cwd: root });
   execFileSync("tar", ["-xf", archive, "-C", project]);
   const committed = execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" }).split("\0").filter(Boolean);
-  const reconstructed = (file) => /\.(step|png|glb|stl)$/i.test(file);
+  const reconstructed = (file) => /\.(step|png|glb|stl)$/i.test(file) ||
+    (file.startsWith("assets/enclosure/pla/") && /\.(3mf|zip)$/i.test(file));
   for (const file of committed.filter(reconstructed))
     await rm(path.join(project, file));
   const files = committed.filter((file) => !file.split("/").some((part) => part.startsWith(".")) && !reconstructed(file) && !file.startsWith("dist/") && !file.startsWith("node_modules/"));

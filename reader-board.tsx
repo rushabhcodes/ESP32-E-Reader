@@ -28,6 +28,8 @@ export function EReaderBoard() {
 			width="62.5mm"
 			height="95.08mm"
 			outline={boardOutline}
+			// This design supplies a complete routing strategy for all remaining nets.
+			routeRemaining
 			doubleSidedAssembly
 			layers={4}
 			thickness="1.6mm"

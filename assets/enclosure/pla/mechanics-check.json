@@ -1,0 +1,22 @@
+{
+  "revision": "L-PLA-SUPPORT-FREE",
+  "status": "pass",
+  "checks": 349,
+  "maximum_overlap_mm3": 0.0,
+  "printed_parts": 5,
+  "rocker_angle_range_deg": [
+    -5.5,
+    5.5
+  ],
+  "rocker_samples_each": 23,
+  "snap_minimum_thickness_mm": 1.4,
+  "snap_width_mm": 12,
+  "snap_retraction_envelope_mm": 0.45,
+  "blocked_opening_overlaps_mm3": [
+    1.0954803796408046,
+    1.0499687500003152,
+    1.0954803796409707,
+    1.0499687500004815
+  ],
+  "scope": "Nominal rigid geometry and assumed snap retraction envelopes, not force, fatigue or physical fit certification."
+}

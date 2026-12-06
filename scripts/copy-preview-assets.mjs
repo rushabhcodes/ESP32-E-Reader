@@ -25,6 +25,8 @@ const enclosure = [
   "stl/battery-connection-check.json", "stl/display-interface-check.json", "stl/toolpath-check.json", "stl/display-retainer-check.json", "stl/display-connection-check.json", "stl/printability-check.json",
 ];
 files.push(...enclosure.map((name) => "assets/enclosure/" + name));
+const pla = JSON.parse(await readFile(path.join(root, "assets/enclosure/pla/downloads.json"), "utf8"));
+files.push("assets/enclosure/pla/downloads.json", ...pla.files.map((name) => "assets/enclosure/pla/" + name));
 // The browser loads OBJ/GLB. Keep supplier STEP originals together in a ZIP;
 // copying every STEP twice made registry finalization exceed its time limit.
 for (const file of files) {

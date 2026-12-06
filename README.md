@@ -469,13 +469,23 @@ publication also omits duplicate PNG/GLB/STL input files and reconstructs them
 before building; the generated website still includes the original binary files.
 
 After the release checks pass, commit the source and publish with
-`bun run push:release`, then push the commit to GitHub. This command runs
-`tsci push` from the committed runtime files, with original STEP
-models in their small ZIP archives, because direct `tsci push`
-does not honor `.gitignore` and can upload local check fixtures and caches.
+`bun run push:release`, then push the commit to GitHub. Log in with `tsci login`
+first. This command publishes the committed runtime files, with original STEP
+models in their small ZIP archives. It creates an unready release, uploads every
+file, verifies the complete file list and SHA-256 hashes against the registry,
+and only then marks the release ready to build. Failed uploads or verification
+leave the release unready, so a cloud build cannot start with partial sources.
+The version advances past both the local and latest registry versions. Direct
+`tsci push` does not honor `.gitignore` and can upload local check fixtures and caches.
 Prebuild restores downloads and PNG previews from tracked STEP/STL/JSON sources
 because the Git importer omits ZIP and image files. Re-rendering also refreshes
 the checksummed preview restore sources.
+
+Run the publish sequencing regression checks without registry credentials:
+
+```sh
+node --test scripts/publish-release.test.mjs
+```
 
 ## Fabrication files
 

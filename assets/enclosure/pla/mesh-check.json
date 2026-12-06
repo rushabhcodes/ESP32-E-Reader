@@ -1,5 +1,5 @@
 {
-  "revision": "M-PLA-SLIM",
+  "revision": "N-PLA-NARROW",
   "parts": {
     "front-bezel": {
       "watertight": true,
@@ -7,12 +7,12 @@
       "components": 1,
       "degenerate_triangles": 0,
       "triangles": 9888,
-      "volume_mm3": 23604.6441,
-      "cad_volume_error_percent": 0.00076,
+      "volume_mm3": 22951.0762,
+      "cad_volume_error_percent": 0.00078,
       "bounds_mm": [
         [
-          -38.0,
-          38.0
+          -37.5,
+          37.5
         ],
         [
           -62.5,
@@ -23,16 +23,16 @@
           7.9
         ]
       ],
-      "sha256": "4ceac8b504732f639212ea0d6cdb15ffe80e84ce63ce64b198051d4a10086346"
+      "sha256": "6a6e3064089fc791154b885bfd2fe5356747e7d70bb5f3870018d698e3912a66"
     },
     "display-carrier": {
       "watertight": true,
       "consistent_winding": true,
       "components": 1,
       "degenerate_triangles": 0,
-      "triangles": 8894,
-      "volume_mm3": 5020.1883,
-      "cad_volume_error_percent": 0.00063,
+      "triangles": 9774,
+      "volume_mm3": 4952.5743,
+      "cad_volume_error_percent": 0.00058,
       "bounds_mm": [
         [
           -32.799999,
@@ -47,20 +47,20 @@
           4.6
         ]
       ],
-      "sha256": "e501bcf42031d85e865f3b26b4c0f5f0fd12813da98db3630f2dbb2e20c9ea01"
+      "sha256": "393620c5405d7442ce7a7e81bb41182963e7deb30759e561dac95c92522ffef5"
     },
     "rear-shell": {
       "watertight": true,
       "consistent_winding": true,
       "components": 1,
       "degenerate_triangles": 0,
-      "triangles": 20274,
-      "volume_mm3": 32259.5073,
-      "cad_volume_error_percent": 0.00097,
+      "triangles": 19830,
+      "volume_mm3": 31906.8575,
+      "cad_volume_error_percent": 0.00101,
       "bounds_mm": [
         [
-          -38.0,
-          38.0
+          -37.5,
+          37.5
         ],
         [
           -62.5,
@@ -71,7 +71,7 @@
           16.700001
         ]
       ],
-      "sha256": "6b382240e782a53d3c35dc57e62f7b22dc92df2dd4b9fb8ee2ca9ee509162881"
+      "sha256": "5125b2a9a825a11fe243e208221f1dd45079b7df9d7844cfccf5ae1663721007"
     },
     "rocker-left": {
       "watertight": true,

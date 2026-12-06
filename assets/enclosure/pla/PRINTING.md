@@ -1,14 +1,24 @@
-# Rev. M: slim snap-fit PLA enclosure for Bambu A1
+# Rev. N: slim snap-fit PLA enclosure for Bambu A1
 
 Open **ESP32-Reader-PLA-A1-project.3mf** in Bambu Studio. This is the new
 **five-piece** version: bezel, screen/PCB carrier, back and two solid rocker
-bars. It replaces Rev. J/K/L; do not mix their parts. Outside: **76 × 125 × 21.3 mm**.
+bars. It replaces Rev. J/K/L/M; do not mix their parts. Outside: **75 × 125 × 21.3 mm**.
 
 [Interactive 3D assembly](assembly.html) - rotate, zoom, separate and hide layers.
 [Engineering drawings (PDF)](ESP32-Reader-Engineering-Drawings.pdf) - five A3
 sheets with overall dimensions, part views and interface details.
 
 ## What changed
+
+- Width is **75 mm instead of 76 mm** (0.5 mm removed on each side). Catches
+  and receivers move inward together; the carrier gains reliefs beside them.
+  The lower PCB fences move above the catches to keep their retraction clear.
+  Checked minimum gaps: **0.5025 mm** from a retracted catch to the carrier,
+  and **0.3384 mm** to a fully pressed rocker across 23 sampled angles.
+  The latter is the limiting simultaneous-motion case; further narrowing
+  needs a new latch/button arrangement. R0.6 beam corners also preserve
+  **0.447 mm minimum** free space behind the upper tabs near the shell corners.
+  Empty prints still need a fit check.
 
 - Overall depth is **21.3 mm instead of 23.4 mm** (2.1 mm / 9% less).
 - Top-to-bottom height is **125 mm instead of 132 mm**. The carrier is
@@ -29,7 +39,8 @@ sheets with overall dimensions, part views and interface details.
 [Protolabs Network's enclosure guide](https://www.hubs.com/knowledge-base/enclosure-design-3d-printing-step-step-guide/)
 recommends starting with 2 mm walls, component clearance and reinforcing ribs.
 [Prusa's modeling guidance](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135)
-places four 0.4 mm nozzle perimeters around 1.8 mm, depending on slicer settings.
+places four 0.4 mm nozzle perimeters around 1.8 mm, depending on slicer settings,
+and suggests at least 0.3 mm as an initial clearance for movable parts.
 We chose 2.0 mm shell walls and kept extra material at the catches and glass.
 
 [Protolabs' snap-fit guidance](https://www.hubs.com/knowledge-base/how-design-snap-fit-joints-3d-printing/)
@@ -58,8 +69,8 @@ The saved project has **five oriented objects on one A1 plate**:
 
 The official Bambu Studio slice has zero support extrusion, no floating-region
 warnings and no mesh repairs. It includes short bridges and sloping overhangs;
-this is still a print prototype. Estimated material **68.08 g**, total time
-**2 h 18 min**; actual PLA and printer settings affect these estimates.
+this is still a print prototype. Estimated material **67.01 g**, total time
+**2 h 16 min**; actual PLA and printer settings affect these estimates.
 Choose your actual filament and bed in Bambu Studio, then reslice.
 Do not send the bundled G-code directly to a different printer.
 

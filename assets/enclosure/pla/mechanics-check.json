@@ -1,7 +1,7 @@
 {
-  "revision": "M-PLA-SLIM",
+  "revision": "N-PLA-NARROW",
   "status": "pass",
-  "checks": 353,
+  "checks": 453,
   "maximum_overlap_mm3": 0.0,
   "printed_parts": 5,
   "hard_stop_contact_mm2": [
@@ -19,10 +19,13 @@
   "snap_width_mm": 12,
   "snap_retraction_envelope_mm": 0.45,
   "blocked_opening_overlaps_mm3": [
-    1.0499687500003152,
-    1.0535739884914304,
-    1.0499687500004815,
-    1.053573988491703
+    1.0499687500003134,
+    1.0535739884914488,
+    1.0499687500004797,
+    1.0535739884917017
   ],
+  "minimum_free_snap_wall_gap_mm": 0.447,
+  "minimum_retracted_snap_carrier_gap_mm": 0.5025,
+  "minimum_retracted_snap_pressed_rocker_gap_mm": 0.3384,
   "scope": "Nominal rigid geometry, stop contact and assumed snap retraction envelopes, not force, fatigue or physical fit certification."
 }

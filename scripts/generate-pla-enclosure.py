@@ -21,6 +21,7 @@ def xz(profile,y,width):return cq.Workplane('XZ').polyline(profile).close().extr
 W,H,_=SPEC['outside_mm'];Y=SPEC['center_y'];front_z=SPEC['front_z'];carrier_z=SPEC['carrier_front_z'];seat_z=SPEC['pcb_seat_z'];rear_z=SPEC['rear_outer_z'];inner_z=SPEC['rear_inner_z'];wall=SPEC['wall_mm']
 bx,by,bz=SPEC['battery_center_mm'];battery_bottom=bz-2.8
 key_x=SPEC['keys']['centers_x'];rockers={}
+snap_x=SPEC['closure']['center_x_mm'];snap_shift=snap_x-34.5
 front=rect(W,H,front_z,-.5,y=Y,r=6).cut(rect(W-2*wall,H-2*wall,carrier_z,-.4,y=Y,r=6-wall))
 front=front.cut(rect(52.8,87.2,front_z-.1,1.3,y=18.22,r=1.8)).cut(rect(56.9,97.3,-4.8,1.3,y=15.31,r=1.3))
 front=front.cut(rect(24.4,24,-3.95,1.4,0,-43))
@@ -45,9 +46,15 @@ for mid in [-22,22]:
  carrier=carrier.cut(between((mid,-45.8,-4.2),(mid,-39.2,-4.2),4.4))
 # Broad corner fences replace the four easily chipped locating pins.
 for side in [-1,1]:
- for y in [-40,45.5]:carrier=fuse(carrier,rect(1.3,6,-.85,1.4,side*32.15,y,.2))
+ for fence in SPEC['pcb_side_fences']:
+  carrier=fuse(carrier,rect(1.3,fence['length_mm'],-.85,1.4,side*32.15,fence['center_y_mm'],.2))
  carrier=fuse(carrier,rect(4.3,2,-.85,1.4,side*30.65,49.3,.2))
 carrier=fuse(carrier,rect(6,2,-.85,1.4,-23,-48.3,.2))
+# Reliefs preserve the full inward latch travel after narrowing the shell.
+for side in [-1,1]:
+ for y in SPEC['closure']['centers_y_mm']:
+  edge=SPEC['carrier_snap_relief_edge_x_mm']
+  carrier=carrier.cut(rect(4,13,carrier_z-.1,1.5,side*(edge+2),y,.2))
 rear=rect(W,H,-.3,rear_z,y=Y,r=6).cut(rect(W-2*wall,H-2*wall,-.4,inner_z,y=Y,r=6-wall))
 # Thick, straight hard-stop columns are all continuous with the rear floor.
 for x in SPEC['hard_stop_centers_x_mm']:
@@ -55,7 +62,8 @@ for x in SPEC['hard_stop_centers_x_mm']:
 # Supported outboard ribs and short chamfered pressure feet. No hanging arms.
 for m in MOUNTS:
  x,y=m['x'],m['y'];side=1 if x>0 else -1
- rib=rect(36.0-abs(x),3.2,3.2,inner_z+.05,side*(36+abs(x))/2,y,.4)
+ rib_end=W/2-wall+.05
+ rib=rect(rib_end-abs(x),3.2,3.2,inner_z+.05,side*(rib_end+abs(x))/2,y,.4)
  neck=circle(3.2,3.2,inner_z+.05,x,y)
  transition=cq.Solid.makeCone(2.2,1.6,.8,cq.Vector(x,y,3.2))
  rear=fuse(rear,rib,neck,transition,circle(4.4,1.1,3.21,x,y))
@@ -66,25 +74,24 @@ rear=fuse(rear,rect(50.2,1.6,battery_bottom-.4,inner_z+.05,bx,by-(34.4+guide_gap
 snaps={};snap_hooks={}
 for side in [-1,1]:
  for i,y in enumerate(SPEC['closure']['centers_y_mm']):
-  # Keep the receiver land at its proven location while thinning the rest
-  # of the shell. Moving that land outward would remove the hook's bite.
+  # The receiver, bay and hook move together, retaining the original bite.
   receiver=rect(2.4,15,carrier_z,-.5,side*(W/2-1.2),y,.2)
   front=fuse(front,receiver.intersect(rect(W,H,carrier_z,-.5,y=Y,r=6)))
   # Vertical tabs start on the rear floor; the hook grows outward at <45°.
-  beam=rect(1.4,12,-3.2,inner_z-1.95,side*34.5,y,.25)
-  wa=cq.Workplane('XY').center(side*34.5,y).rect(1.4,12).wire().val().translate((0,0,inner_z-2.0))
-  wb=cq.Workplane('XY').center(side*34.5,y).rect(2.2,14).wire().val().translate((0,0,inner_z+.05))
+  beam=rect(1.4,12,-3.2,inner_z-1.95,side*snap_x,y,SPEC['closure']['beam_plan_corner_radius_mm'])
+  wa=cq.Workplane('XY').center(side*snap_x,y).rect(1.4,12).wire().val().translate((0,0,inner_z-2.0))
+  wb=cq.Workplane('XY').center(side*snap_x,y).rect(2.2,14).wire().val().translate((0,0,inner_z+.05))
   root=cq.Solid.makeLoft([wa,wb])
-  hook=xz([(side*x,z) for x,z in [(33.8,-3.8),(35.1,-3.8),(35.85,-2.8),(35.85,-2.4),(35.1,-1.6),(33.8,-1.6)]],y,12)
+  hook=xz([(side*(x+snap_shift),z) for x,z in [(33.8,-3.8),(35.1,-3.8),(35.85,-2.8),(35.85,-2.4),(35.1,-1.6),(33.8,-1.6)]],y,12)
   snaps[f'snap-{side}-{i}']=fuse(beam,root,hook)
   # Clearance bay and sloping receiver give 0.15 mm nominal closure play.
-  bay=rect(2.5,13,-4.25,1.4,side*34.3,y,.3)
-  pocket=xz([(side*x,z) for x,z in [(35.45,-4.25),(38.2,-4.25),(38.2,-2.25),(35.85,-2.25),(35.45,-1.8233)]],y,13)
+  bay=rect(2.5,13,-4.25,1.4,side*(34.3+snap_shift),y,.3)
+  pocket=xz([(side*(x+snap_shift),z) for x,z in [(35.45,-4.25),(38.2,-4.25),(38.2,-2.25),(35.85,-2.25),(35.45,-1.8233)]],y,13)
   front=front.cut(bay).cut(pocket)
 for x,y,width,low,high in [(37,36.3,16,-1.6,5.6),(-37,-18.5,19,-.6,4.3),(37,14.105,10,-1,3.5)]:
  opening=rect(16,width,min(low,-.5),high,x,y)
  front=front.cut(opening);rear=rear.cut(opening)
-scallop=cq.Solid.makeSphere(5.2,cq.Vector(38,14.105,1.1));front=front.cut(scallop);rear=rear.cut(scallop)
+scallop=cq.Solid.makeSphere(5.2,cq.Vector(W/2,14.105,1.1));front=front.cut(scallop);rear=rear.cut(scallop)
 for y in [-31.007,23.073]:rear=rear.cut(between((-41,y,8),(-29.44,y,2.22),2))
 hull=rect(W,H,-4.3,rear_z+.1,y=Y,r=6);rear_rigid=rear.intersect(hull);rear=fuse(rear,*snaps.values()).intersect(hull)
 parts={'front-bezel':front.clean(),'display-carrier':carrier.clean(),'rear-shell':rear.clean(),**rockers}

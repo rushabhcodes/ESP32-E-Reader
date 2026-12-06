@@ -1,8 +1,8 @@
-# ESP32 E-Reader — Rev. M PLA enclosure
+# ESP32 E-Reader — Rev. N PLA enclosure
 
 A four-layer, battery-powered e-reader PCB built around the ESP32-C3 and a
 high-resolution four-color e-paper display. This repository contains the
-[tscircuit](https://tscircuit.com/) implementation of the **Rev. B PCB and Rev. M enclosure**,
+[tscircuit](https://tscircuit.com/) implementation of the **Rev. B PCB and Rev. N enclosure**,
 including the schematic, PCB layout, component data, printable case, and
 fabrication export workflow.
 
@@ -10,7 +10,7 @@ fabrication export workflow.
 
 | Specification | Current design |
 | --- | --- |
-| Enclosure outside | **76 × 125 × 21.3 mm**, Rev. M snap-fit PLA prototype |
+| Enclosure outside | **75 × 125 × 21.3 mm**, Rev. N snap-fit PLA prototype |
 | PCB | 62.5 × 95.08 × 1.6 mm; four copper layers |
 | Display | Waveshare 3.97inch e-Paper (G), raw display only; 480 × 800, four colors, no frontlight |
 | Processor | ESP32-C3-WROOM-02U-N4; 4 MB flash, Wi-Fi, Bluetooth LE, external antenna |
@@ -25,16 +25,16 @@ does not contain e-reader firmware. Battery runtime, display cable fit, and
 final printed fit have not been measured on an assembled device.
 
 [**View the enclosure on tscircuit.com**](https://tscircuit.com/rushabhcodes/ESP32-E-Reader#3d) ·
-[**Open the exploded assembly viewer**](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/assembly.html) -
+[**Open the exploded assembly viewer**](https://rushabhcodes--esp32-e-reader-v1-0-103.tscircuit.app/assets/enclosure/pla/assembly.html) -
 rotate, zoom, separate layers and toggle the bezel, rockers, screen, carrier,
-PCB, battery and rear shell. [Engineering drawings (five A3 sheets, PDF)](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/ESP32-Reader-Engineering-Drawings.pdf)
+PCB, battery and rear shell. [Engineering drawings (five A3 sheets, PDF)](https://rushabhcodes--esp32-e-reader-v1-0-103.tscircuit.app/assets/enclosure/pla/ESP32-Reader-Engineering-Drawings.pdf)
 include overall dimensions, printed-part views, snap details and mounting interfaces.
 
 Built with **tscircuit 0.0.3313** and CLI **0.1.2497**, pinned in the lockfile.
 
-![Front of the dimensioned e-reader print prototype](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/assembled.png)
+![Front of the dimensioned e-reader print prototype](https://rushabhcodes--esp32-e-reader-v1-0-103.tscircuit.app/assets/enclosure/pla/assembled.png)
 
-![Exploded view of the screen, PCB, battery and rear cover](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/exploded.png)
+![Exploded view of the screen, PCB, battery and rear cover](https://rushabhcodes--esp32-e-reader-v1-0-103.tscircuit.app/assets/enclosure/pla/exploded.png)
 
 ## Display
 
@@ -77,7 +77,7 @@ The two main 0.6 mm bends remain installation assumptions, not an OEM rating.
 The [ribbon preview](https://rushabhcodes--esp32-e-reader-v1-0-94.tscircuit.app/assets/enclosure/display-ribbon-connection.png) shows
 this nominal route.
 
-The current Rev. M enclosure is a rigid PLA sandwich with a front bezel,
+The current Rev. N enclosure is a rigid PLA sandwich with a front bezel,
 removable screen/PCB carrier and rear shell. It keeps the panel, PCB and J2
 positions. The battery is repositioned left and upward in plan and lowered
 1.7 mm relative to Rev. L, clearing the supported retaining ribs and BT1. The four navigation faces sit beside the protected central
@@ -159,7 +159,7 @@ play is 0.29 mm, travel about 0.53 mm, and switch compression about 0.24 mm.
 This requires bottom-side switch assembly. Printed fit and switch forces
 still require a physical prototype.
 
-## PLA enclosure: Rev. M
+## PLA enclosure: Rev. N
 
 The enclosure uses **five sturdy printed parts**: a bezel, padded screen/PCB
 carrier, snap-on back and two rigid rocker bars. Four broad upright catches
@@ -167,33 +167,37 @@ replace the thin horizontal hooks. The rockers remove the flexible PLA button
 leaves, broad fences replace PCB locating pins, and full-depth ribs support the
 retaining feet. No screws, nuts or magnets are needed.
 
-The **76 × 125 × 21.3 mm** body is **2.1 mm (9%) slimmer than Rev. L**.
-Its height is **125 mm instead of 132 mm**: the carrier ends are trimmed and
+The **75 × 125 × 21.3 mm** body is **2.1 mm (9%) slimmer than Rev. L**.
+Width is **75 mm instead of 76 mm**: catches move inward by 0.5 mm per side,
+with carrier reliefs to preserve their travel. Its height is **125 mm instead of 132 mm**: the carrier ends are trimmed and
 the lower catches and closure stops are repositioned. PCB, display and buttons
 keep their positions. Nominal side/back walls are **2.0 mm instead of 2.4 mm**; snap receiver lands
 remain 2.4 mm, and the glass ledge, carrier and solid rockers retain their
 reinforcement. The pack center moves to X -4.2, Y +7.5, Z +7.6 mm in the PCB
 frame so the battery can sit 1.7 mm lower beside BT1. Guides provide 0.5 mm
-nominal pouch clearance. The new route requires **120 mm free battery leads**.
+nominal pouch clearance. The narrowed case retains **0.50 mm minimum** between
+a retracted catch and the carrier, and **0.338 mm minimum** between a retracted
+catch and a fully pressed rocker. These are nominal CAD gaps; dry-fit the empty
+prints. The new route requires **120 mm free battery leads**.
 
 [Protolabs' enclosure guidance](https://www.hubs.com/knowledge-base/enclosure-design-3d-printing-step-step-guide/)
-provides the 2 mm wall starting point; the [print guide](https://github.com/rushabhcodes/ESP32-E-Reader/blob/main/assets/enclosure/pla/PRINTING.md)
+provides the 2 mm wall starting point; the [print guide](https://rushabhcodes--esp32-e-reader-v1-0-103.tscircuit.app/assets/enclosure/pla/PRINTING.md)
 records the Prusa and PLA enclosure references, fit allowances and PLA clip
 limitations. These guidelines support the prototype choices; they do not
 replace an empty printed fit and latch test.
 
 All five parts fit one Bambu A1 plate with **supports disabled**. The official
 slice has zero support toolpaths, no floating-region warnings and no mesh
-repairs. Short bridges remain. Estimated total: **2 h 18 min / 68.08 g PLA**.
+repairs. Short bridges remain. Estimated total: **2 h 16 min / 67.01 g PLA**.
 Physical fit, latch force and PLA fatigue still need an empty prototype print.
 
-![Five-piece PLA enclosure](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/assembled.png)
-![Screen, carrier, PCB and snap-on rear](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/exploded.png)
+![Five-piece PLA enclosure](https://rushabhcodes--esp32-e-reader-v1-0-103.tscircuit.app/assets/enclosure/pla/assembled.png)
+![Screen, carrier, PCB and snap-on rear](https://rushabhcodes--esp32-e-reader-v1-0-103.tscircuit.app/assets/enclosure/pla/exploded.png)
 
-Use the [A1 PLA project](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf),
-[five-STL ZIP](https://raw.githubusercontent.com/rushabhcodes/ESP32-E-Reader/main/assets/enclosure/pla/ESP32-Reader-PLA-STLs.zip), or
-[editable STEP/source ZIP](https://raw.githubusercontent.com/rushabhcodes/ESP32-E-Reader/main/assets/enclosure/pla/ESP32-Reader-PLA-CAD.zip).
-The [assembly guide](https://github.com/rushabhcodes/ESP32-E-Reader/blob/main/assets/enclosure/pla/PRINTING.md) explains padding,
+Use the [A1 PLA project](https://rushabhcodes--esp32-e-reader-v1-0-103.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf),
+[five-STL ZIP](https://rushabhcodes--esp32-e-reader-v1-0-103.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-STLs.zip), or
+[editable STEP/source ZIP](https://rushabhcodes--esp32-e-reader-v1-0-103.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-CAD.zip).
+The [assembly guide](https://rushabhcodes--esp32-e-reader-v1-0-103.tscircuit.app/assets/enclosure/pla/PRINTING.md) explains padding,
 battery routing, rocker installation and release. Rev. J/K/L files are superseded;
 do not mix revisions. Original Rev. H PETG assets remain an archive.
 
@@ -348,10 +352,12 @@ Update the checked-in schematic, PCB, and 3D snapshots with:
 bun run snapshot:update
 ```
 
-The current PCB candidate builds locally with **224 routed traces and 207
+The current PCB candidate builds locally with **228 routed traces and 161
 ordinary through vias**, with zero build errors and no Gerber-derived shorts
-on top, bottom, inner1 or inner2. Netlist, schematic placement, PCB placement,
-TypeScript, mounting-hole copper clearance and the 87-row assembly export pass.
+on top, bottom, inner1 or inner2. Netlist, PCB placement (zero errors), TypeScript, mounting-hole copper clearance
+and the 87-row assembly export pass. The existing C16/D2/D3 schematic spacing
+recommendation and internal BT1/J2 connector-access warnings remain; this
+enclosure revision leaves all 1,956 PCB records unchanged.
 The offset ribbon and screen clear the PCB, component meshes, battery and case
 in the nominal CAD checks. Sampled enclosure assembly/release paths pass.
 The export guard verifies the offset J2 location and requires pins 1, 4, 6, 7
@@ -363,23 +369,23 @@ PCB/CAD and supplier placement rotation. The edge-access heuristic warns
 because +X is the nearest outer edge; the actual internal tail enters from −Y
 with the case open, and is checked separately in CAD.
 The current PLA checks are recorded in
-[geometry](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/geometry-check.json),
-[mechanics](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/mechanics-check.json),
-[electronics](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/electronics-check.json),
-[display mating](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/display-connection-check.json), and
-[slicing](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/slicer-check.json) reports. These cover nominal
+[geometry](https://rushabhcodes--esp32-e-reader-v1-0-103.tscircuit.app/assets/enclosure/pla/geometry-check.json),
+[mechanics](https://rushabhcodes--esp32-e-reader-v1-0-103.tscircuit.app/assets/enclosure/pla/mechanics-check.json),
+[electronics](https://rushabhcodes--esp32-e-reader-v1-0-103.tscircuit.app/assets/enclosure/pla/electronics-check.json),
+[display mating](https://rushabhcodes--esp32-e-reader-v1-0-103.tscircuit.app/assets/enclosure/pla/display-connection-check.json), and
+[slicing](https://rushabhcodes--esp32-e-reader-v1-0-103.tscircuit.app/assets/enclosure/pla/slicer-check.json) reports. These cover nominal
 geometry and sliced toolpaths, not physical forces or durability. Older Rev. H
 PETG reports remain archived alongside the older files.
 
 ## Printable enclosure
 
-Use the [A1 PLA project](https://rushabhcodes--esp32-e-reader-v1-0-101.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf)
-and [PLA guide](https://github.com/rushabhcodes/ESP32-E-Reader/blob/main/assets/enclosure/pla/PRINTING.md). It has five independently
+Use the [A1 PLA project](https://rushabhcodes--esp32-e-reader-v1-0-103.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf)
+and [PLA guide](https://rushabhcodes--esp32-e-reader-v1-0-103.tscircuit.app/assets/enclosure/pla/PRINTING.md). It has five independently
 oriented objects and uses one PLA filament; the illustrated colors are optional.
 The project includes printer settings and a checked slice. Review your actual
 filament and build plate in Bambu Studio before printing.
 
-All five printable STLs pass an independent [mesh check](https://raw.githubusercontent.com/rushabhcodes/ESP32-E-Reader/main/assets/enclosure/pla/mesh-check.json):
+All five printable STLs pass an independent [mesh check](https://rushabhcodes--esp32-e-reader-v1-0-103.tscircuit.app/assets/enclosure/pla/mesh-check.json):
 one watertight shell per part, consistent winding, no collapsed triangles and
 separate objects inside the A1 bed. The STL exporter
 uses the same clean welded shell as the 3MF. Print and dry-fit the empty enclosure before installing glass.

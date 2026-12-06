@@ -9,16 +9,16 @@
     {
       "part": "front-bezel",
       "min_mm": [
-        7.0,
+        7.5,
         27.5,
         0.0
       ],
       "max_mm": [
-        83.0,
+        82.5,
         152.5,
         7.9
       ],
-      "volume_mm3": 23604.823
+      "volume_mm3": 22951.255
     },
     {
       "part": "display-carrier",
@@ -32,21 +32,21 @@
         149.75,
         4.6
       ],
-      "volume_mm3": 5020.22
+      "volume_mm3": 4952.603
     },
     {
       "part": "rear-shell",
       "min_mm": [
-        92.0,
+        92.5,
         27.5,
         -0.0
       ],
       "max_mm": [
-        168.0,
+        167.5,
         152.5,
         16.7
       ],
-      "volume_mm3": 32259.82
+      "volume_mm3": 31907.179
     },
     {
       "part": "rocker-left",

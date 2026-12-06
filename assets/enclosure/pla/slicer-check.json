@@ -23,14 +23,14 @@
   "plate_count": 1,
   "return_code": 0,
   "warning": "",
-  "filament_g": 68.08,
-  "estimated_seconds": 8258,
+  "filament_g": 67.01,
+  "estimated_seconds": 8144,
   "gcode_summary": [
-    "; model printing time: 2h 11m 20s; total estimated time: 2h 17m 37s",
+    "; model printing time: 2h 9m 26s; total estimated time: 2h 15m 44s",
     "; total layer number: 84",
-    "; total filament weight [g] : 68.08"
+    "; total filament weight [g] : 67.01"
   ],
-  "project_sha256": "30efde5f41e535751644d1c3993e425e7e57af9b07074e18ca135a2ea6b2fa46",
-  "geometry_plate_sha256": "7b2c3c4937e366f568c63bf45fcac507fa967126b495a3401775790ab2345f74",
+  "project_sha256": "80f3720fd658a8122174788c241bcbe4de530012269637c47d2be157b394d3e1",
+  "geometry_plate_sha256": "62cdc140670cb506a37b617e26f19b8b0fbca531f143b234e35258683eaef22e",
   "scope": "Actual A1 PLA slice and object/toolpath checks. No print has been physically tested; verify lock and screen fit before installing electronics."
 }

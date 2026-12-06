@@ -1,13 +1,13 @@
 {
-  "revision": "M-PLA-SLIM",
+  "revision": "N-PLA-NARROW",
   "parts": {
     "front-bezel": {
       "solids": 1,
-      "volume_mm3": 23604.823,
+      "volume_mm3": 22951.255,
       "bounds_mm": [
         [
-          -38.0,
-          38.0
+          -37.5,
+          37.5
         ],
         [
           -57.0,
@@ -21,7 +21,7 @@
     },
     "display-carrier": {
       "solids": 1,
-      "volume_mm3": 5020.22,
+      "volume_mm3": 4952.603,
       "bounds_mm": [
         [
           -32.8,
@@ -39,11 +39,11 @@
     },
     "rear-shell": {
       "solids": 1,
-      "volume_mm3": 32259.82,
+      "volume_mm3": 31907.179,
       "bounds_mm": [
         [
-          -38.0,
-          38.0
+          -37.5,
+          37.5
         ],
         [
           -57.0,

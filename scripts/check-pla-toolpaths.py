@@ -17,12 +17,13 @@ spec=json.loads((OUT/'design.json').read_text());rear_delta=spec['rear_outer_z']
 def zone(name,x,y,z,dx,dy,dz):features.append({'name':name,'box':[x-dx,x+dx,y-dy,y+dy,z-dz,z+dz],'moves':0})
 for side in [-1,1]:
  for y in spec['closure']['centers_y_mm']:
-  zone(f'snap-beam-{side}-{y}',130+side*34.5,90+spec['center_y']-y,9+rear_delta,.65,5,.8)
-  zone(f'snap-hook-{side}-{y}',130+side*35.5,90+spec['center_y']-y,17.6+rear_delta,.35,5,.3)
+  zone(f'snap-beam-{side}-{y}',130+side*spec['closure']['center_x_mm'],90+spec['center_y']-y,9+rear_delta,.65,5,.8)
+  zone(f'snap-hook-{side}-{y}',130+side*(spec['closure']['center_x_mm']+1),90+spec['center_y']-y,17.6+rear_delta,.35,5,.3)
 mounts=json.loads((ROOT/'assets/enclosure/pcb-mounts.json').read_text())['mounts']
 for i,m in enumerate(mounts):zone(f'PCB-pressure-foot-{i}',130+m['x'],90+spec['center_y']-m['y'],12.8+rear_delta,2,2,.6)
 for side in [-1,1]:
- for y in [-40,45.5]:zone(f'PCB-edge-fence-{side}-{y}',212+side*32.15,90-spec['carrier_center_y']+y,3.8,.65,2,.5)
+ for fence in spec['pcb_side_fences']:
+  y=fence['center_y_mm'];zone(f'PCB-edge-fence-{side}-{y}',212+side*32.15,90-spec['carrier_center_y']+y,3.8,.65,min(2,fence['length_mm']/2-.2),.5)
 for cx in [60,100]:
  zone(f'rocker-pivot-{cx}',cx,188.9,3,1.8,1.8,1)
  for dx in [-5.5,5.5]:zone(f'rocker-plunger-{cx}-{dx}',cx+dx,188.5,3,1.1,.3,.8)

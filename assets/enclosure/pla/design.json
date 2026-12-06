@@ -1,8 +1,8 @@
 {
-  "revision": "M-PLA-SLIM",
+  "revision": "N-PLA-NARROW",
   "material": "PLA",
   "outside_mm": [
-    76,
+    75,
     125,
     21.3
   ],
@@ -57,7 +57,7 @@
     "rear_pad_mm": 0.35,
     "retention": "padded rigid carrier and front ledge; upright snap closure"
   },
-  "assembly": "Five printed parts with 2.0 mm shell walls, broad supported snaps and rigid rocker bars. The battery is shifted left and upward in plan and lowered 1.7 mm to reduce overall depth.",
+  "assembly": "Five printed parts with 2.0 mm shell walls, broad supported snaps and rigid rocker bars. The battery is shifted left and upward in plan and lowered 1.7 mm to reduce overall depth. Width reduced by 1 mm with inward-shifted catches and carrier reliefs; all PCB, glass and button positions are retained.",
   "scope": "PLA prototype: supports-disabled slicing and nominal geometry checks do not prove physical fit, latch force, fatigue or drop resistance.",
   "service_controls": {
     "S1": {
@@ -78,7 +78,7 @@
     "rocker-right"
   ],
   "outside_including_controls_mm": [
-    76,
+    75,
     125,
     21.3
   ],
@@ -94,7 +94,9 @@
     "centers_y_mm": [
       -45,
       58
-    ]
+    ],
+    "center_x_mm": 34,
+    "beam_plan_corner_radius_mm": 0.6
   },
   "references": [
     "https://learn.adafruit.com/case-for-feather-rp2040-dvi?view=all",
@@ -132,5 +134,16 @@
   "hard_stop_depths_mm": [
     3.2,
     4.0
+  ],
+  "carrier_snap_relief_edge_x_mm": 32.3,
+  "pcb_side_fences": [
+    {
+      "center_y_mm": -36.5,
+      "length_mm": 4
+    },
+    {
+      "center_y_mm": 45.5,
+      "length_mm": 6
+    }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "revision": "N-PLA-NARROW",
+  "revision": "O-PLA-FIT-PROTOTYPE",
   "material": "PLA",
   "outside_mm": [
     75,
@@ -12,7 +12,7 @@
   "carrier_front_z": -3.2,
   "pcb_seat_z": -0.8,
   "front_seam_z": -0.5,
-  "rear_seam_z": -0.3,
+  "rear_seam_z": -0.1,
   "rear_inner_z": 10.9,
   "rear_outer_z": 12.9,
   "wall_mm": 2.0,
@@ -57,8 +57,8 @@
     "rear_pad_mm": 0.35,
     "retention": "padded rigid carrier and front ledge; upright snap closure"
   },
-  "assembly": "Five printed parts with 2.0 mm shell walls, broad supported snaps and rigid rocker bars. The battery is shifted left and upward in plan and lowered 1.7 mm to reduce overall depth. Width reduced by 1 mm with inward-shifted catches and carrier reliefs; all PCB, glass and button positions are retained.",
-  "scope": "PLA prototype: supports-disabled slicing and nominal geometry checks do not prove physical fit, latch force, fatigue or drop resistance.",
+  "assembly": "Eight printed pieces. Rev N physical fit failed; this prototype corrects side-actuation and cable access and uses outward-flexing tapered tabs with alignment lugs.",
+  "scope": "Prototype checked using supplier-model access, elastic snap and stated tolerance simulations. Physical closure, print dimensions and button feel require fit testing.",
   "service_controls": {
     "S1": {
       "name": "reset",
@@ -68,35 +68,41 @@
       "name": "wake",
       "center_y": 23.073
     },
-    "access": "Angled left-side channels for a 1.0 mm nonconductive service probe; the battery prevents a direct rear plunger."
+    "access": "Two captured horizontal printed keys operate the actual side-push plates; the slider has a captured extension cap."
   },
   "printed_parts": [
     "front-bezel",
     "display-carrier",
     "rear-shell",
     "rocker-left",
-    "rocker-right"
+    "rocker-right",
+    "reset-key",
+    "power-key",
+    "slider-cap"
   ],
   "outside_including_controls_mm": [
-    75,
+    78.1,
     125,
     21.3
   ],
   "closure": {
-    "type": "four broad upright snap tabs",
-    "leaf_length_mm": 13.3,
-    "leaf_thickness_mm": 1.4,
-    "leaf_width_mm": 12,
-    "maximum_deflection_mm": 0.45,
-    "engagement_mm": 0.25,
-    "release": "four broad side windows; occasional opening",
+    "type": "four long tapered outward-flexing wall tabs with front release windows",
+    "leaf_length_mm": 16.3,
+    "leaf_thickness_mm": 0.8,
+    "leaf_width_mm": 6,
+    "maximum_deflection_mm": 1.2,
+    "engagement_mm": 0.6,
+    "release": "Push the exposed hook outward through its front window; occasional opening",
     "receiver_wall_mm": 2.4,
     "centers_y_mm": [
       -45,
       58
     ],
-    "center_x_mm": 34,
-    "beam_plan_corner_radius_mm": 0.6
+    "center_x_mm": 37.1,
+    "beam_plan_corner_radius_mm": 0.6,
+    "root_thickness_mm": 1.2,
+    "axial_clearance_mm": 0.5,
+    "locator_clearance_mm": 0.4
   },
   "references": [
     "https://learn.adafruit.com/case-for-feather-rp2040-dvi?view=all",

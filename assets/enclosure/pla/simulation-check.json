@@ -1,0 +1,236 @@
+{
+  "revision": "O-PLA-FIT-PROTOTYPE",
+  "status": "pass",
+  "geometry_checks": 1889,
+  "native_electronics": 88,
+  "native_collision_pairs": 5954,
+  "functional_control_poses": 54,
+  "board_dimensions_mm": [
+    62.5,
+    95.08,
+    1.6
+  ],
+  "glass_dimensions_mm": [
+    56.24,
+    96.62,
+    1.1
+  ],
+  "battery_dimensions_mm": [
+    49.2,
+    68.8,
+    5.6
+  ],
+  "nominal_cover_poses": [
+    {
+      "lift_mm": 0.0,
+      "deflection_mm": 0.0
+    },
+    {
+      "lift_mm": 0.25,
+      "deflection_mm": 0.0
+    },
+    {
+      "lift_mm": 0.5,
+      "deflection_mm": 0.0
+    },
+    {
+      "lift_mm": 0.75,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 1.0,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 1.25,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 1.5,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 1.75,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 2.0,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 2.25,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 2.5,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 2.75,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 3.0,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 3.25,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 3.5,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 3.75,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 4.0,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 4.25,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 4.5,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 4.75,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 5.0,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 5.25,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 5.5,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 5.75,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 6.0,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 6.25,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 6.5,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 6.75,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 7.0,
+      "deflection_mm": 0.44999999999999996
+    },
+    {
+      "lift_mm": 7.25,
+      "deflection_mm": 0.19999999999999998
+    },
+    {
+      "lift_mm": 7.5,
+      "deflection_mm": 0.0
+    },
+    {
+      "lift_mm": 7.75,
+      "deflection_mm": 0.0
+    },
+    {
+      "lift_mm": 8.0,
+      "deflection_mm": 0.0
+    },
+    {
+      "lift_mm": 8.25,
+      "deflection_mm": 0.0
+    },
+    {
+      "lift_mm": 8.5,
+      "deflection_mm": 0.0
+    },
+    {
+      "lift_mm": 8.75,
+      "deflection_mm": 0.0
+    },
+    {
+      "lift_mm": 9.0,
+      "deflection_mm": 0.0
+    }
+  ],
+  "maximum_required_snap_deflection_mm": 0.9999999999999999,
+  "analyzed_hook_displacement_mm": 1.2,
+  "reaction_at_analyzed_displacement_N": 1.616721943844345,
+  "fea_youngs_modulus_MPa": 2060,
+  "fea_poisson_ratio": 0.35,
+  "fea_benchmark_relative_error": 0.03363550894500489,
+  "fea_reaction_mesh_convergence_relative": 0.017784182108510294,
+  "fem_to_cad_sweep_maximum_error_mm": 0.024430120569115484,
+  "deformed_contact_clearance_mm": 0.08,
+  "cover_position_offsets_mm": {
+    "X": [
+      -0.3,
+      0.3
+    ],
+    "Y": [
+      -0.2,
+      0.2
+    ]
+  },
+  "closure_stack_offsets_mm": [
+    -0.2,
+    0,
+    0.2
+  ],
+  "rev_n_failed_access_checks": [
+    {
+      "path": "S1 true side-push path",
+      "part": "rear-shell",
+      "overlap_mm3": 1.5708,
+      "pass": false
+    },
+    {
+      "path": "S2 true side-push path",
+      "part": "rear-shell",
+      "overlap_mm3": 1.5708,
+      "pass": false
+    },
+    {
+      "path": "USB cable overmold insertion",
+      "part": "front-bezel",
+      "overlap_mm3": 12.75851,
+      "pass": false
+    },
+    {
+      "path": "USB cable overmold insertion",
+      "part": "rear-shell",
+      "overlap_mm3": 41.884,
+      "pass": false
+    },
+    {
+      "path": "USB cable overmold insertion",
+      "part": "display-carrier",
+      "overlap_mm3": 20.33519,
+      "pass": false
+    },
+    {
+      "path": "slider finger access",
+      "part": "rear-shell",
+      "overlap_mm3": 29.66226,
+      "pass": false
+    }
+  ],
+  "scope": "Project PCB and supplier nominal meshes, stated cable envelope and tolerances. Elastic isotropic PLA scenario, not measurements of the user board/filament or a physical fit, strength or fatigue qualification."
+}

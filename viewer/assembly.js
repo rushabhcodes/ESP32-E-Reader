@@ -4,6 +4,7 @@ import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 const host=document.querySelector('#canvas'),status=document.querySelector('#status');
 const definitions=[
  {id:'bezel',label:'Front bezel',color:'#b8ad99',shift:-40},
+ {id:'side-controls',label:'Side keys & slider cap',color:'#ac5b34',shift:55},
  {id:'keys',label:'Solid rocker buttons',color:'#ac5b34',shift:-29},
  {id:'display',label:'Screen & padding',color:'#c9c8b7',shift:-19},
  {id:'carrier',label:'Screen / PCB carrier',color:'#526260',shift:-5},
@@ -14,6 +15,7 @@ const definitions=[
 function category(name){
  if(name==='front_chassis')return 'bezel';
  if(name==='navigation_rockers')return 'keys';
+ if(name==='side_controls')return 'side-controls';
  if(['EPD1','display_cushioning'].includes(name))return 'display';
  if(name==='display_carrier')return 'carrier';
  if(name.startsWith('battery_'))return 'battery';

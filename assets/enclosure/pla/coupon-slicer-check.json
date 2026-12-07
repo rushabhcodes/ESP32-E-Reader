@@ -1,0 +1,33 @@
+{
+  "status": "pass",
+  "slicer": "BambuStudio 02.08.02.61",
+  "printer": "Bambu Lab A1",
+  "nozzle_mm": 0.4,
+  "filament": "Generic PLA",
+  "bed": "Textured PEI Plate",
+  "layer_mm": 0.2,
+  "walls": 4,
+  "top_bottom_layers": [
+    5,
+    5
+  ],
+  "infill": "20% gyroid",
+  "supports": "disabled",
+  "parts": [
+    "front-clip-coupon",
+    "rear-clip-coupon"
+  ],
+  "plate_count": 1,
+  "return_code": 0,
+  "warning": "",
+  "filament_g": 0.93,
+  "estimated_seconds": 1065,
+  "gcode_summary": [
+    "; model printing time: 11m 28s; total estimated time: 17m 45s",
+    "; total layer number: 106",
+    "; total filament weight [g] : 0.93"
+  ],
+  "project_sha256": "927c288bf8a40a80b23079a82994199f711b6adb74f9c062da0470e331221c20",
+  "geometry_plate_sha256": "e11645fbf7db8f274af939f0d06795fefb9ebac239920dea2d5a7ff8ad0c98ad",
+  "scope": "Actual A1 PLA slice and object/toolpath checks. No print has been physically tested; verify lock and screen fit before installing electronics."
+}

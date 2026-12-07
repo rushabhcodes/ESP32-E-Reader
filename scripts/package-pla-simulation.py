@@ -1,0 +1,23 @@
+"""Bundle real supplier geometry, solid-FEM deformation and checked closing poses."""
+from pathlib import Path
+import json,hashlib
+import numpy as np
+import cadquery as cq
+import trimesh
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'assets/enclosure/pla';WORK=ROOT/'checks/fit-feedback/fea'
+# Ignore export timestamps; verify that the analyzed exact STEP DATA is still current.
+def step_geometry(path):return path.read_text().split('DATA;',1)[1].split('ENDSEC;',1)[0].strip()
+assert step_geometry(OUT/'step/snap-1-0-DO-NOT-PRINT.step')==step_geometry(WORK/'revised-snap-input.step'),'FEM input differs from current snap geometry'
+r=json.loads((OUT/'snap-elasticity.json').read_text());fine=next(c for c in r['cases'] if c['case']=='revised-snap' and c['mesh_size_mm']==.45);d=np.load(WORK/'revised-snap-0.45.npz');p=d['points'];u=d['displacement'];faces=d['faces'].T
+# The rigid cover already contains the fixed root block.
+faces=faces[np.min(p[2,faces],axis=1)<9.2999];ids=np.unique(faces);remap=np.full(p.shape[1],-1);remap[ids]=np.arange(len(ids));mesh={'positions_mm':np.round(p[:,ids].T.reshape(-1),6).tolist(),'displacements_mm':np.round(u[:,ids].T.reshape(-1),6).tolist(),'triangles':remap[faces].reshape(-1).tolist(),'reference_hook_displacement_mm':fine['prescribed_x_mm'],'source':'Quadratic solid FEM on the exact snap STEP, vertex samples on the surface mesh.'};(OUT/'snap-deformation.json').write_text(json.dumps(mesh,separators=(',',':'))+'\n')
+# Quantify the cross-section reconstruction used for exact CAD collision tests.
+line=fine['centerline'];lz=np.array(line['z_mm']);ux=np.array(line['displacement_x_mm']);uz=np.array(line['displacement_z_mm']);sl=np.gradient(ux,lz);test=ids[p[2,ids]<2];pts=p[:,test];zz=np.maximum(pts[2],-7);cx=(36.7+(36.3-36.7)*(zz+7)/16.3+37.5)/2;theta=np.arctan(np.interp(zz,lz,sl));a=pts[0]-cx;b=pts[2]-zz
+approx=np.array([np.interp(zz,lz,ux)+a*(np.cos(theta)-1)+b*np.sin(theta),np.zeros(len(test)),np.interp(zz,lz,uz)-a*np.sin(theta)+b*(np.cos(theta)-1)]);error=np.linalg.norm(approx-u[:,test],axis=0);assert error.max()<.04,error.max()
+# Raw CAD coordinates; the viewer converts only the native assembly from glTF axes.
+shape=cq.importers.importStep(str(OUT/'step/rear-rigid-DO-NOT-PRINT.step')).val();verts,tri=shape.tessellate(.025,.08);body=trimesh.Trimesh([v.toTuple() for v in verts],tri,process=True);body.visual.face_colors=[92,112,111,255];(OUT/'rear-rigid-simulation.glb').write_bytes(body.export(file_type='glb'))
+reports={n:json.loads((OUT/(n+'.json')).read_text()) for n in ['mechanics-check','electronics-check','access-check','slicer-check','mesh-check','toolpath-check','coupon-slicer-check']}
+for n,v in reports.items():assert v['status']=='pass',n
+old=json.loads((OUT/'rev-n-access-failure.json').read_text());assert old['status']=='fail'
+summary={'revision':json.loads((OUT/'design.json').read_text())['revision'],'status':'pass','geometry_checks':reports['mechanics-check']['checks'],'native_electronics':reports['electronics-check']['native_electronics'],'native_collision_pairs':reports['electronics-check']['tested_pairs'],'functional_control_poses':reports['electronics-check']['control_motion_poses'],'board_dimensions_mm':reports['electronics-check']['board_dimensions_mm'],'glass_dimensions_mm':[56.24,96.62,1.1],'battery_dimensions_mm':[49.2,68.8,5.6],'nominal_cover_poses':reports['mechanics-check']['closure_path_poses'],'maximum_required_snap_deflection_mm':reports['mechanics-check']['maximum_required_snap_deflection_mm'],'analyzed_hook_displacement_mm':fine['prescribed_x_mm'],'reaction_at_analyzed_displacement_N':fine['reaction_x_N'],'fea_youngs_modulus_MPa':r['assumptions']['youngs_modulus_MPa'],'fea_poisson_ratio':r['assumptions']['poisson_ratio'],'fea_benchmark_relative_error':r['benchmark']['relative_error'],'fea_reaction_mesh_convergence_relative':r['reaction_mesh_convergence_relative'],'fem_to_cad_sweep_maximum_error_mm':float(error.max()),'deformed_contact_clearance_mm':.08,'cover_position_offsets_mm':reports['mechanics-check']['lateral_cover_offsets_mm'],'closure_stack_offsets_mm':reports['mechanics-check']['closure_stack_offsets_mm'],'rev_n_failed_access_checks':[c for c in old['checks'] if not c['pass']],'scope':'Project PCB and supplier nominal meshes, stated cable envelope and tolerances. Elastic isotropic PLA scenario, not measurements of the user board/filament or a physical fit, strength or fatigue qualification.'}
+(OUT/'simulation-check.json').write_text(json.dumps(summary,indent=2)+'\n');print('Packaged exact geometry, FEM deformation, measured transfer error and checked simulation poses')

@@ -32,8 +32,8 @@ def tree(o):
     result=BVHTree.FromBMesh(bm);bm.free();return result
 
 trees={}
-tested=0
-def overlap(a,b):
+tested=0;allowed_actuator_contacts=[]
+def overlap(a,b,allowed=None):
     global tested
     tested+=1
     if any(min(x[1],y[1])-max(x[0],y[0])<1e-4 for x,y in zip(bounds(a),bounds(b))):return 0.
@@ -53,17 +53,22 @@ def overlap(a,b):
     mod=test.modifiers.new('overlap','BOOLEAN');mod.operation='INTERSECT';mod.solver='EXACT';mod.object=b
     bpy.ops.object.modifier_apply(modifier=mod.name)
     bm=bmesh.new();bm.from_mesh(test.data);volume=abs(bm.calc_volume(signed=True));bm.free()
+    if volume>1e-3 and allowed is not None:
+        region_low,region_high=allowed;bb=bounds(test)
+        if all(lo>=region_low[i]-1e-4 and hi<=region_high[i]+1e-4 for i,(lo,hi) in enumerate(bb)):
+            allowed_actuator_contacts.append({'part':a.name,'target':b.name,'volume_mm3':round(volume,6)})
+            volume=0.0
     if volume>1e-3:
         print('COLLISION',a.name,b.name,round(volume,6),'mm3',bounds(test),flush=True)
     bpy.data.objects.remove(test,do_unlink=True)
     return volume
 
 failures=[]
-def clear(a,b):
-    v=overlap(a,b)
+def clear(a,b,allowed=None):
+    v=overlap(a,b,allowed)
     if v>1e-3:failures.append({'a':a.name,'b':b.name,'overlap_mm3':round(v,6)})
 
-spec=json.loads((OUT/'design.json').read_text())
+spec=json.loads((OUT/'design.json').read_text());access=json.loads((OUT/'control-access.json').read_text())
 printed=[stl(n) for n in spec['printed_parts']]
 before=set(bpy.data.objects);bpy.ops.import_scene.gltf(filepath=str(ROOT/'dist/index/assembly.glb'))
 conversion=Matrix(((-1,0,0,0),(0,-1,0,0),(0,0,1,0),(0,0,0,1)))
@@ -124,17 +129,39 @@ for name in ('battery_pack','battery_liner','battery_adhesive','wifi_antenna_env
 clear(native['battery_pack'],native['wifi_antenna_envelope'])
 clear(native['battery_liner'],native['wifi_antenna_envelope'])
 
-# A 1 mm nonconductive service probe approaches each top actuator at 26.6°.
-# Stop at the switch top, before compression; the last contact is intentional.
-for y in (-31.007,23.073):
-    a,b=Vector((-41,y,8)),Vector((-29.44,y,2.22));d=b-a
-    bpy.ops.mesh.primitive_cylinder_add(vertices=32,radius=.5,depth=d.length,location=(a+b)/2)
-    probe=bpy.context.object;probe.name='service-probe';probe.rotation_euler=d.to_track_quat('Z','Y').to_euler()
-    bpy.context.view_layer.update()
-    for item in printed[:3]+[pcb]+supplies[1:]:clear(probe,item)
-    bpy.data.objects.remove(probe,do_unlink=True)
+# Verify functional face datums from the actual imported supplier meshes.
+functional_faces={}
+for name in ['S1','S2','SW7','J1']:
+ o=native[name];points=[o.matrix_world@v.co for v in o.data.vertices];extreme=(min if name in ['S1','S2'] else max)(v.x for v in points);face=[v for v in points if abs(v.x-extreme)<.002]
+ functional_faces[name]={'face_x':extreme,'center_y':(min(v.y for v in face)+max(v.y for v in face))/2,'center_z':(min(v.z for v in face)+max(v.z for v in face))/2}
+for b in access['side_buttons']:
+ actual=functional_faces[b['name']]
+ for k,expected in [('face_x',b['actuator_face_x']),('center_y',b['center_y']),('center_z',b['center_z'])]:assert abs(actual[k]-expected)<.002,(b['name'],k,actual[k],expected)
+for k,expected in [('face_x',access['usb']['mouth_x']),('center_y',access['usb']['center_y']),('center_z',access['usb']['center_z'])]:assert abs(functional_faces['J1'][k]-expected)<.002,('J1',k)
+for k,expected in [('face_x',access['slider']['actuator_tip_x']),('center_y',access['slider']['rest_center_y']),('center_z',access['slider']['center_z'])]:assert abs(functional_faces['SW7'][k]-expected)<.002,('SW7',k)
 
-report={'status':'fail' if failures else 'pass','tested_pairs':tested,'containment_checks':len(supplies),'guide_lateral_clearance_mm':guide_clearances,'minimum_liner_clearance_mm':round(liner_gap,3),'liner_limiting_component':liner_component,'native_electronics':len(electronics),
+# The supplier models are static. Permit only the datasheet actuator travel
+# volume at the target, while still checking its housing and every other part.
+def moving_check(original,delta,target_name,allowed):
+ moving=original.copy();moving.data=original.data.copy();bpy.context.collection.objects.link(moving);moving.matrix_world=Matrix.Translation(Vector(delta))@original.matrix_world;bpy.context.view_layer.update()
+ for item in electronics:
+  if item.name!=target_name:clear(moving,item)
+ clear(moving,native[target_name],allowed)
+ trees.pop(moving,None);bpy.data.objects.remove(moving,do_unlink=True)
+control_motion_checks=0
+for b in access['side_buttons']:
+ x,y,z=b['actuator_face_x'],b['center_y'],b['center_z'];target=((x-.001,y-.851,z-.451),(x+.851,y+.851,z+.451));key=next(o for o in printed if o.name=='PLA-'+b['key'])
+ for step in range(10):
+  travel=access['button']['maximum_key_travel_mm']*step/9;moving_check(key,(travel,0,0),b['name'],target);control_motion_checks+=1
+ # The nominal tip starts clear, then moves exactly the rated 0.2 mm at full press.
+ points=[key.matrix_world@v.co for v in key.data.vertices];tip=max(v.x for v in points);gap=x-tip;assert abs(gap-access['button']['free_play_mm'])<.002;assert abs(access['button']['maximum_key_travel_mm']-gap-access['button']['datasheet_stroke_mm'])<.002
+
+st=access['slider'];x,y,z=st['actuator_tip_x'],st['rest_center_y'],st['center_z'];target=((30.752,y-.651+st['travel_y_mm'][0],z-.501),(x+.001,y+.651,z+.501));key=next(o for o in printed if o.name=='PLA-slider-cap')
+for axial in [0,-st['maximum_inward_float_mm']]:
+ for step in range(17):
+  low,high=st['cap_travel_y_mm'];moving_check(key,(axial,low+(high-low)*step/16,0),'SW7',target);control_motion_checks+=1
+
+report={'status':'fail' if failures else 'pass','tested_pairs':tested,'containment_checks':len(supplies),'guide_lateral_clearance_mm':guide_clearances,'minimum_liner_clearance_mm':round(liner_gap,3),'liner_limiting_component':liner_component,'native_electronics':len(electronics),'functional_supplier_faces_mm':functional_faces,'control_motion_poses':control_motion_checks,'allowed_actuator_contacts':allowed_actuator_contacts,'component_bounds_mm':{o.name:bounds(o) for o in electronics+supplies},'board_dimensions_mm':[board['width'],board['height'],board['thickness']],
         'failures':failures,'scope':'Native electronic and supply geometry at nominal assembly positions; no physical prototype or force test.'}
 (OUT/'electronics-check.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2),flush=True)

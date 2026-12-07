@@ -1,14 +1,14 @@
 {
-  "revision": "N-PLA-NARROW",
+  "revision": "O-PLA-FIT-PROTOTYPE",
   "parts": {
     "front-bezel": {
       "watertight": true,
       "consistent_winding": true,
       "components": 1,
       "degenerate_triangles": 0,
-      "triangles": 9888,
-      "volume_mm3": 22951.0762,
-      "cad_volume_error_percent": 0.00078,
+      "triangles": 11864,
+      "volume_mm3": 23311.1334,
+      "cad_volume_error_percent": 0.00073,
       "bounds_mm": [
         [
           -37.5,
@@ -20,23 +20,23 @@
         ],
         [
           0.0,
-          7.9
+          17.4
         ]
       ],
-      "sha256": "6a6e3064089fc791154b885bfd2fe5356747e7d70bb5f3870018d698e3912a66"
+      "sha256": "41fc534d0fddc4a77769584a3b8824b8634867001d6838f7286eb7bff32a7c12"
     },
     "display-carrier": {
       "watertight": true,
       "consistent_winding": true,
       "components": 1,
       "degenerate_triangles": 0,
-      "triangles": 9774,
-      "volume_mm3": 4952.5743,
-      "cad_volume_error_percent": 0.00058,
+      "triangles": 11814,
+      "volume_mm3": 4962.0153,
+      "cad_volume_error_percent": 0.0005,
       "bounds_mm": [
         [
-          -32.799999,
-          32.799999
+          -33.950001,
+          33.950001
         ],
         [
           -59.75,
@@ -44,18 +44,18 @@
         ],
         [
           0.0,
-          4.6
+          6.670001
         ]
       ],
-      "sha256": "393620c5405d7442ce7a7e81bb41182963e7deb30759e561dac95c92522ffef5"
+      "sha256": "fda9450dd2ae167b1688ea4a9ba9a7c269273468b4b2a857d0bc861edc481719"
     },
     "rear-shell": {
       "watertight": true,
       "consistent_winding": true,
       "components": 1,
       "degenerate_triangles": 0,
-      "triangles": 19830,
-      "volume_mm3": 31906.8575,
+      "triangles": 16390,
+      "volume_mm3": 30337.9106,
       "cad_volume_error_percent": 0.00101,
       "bounds_mm": [
         [
@@ -68,10 +68,10 @@
         ],
         [
           0.0,
-          16.700001
+          21.200001
         ]
       ],
-      "sha256": "5125b2a9a825a11fe243e208221f1dd45079b7df9d7844cfccf5ae1663721007"
+      "sha256": "0caf7b1a0bc6be70fcc6e428a234d73526a2c6845f5fee421a5f11e3bd752a3b"
     },
     "rocker-left": {
       "watertight": true,
@@ -120,6 +120,78 @@
         ]
       ],
       "sha256": "843d3497aae35a9d42a969e4f71dca5b0d8e3b6e91d822957ce5eab108cf2001"
+    },
+    "reset-key": {
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "degenerate_triangles": 0,
+      "triangles": 2348,
+      "volume_mm3": 77.7044,
+      "cad_volume_error_percent": 0.00071,
+      "bounds_mm": [
+        [
+          -3.8195,
+          3.8195
+        ],
+        [
+          -3.0,
+          3.0
+        ],
+        [
+          0.0,
+          3.2
+        ]
+      ],
+      "sha256": "592ddf170283302634bf8d7809a3af9e93943bd89012543f0ee811984c2ec4b6"
+    },
+    "power-key": {
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "degenerate_triangles": 0,
+      "triangles": 2348,
+      "volume_mm3": 77.7405,
+      "cad_volume_error_percent": 0.00068,
+      "bounds_mm": [
+        [
+          -3.844501,
+          3.844501
+        ],
+        [
+          -3.0,
+          3.0
+        ],
+        [
+          0.0,
+          3.2
+        ]
+      ],
+      "sha256": "ebd5767702fa81eecd6dcca0e5ecd8260fe055d08758920f4ef4437b2cd07b47"
+    },
+    "slider-cap": {
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "degenerate_triangles": 0,
+      "triangles": 2572,
+      "volume_mm3": 81.1293,
+      "cad_volume_error_percent": 0.00089,
+      "bounds_mm": [
+        [
+          -3.8,
+          3.8
+        ],
+        [
+          -3.75,
+          3.75
+        ],
+        [
+          0.0,
+          3.4
+        ]
+      ],
+      "sha256": "e70a0026304fe64f0cdf75f7e0fbe82c7843befbd7c674c622ae96516cde2a87"
     }
   },
   "scope": "Mesh topology, nominal dimensions and file consistency; physical printed performance untested.",

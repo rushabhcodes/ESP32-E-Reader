@@ -22,6 +22,7 @@ def local(name,offset=(0,0,0),rotation_z=0):
 
 design=json.loads((OUT/'pla/design.json').read_text());pack_offset=tuple(design['battery_offset_mm'])
 front=local('pla/front-bezel.glb');rear=local('pla/rear-shell.glb')
+side_controls=local('pla/side-controls.glb')
 carrier=local('pla/display-carrier.glb');keys=local('pla/navigation-rockers.glb');slider=[]
 cell=local('battery-pack.glb',pack_offset);leads=local('pla/battery-leads.glb');plug=local('battery-plug.glb')
 liner=local('battery-liner-DO-NOT-PRINT.glb',pack_offset);adhesive=local('battery-adhesive-DO-NOT-PRINT.glb',pack_offset)
@@ -77,5 +78,5 @@ def render(name,pos,scale=145,target=(0,5,3)):
 render('pla/assembled.png',(85,115,-170),160,(0,7,0))
 render('pla/rear-view.png',(110,-100,170),160,(0,7,0))
 shift(front+keys,-18);shift(display+pads,-8);shift(board+carrier+slider+hardware,20)
-shift(cell+leads+plug+liner+adhesive,46);shift(rear+antenna,70)
+shift(cell+leads+plug+liner+adhesive,46);shift(rear+antenna+side_controls,70)
 render('pla/exploded.png',(150,-160,-110),230,(0,6,28))

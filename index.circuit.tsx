@@ -10,6 +10,7 @@ import { Waveshare_3_97inch_ePaper_G } from "./imports/Waveshare_3_97inch_ePaper
 import { EReaderBoard } from "./reader-board";
 import { cadAssetUrl } from "./cad-asset-url";
 
+const sideControlsUrl = cadAssetUrl("assets/enclosure/pla/side-controls.glb");
 const navigationRockersUrl = cadAssetUrl("assets/enclosure/pla/navigation-rockers.glb");
 const antennaEnvelopeUrl = cadAssetUrl("assets/enclosure/antenna-envelope-DO-NOT-PRINT.glb");
 const batteryLinerUrl = cadAssetUrl("assets/enclosure/battery-liner-DO-NOT-PRINT.glb");
@@ -24,6 +25,7 @@ export default function ESP32EReader() {
 		<assembly.device name="ESP32_E_READER">
 			<EReaderBoard />
 			<assembly.cadassembly name="navigation_rockers" cadModel={{glbUrl:navigationRockersUrl,modelUnitToMmScale:1}} />
+			<assembly.cadassembly name="side_controls" cadModel={{glbUrl:sideControlsUrl,modelUnitToMmScale:1}} />
 			<Waveshare_3_97inch_ePaper_G />
 			<SparkFun_PRT_13855 />
 			<assembly.cadassembly

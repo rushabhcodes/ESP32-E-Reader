@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "feature_extrusion_moves": {
+    "front first layer": 29,
+    "rear first layer": 15,
+    "front retaining land": 131,
+    "rear tapered beam": 185,
+    "rear retaining hook": 24
+  },
+  "support_moves": 0,
+  "mesh_repairs": 0,
+  "project_sha256": "927c288bf8a40a80b23079a82994199f711b6adb74f9c062da0470e331221c20",
+  "scope": "Sliced extrusion of both first layers, receiver, tapered beam and retaining hook in the exact local cutouts; physical latch fit untested."
+}

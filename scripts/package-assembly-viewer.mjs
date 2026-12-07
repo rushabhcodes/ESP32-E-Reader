@@ -13,5 +13,11 @@ await copyFile(path.join(root,'node_modules/three/LICENSE'),path.join(out,'THIRD
 await copyFile(path.join(root,'viewer/assembly.html'),path.join(out,'assembly.html'));
 const result=await Bun.build({entrypoints:[path.join(root,'viewer/assembly.js')],target:'browser',format:'esm',minify:true});
 if(!result.success)throw new Error(result.logs.join('\n'));
-await writeFile(path.join(out,'assembly-viewer.js'),Buffer.from(await result.outputs[0].arrayBuffer()));
+await writeFile(path.join(out,'assembly-viewer.js'),Buffer.from(await result.outputs[0].arrayBuffer()).toString().replace(/[ \t]+$/gm, ""));
 console.log(`Packaged native assembly (${glb.length} bytes) in ${chunks.length} safe source chunks and bundled viewer.`);
+
+await copyFile(path.join(root,'viewer/fit-simulation.html'),path.join(out,'fit-simulation.html'));
+const fit=await Bun.build({entrypoints:[path.join(root,'viewer/fit-simulation.js')],target:'browser',format:'esm',minify:true});
+if(!fit.success)throw new Error(fit.logs.join('\n'));
+await writeFile(path.join(out,'fit-simulation.js'),Buffer.from(await fit.outputs[0].arrayBuffer()).toString().replace(/[ \t]+$/gm, ""));
+console.log('Bundled the supplier-model fit simulation viewer.');

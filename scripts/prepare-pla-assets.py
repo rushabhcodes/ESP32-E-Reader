@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets/enclosure/pla"
 SPEC = json.loads((OUT / "design.json").read_text())
 COLORS = {"front-bezel": [.76,.72,.64,1], "display-carrier": [.16,.20,.22,1],
-          "rear-shell": [.22,.28,.30,1], "rocker-left": [.65,.24,.12,1], "rocker-right": [.65,.24,.12,1], "screen-padding": [.22,.23,.24,1]}
+          "rear-shell": [.22,.28,.30,1], "rocker-left": [.65,.24,.12,1], "rocker-right": [.65,.24,.12,1], "screen-padding": [.22,.23,.24,1], "reset-key":[.65,.24,.12,1], "power-key":[.65,.24,.12,1], "slider-cap":[.65,.24,.12,1]}
 
 
 def mesh(shape):
@@ -94,7 +94,7 @@ generated = runpy.run_path(str(ROOT / "scripts/generate-pla-enclosure.py"))
 parts = generated["parts"]
 # Remove superseded loose parts so the downloadable directory contains only
 # this revision and its explicitly labeled inspection gauges.
-allowed_glb = set(parts) | {'screen-padding','navigation-rockers','battery-leads'}
+allowed_glb = set(parts) | {'screen-padding','navigation-rockers','battery-leads','side-controls'}
 for path in OUT.glob('*.glb'):
     if path.stem not in allowed_glb:path.unlink()
 for path in (OUT/'print').glob('*.stl'):
@@ -107,15 +107,16 @@ for name, shape in parts.items():
     glb(name, [shape], COLORS[name])
 glb("screen-padding", list(generated["pads"].values()), COLORS["screen-padding"])
 glb("navigation-rockers", [parts["rocker-left"], parts["rocker-right"]], COLORS["rocker-left"])
+glb("side-controls", [parts[n] for n in ["reset-key","power-key","slider-cap"]], COLORS["reset-key"])
 
 NS = "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"
 ET.register_namespace("", NS)
 def tag(name):return "{"+NS+"}"+name
 model = ET.Element(tag("model"), unit="millimeter", **{"xml:lang": "en-US"})
 ET.SubElement(model, tag("metadata"), name="Title").text = "ESP32 Reader " + SPEC['revision'] + " — snap-fit PLA enclosure"
-ET.SubElement(model, tag("metadata"), name="Description").text = "Five sturdy parts, oriented for a 256 mm Bambu A1 plate. PLA / 0.4 mm nozzle / 0.2 mm layers. See PRINTING.md for hardware and assembly."
+ET.SubElement(model, tag("metadata"), name="Description").text = "Eight parts, oriented for a 256 mm Bambu A1 plate. PLA / 0.4 mm nozzle / 0.2 mm layers. See PRINTING.md for hardware and assembly."
 resources, build = ET.SubElement(model, tag("resources")), ET.SubElement(model, tag("build"))
-positions = {"front-bezel": (45,90), "rear-shell": (130,90), "display-carrier": (212,90), "rocker-left": (60,190), "rocker-right": (100,190)}
+positions = {"front-bezel": (45,90), "rear-shell": (130,90), "display-carrier": (212,90), "rocker-left": (60,190), "rocker-right": (100,190), "reset-key":(140,190), "power-key":(165,190), "slider-cap":(195,190)}
 (OUT / "print").mkdir(exist_ok=True)
 plate_report = []
 for object_id, (name, shape) in enumerate(parts.items(), 1):
@@ -136,10 +137,19 @@ for object_id, (name, shape) in enumerate(parts.items(), 1):
     low=[min(p[i] for p in vertices)+[x,y,0][i] for i in range(3)]
     high=[max(p[i] for p in vertices)+[x,y,0][i] for i in range(3)]
     assert min(low) >= -1e-6 and max(high) <= 256, name
-    plate_report.append({"part":name,"min_mm":[round(q,3) for q in low],"max_mm":[round(q,3) for q in high],"volume_mm3":round(shape.Volume(),3)})
+    rotation=[[1,0,0],[0,1,0],[0,0,1]]
+    if name=='rear-shell':rotation=[[1,0,0],[0,-1,0],[0,0,-1]]
+    elif name.startswith('rocker-'):rotation=[[1,0,0],[0,0,-1],[0,1,0]]
+    # Record the actual CAD-to-bed transform; the carrier is no longer symmetric.
+    source_bounds=generated['parts'][name].BoundingBox()
+    corners=[(a,b,c) for a in [source_bounds.xmin,source_bounds.xmax] for b in [source_bounds.ymin,source_bounds.ymax] for c in [source_bounds.zmin,source_bounds.zmax]]
+    rotated=[[sum(rotation[i][j]*v[j] for j in range(3)) for i in range(3)] for v in corners]
+    mins=[min(v[i] for v in rotated) for i in range(3)];maxs=[max(v[i] for v in rotated) for i in range(3)]
+    transform={'rotation':rotation,'translation_mm':[x-(mins[0]+maxs[0])/2,y-(mins[1]+maxs[1])/2,-mins[2]]}
+    plate_report.append({"part":name,"cad_to_plate":transform,"min_mm":[round(q,3) for q in low],"max_mm":[round(q,3) for q in high],"volume_mm3":round(shape.Volume(),3)})
 with zipfile.ZipFile(OUT / "ESP32-Reader-PLA-A1.3mf", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
     archive.writestr("[Content_Types].xml", '<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>')
     archive.writestr("_rels/.rels", '<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')
     archive.writestr("3D/3dmodel.model", ET.tostring(model,encoding="utf-8",xml_declaration=True))
 (OUT / "plate-check.json").write_text(json.dumps({"printer":"Bambu Lab A1","bed_mm":[256,256,256],"parts":plate_report},indent=2)+"\n")
-print("Prepared five oriented PLA parts, GLBs and an A1-sized 3MF plate")
+print("Prepared eight oriented PLA parts, GLBs and an A1-sized 3MF plate")

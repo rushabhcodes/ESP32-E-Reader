@@ -1,31 +1,184 @@
 {
-  "revision": "N-PLA-NARROW",
+  "revision": "O-PLA-FIT-PROTOTYPE",
   "status": "pass",
-  "checks": 453,
+  "checks": 1889,
   "maximum_overlap_mm3": 0.0,
-  "printed_parts": 5,
+  "printed_parts": 8,
   "hard_stop_contact_mm2": [
     18.651,
     15.925,
     14.725,
     15.925
   ],
-  "rocker_angle_range_deg": [
-    -5.5,
-    5.5
+  "snap_motion": "Cross-sections rotated and displaced from the 3D quadratic-solid FEM centreline; hook follows its end section",
+  "closure_path_poses": [
+    {
+      "lift_mm": 0.0,
+      "deflection_mm": 0.0
+    },
+    {
+      "lift_mm": 0.25,
+      "deflection_mm": 0.0
+    },
+    {
+      "lift_mm": 0.5,
+      "deflection_mm": 0.0
+    },
+    {
+      "lift_mm": 0.75,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 1.0,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 1.25,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 1.5,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 1.75,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 2.0,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 2.25,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 2.5,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 2.75,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 3.0,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 3.25,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 3.5,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 3.75,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 4.0,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 4.25,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 4.5,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 4.75,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 5.0,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 5.25,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 5.5,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 5.75,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 6.0,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 6.25,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 6.5,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 6.75,
+      "deflection_mm": 0.7
+    },
+    {
+      "lift_mm": 7.0,
+      "deflection_mm": 0.44999999999999996
+    },
+    {
+      "lift_mm": 7.25,
+      "deflection_mm": 0.19999999999999998
+    },
+    {
+      "lift_mm": 7.5,
+      "deflection_mm": 0.0
+    },
+    {
+      "lift_mm": 7.75,
+      "deflection_mm": 0.0
+    },
+    {
+      "lift_mm": 8.0,
+      "deflection_mm": 0.0
+    },
+    {
+      "lift_mm": 8.25,
+      "deflection_mm": 0.0
+    },
+    {
+      "lift_mm": 8.5,
+      "deflection_mm": 0.0
+    },
+    {
+      "lift_mm": 8.75,
+      "deflection_mm": 0.0
+    },
+    {
+      "lift_mm": 9.0,
+      "deflection_mm": 0.0
+    }
   ],
-  "rocker_samples_each": 23,
-  "snap_minimum_thickness_mm": 1.4,
-  "snap_width_mm": 12,
-  "snap_retraction_envelope_mm": 0.45,
-  "blocked_opening_overlaps_mm3": [
-    1.0499687500003134,
-    1.0535739884914488,
-    1.0499687500004797,
-    1.0535739884917017
+  "maximum_required_snap_deflection_mm": 0.9999999999999999,
+  "maximum_analyzed_deflection_mm": 1.2,
+  "lateral_cover_offsets_mm": {
+    "X": [
+      -0.3,
+      0.3
+    ],
+    "Y": [
+      -0.2,
+      0.2
+    ]
+  },
+  "closure_stack_offsets_mm": [
+    -0.2,
+    0,
+    0.2
   ],
-  "minimum_free_snap_wall_gap_mm": 0.447,
-  "minimum_retracted_snap_carrier_gap_mm": 0.5025,
-  "minimum_retracted_snap_pressed_rocker_gap_mm": 0.3384,
-  "scope": "Nominal rigid geometry, stop contact and assumed snap retraction envelopes, not force, fatigue or physical fit certification."
+  "nominal_retaining_play_mm": 0.5,
+  "blocked_opening_min_overlap_mm3": 0.3600000000000054,
+  "scope": "Nominal supplier-sized assembly and stated cover positioning/stack offsets; elastic material assumptions apply. Not physical fit or strength certification."
 }

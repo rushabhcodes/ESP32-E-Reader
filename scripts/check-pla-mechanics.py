@@ -1,9 +1,10 @@
-"""Rigid fit, stop contact, rocker motion and snap-envelope checks for the current PLA revision."""
+"""Rigid assembly, control motion, and elastic snap closure of the PLA case."""
 from pathlib import Path
 import itertools,json,math
 import cadquery as cq
+import numpy as np
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'assets/enclosure/pla';(OUT/'mechanics-check.json').unlink(missing_ok=True)
-spec=json.loads((OUT/'design.json').read_text())
+spec=json.loads((OUT/'design.json').read_text());access=json.loads((OUT/'control-access.json').read_text())
 def read(n):return cq.importers.importStep(str(OUT/'step'/(n+'.step'))).val()
 parts={n:read(n) for n in spec['printed_parts']};checks=[]
 def clear(label,a,b):
@@ -16,42 +17,66 @@ for n,p in parts.items():
  assert p.isValid() and len(p.Solids())==1,n
  clear(n+'/glass',p,glass);clear(n+'/battery',p,battery)
 for name,mid in [('rocker-left',-22),('rocker-right',22)]:
- for s in range(23):
-  angle=-5.5+11*s/22;moved=parts[name].rotate((mid,-42.5,-4.2),(mid,-41.5,-4.2),angle)
+ for angle in np.linspace(-5.5,5.5,23):
+  moved=parts[name].rotate((mid,-42.5,-4.2),(mid,-41.5,-4.2),float(angle))
   for n in ['front-bezel','display-carrier','rear-shell']:clear(f'{name} angle {angle:.1f}/{n}',moved,parts[n])
-# The rigid rear drops straight; the four hook envelopes retract inward only
-# during engagement/release. Root deformation and snap forces need a prototype.
+# Keys are located and travel-limited by the carrier, sharing the PCB datum.
+for b in access['side_buttons']:
+ for travel in np.linspace(0,access['button']['maximum_key_travel_mm'],16):
+  moved=parts[b['key']].translate((float(travel),0,0))
+  for n in ['front-bezel','display-carrier','rear-shell']:clear(f"{b['key']} stroke {travel:.3f}/{n}",moved,parts[n])
+for axial in [0,-access['slider']['maximum_inward_float_mm']]:
+ for travel in np.linspace(*access['slider']['cap_travel_y_mm'],29):
+  moved=parts['slider-cap'].translate((axial,float(travel),0))
+  for n in ['front-bezel','display-carrier','rear-shell']:clear(f'slider stroke {axial},{travel:.3f}/{n}',moved,parts[n])
 rigid=read('rear-rigid-DO-NOT-PRINT')
-for s in range(17):clear(f'rigid rear insertion {s}',rigid.translate((0,0,s*.5)),parts['front-bezel'])
-# Ignore the intentional root/floor attachment when checking free tab space.
-free_slab=box(100,150,spec['rear_inner_z']-1.91,0,0,-.29)
-free_rigid=rigid.intersect(free_slab)
-blocked=[];snap_carrier_gaps=[];snap_rocker_gaps=[];snap_wall_gaps=[]
+# Full rigid cover insertion, including simultaneous lateral positioning error.
+for dx,dy in [(0,0),(-.3,-.2),(-.3,.2),(.3,-.2),(.3,.2)]:
+ for lift in np.linspace(0,12,25):
+  moved=rigid.translate((dx,dy,float(lift)))
+  for name in ['front-bezel','display-carrier']:
+   clear(f'cover insertion {dx},{dy},{lift}/{name}',moved,parts[name])
+  for key in ['reset-key','power-key']:clear(f'cover insertion {dx},{dy},{lift}/{key}',moved,parts[key])
+  for slider_y in [access['slider']['cap_travel_y_mm'][0],0,access['slider']['cap_travel_y_mm'][1]]:
+   clear(f'cover insertion {dx},{dy},{lift}/slider {slider_y}',moved,parts['slider-cap'].translate((min(dx,0),slider_y,0)))
+# Reconstruct the exposed flexible portion from the solid-FEM centreline.
+# The root remains on the rigid cover. No whole-tab translation is used.
+elastic=json.loads((OUT/'snap-elasticity.json').read_text());fine=next(c for c in elastic['cases'] if c['case']=='revised-snap' and c['mesh_size_mm']==.45);line=fine['centerline'];z=np.array(line['z_mm']);ux=np.array(line['displacement_x_mm']);uz=np.array(line['displacement_z_mm']);slope=np.gradient(ux,z)
+nominal_hook=read('snap-1-0-DO-NOT-PRINT').intersect(box(10,10,1.3,36,-45,-8.3))
+def bent(delta):
+ scale=delta/fine['prescribed_x_mm'];wires=[]
+ for zz in np.linspace(-7,2,19):
+  inner=36.7+(36.3-36.7)*(zz+7)/16.3;cx=(inner+37.5)/2;t=37.5-inner;shift=float(np.interp(zz,z,ux))*scale;dz=float(np.interp(zz,z,uz))*scale;angle=math.atan(float(np.interp(zz,z,slope))*scale);c,s=math.cos(angle),math.sin(angle)
+  points=[cq.Vector(cx+shift+a*c,b,zz+dz-a*s) for a,b in [(-t/2,-3),(t/2,-3),(t/2,3),(-t/2,3),(-t/2,-3)]];wires.append(cq.Wire.makePolygon(points))
+ beam=cq.Solid.makeLoft(wires)
+ angle=math.degrees(math.atan(slope[0]*scale));hook=nominal_hook.translate((0,45,0)).rotate(((36.7+37.5)/2,0,-7),((36.7+37.5)/2,1,-7),angle).translate((float(ux[0])*scale,0,float(uz[0])*scale))
+ return beam.fuse(hook).clean()
+# Cache deflection states, then find a collision-free engagement path at each height.
+deflections=np.linspace(0,spec['closure']['maximum_deflection_mm'],25);bent_shapes=[bent(float(d)) for d in deflections];poses=[];maximum_required=0.;blocked=[]
 for side in [-1,1]:
- for i in range(2):
-  snap=read(f'snap-{side}-{i}-DO-NOT-PRINT')
-  clear(f'snap closed {side}/{i}',snap,parts['front-bezel'])
-  gap=snap.intersect(free_slab).distance(free_rigid);assert gap>=.4-1e-5,(side,i,gap);snap_wall_gaps.append(gap)
-  retraction=spec['closure']['maximum_deflection_mm']
-  retracted=snap.translate((-side*retraction,0,0))
-  gap=retracted.distance(parts['display-carrier']);assert gap>=.5-1e-5,(side,i,gap);snap_carrier_gaps.append(gap)
-  name='rocker-left' if side<0 else 'rocker-right';mid=side*22
-  for sample in range(23):
-   angle=-5.5+11*sample/22
-   rocker=parts[name].rotate((mid,-42.5,-4.2),(mid,-41.5,-4.2),angle)
-   gap=retracted.distance(rocker);assert gap>=.3-1e-5,(side,i,angle,gap);snap_rocker_gaps.append(gap)
-  for s in range(17):
-   moved=snap.translate((-side*retraction,0,s*.5));clear(f'snap entry {side}/{i}/{s}',moved,parts['front-bezel']);clear(f'snap/carrier {side}/{i}/{s}',moved,parts['display-carrier'])
-  v=snap.translate((0,0,.5)).intersect(parts['front-bezel']).Volume();assert v>.1,v;blocked.append(v)
-for s in range(17):
- clear(f'screen insertion {s}',glass.translate((0,0,s*.5)),parts['front-bezel'])
- clear(f'carrier insertion {s}',parts['display-carrier'].translate((0,0,s*.5)),parts['front-bezel'])
-contact_areas=[]
+ for cy in spec['closure']['centers_y_mm']:
+  shapes=[s if side>0 else s.mirror('YZ') for s in bent_shapes]
+  for dx,dy in [(0,0),(-.3,-.2),(.3,.2)]:
+   print(f'Checking elastic closing path: side={side}, Y={cy}, offset={dx},{dy}',flush=True)
+   for lift in np.linspace(0,9,37):
+    feasible=None
+    for d,shape in zip(deflections,shapes):
+     moved=shape.translate((dx,cy+dy,float(lift)))
+     volume=moved.intersect(parts['front-bezel']).Volume()
+     if volume<1e-4 and (d==0 or moved.distance(parts['front-bezel'])>=.08):feasible=float(d);checks.append(volume);break
+    assert feasible is not None,f'Snap cannot close: side {side}, Y {cy}, offset {dx},{dy}, lift {lift}'
+    maximum_required=max(maximum_required,feasible)
+    if side==1 and cy==spec['closure']['centers_y_mm'][0] and dx==dy==0:poses.append({'lift_mm':float(lift),'deflection_mm':feasible})
+   # Closure-stack errors must still leave a relaxed, engaged hook.
+   for stack in [-.2,0,.2]:
+    relaxed=shapes[0].translate((dx,cy+dy,stack));clear(f'relaxed catch {side},{cy},{dx},{dy},{stack}',relaxed,parts['front-bezel'])
+    v=relaxed.translate((0,0,.9)).intersect(parts['front-bezel']).Volume();assert v>.01,f'No retention at {side},{cy},{dx},{dy},{stack}';blocked.append(v)
+for lift in np.linspace(0,10,21):
+ clear(f'screen insertion {lift}',glass.translate((0,0,float(lift))),parts['front-bezel'])
+ clear(f'carrier insertion {lift}',parts['display-carrier'].translate((0,0,float(lift))),parts['front-bezel'])
+contact=[]
 for x in spec['hard_stop_centers_x_mm']:
  for y,depth in zip(spec['hard_stop_centers_y_mm'],spec['hard_stop_depths_mm']):
-  probe=cq.Workplane('XY').rect(6,depth).extrude(.1).edges('|Z').fillet(.8).val().translate((x,y,spec['pcb_seat_z']-.05))
-  area=probe.intersect(parts['display-carrier']).Volume()/.05
-  assert area>=12.,f'Closure stop lacks carrier contact: {x},{y}: {area:.3f} mm2'
-  contact_areas.append(round(area,3))
-report={'revision':spec['revision'],'status':'pass','checks':len(checks)+len(contact_areas)+len(snap_carrier_gaps)+len(snap_rocker_gaps)+len(snap_wall_gaps),'maximum_overlap_mm3':round(max(checks),6),'printed_parts':5,'hard_stop_contact_mm2':contact_areas,'rocker_angle_range_deg':[-5.5,5.5],'rocker_samples_each':23,'snap_minimum_thickness_mm':1.4,'snap_width_mm':12,'snap_retraction_envelope_mm':.45,'blocked_opening_overlaps_mm3':blocked,'minimum_free_snap_wall_gap_mm':round(min(snap_wall_gaps),4),'minimum_retracted_snap_carrier_gap_mm':round(min(snap_carrier_gaps),4),'minimum_retracted_snap_pressed_rocker_gap_mm':round(min(snap_rocker_gaps),4),'scope':'Nominal rigid geometry, stop contact and assumed snap retraction envelopes, not force, fatigue or physical fit certification.'}
+  probe=cq.Workplane('XY').rect(6,depth).extrude(.1).edges('|Z').fillet(.8).val().translate((x,y,spec['pcb_seat_z']-.05));area=probe.intersect(parts['display-carrier']).Volume()/.05;assert area>=12,(x,y,area);contact.append(round(area,3))
+report={'revision':spec['revision'],'status':'pass','checks':len(checks)+len(contact)+len(blocked),'maximum_overlap_mm3':round(max(checks),6),'printed_parts':len(parts),'hard_stop_contact_mm2':contact,'snap_motion':'Cross-sections rotated and displaced from the 3D quadratic-solid FEM centreline; hook follows its end section','closure_path_poses':poses,'maximum_required_snap_deflection_mm':maximum_required,'maximum_analyzed_deflection_mm':fine['prescribed_x_mm'],'lateral_cover_offsets_mm':{'X':[-.3,.3],'Y':[-.2,.2]},'closure_stack_offsets_mm':[-.2,0,.2],'nominal_retaining_play_mm':.5,'blocked_opening_min_overlap_mm3':min(blocked),'scope':'Nominal supplier-sized assembly and stated cover positioning/stack offsets; elastic material assumptions apply. Not physical fit or strength certification.'}
 (OUT/'mechanics-check.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

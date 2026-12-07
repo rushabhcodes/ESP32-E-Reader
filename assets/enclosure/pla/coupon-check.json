@@ -1,0 +1,13 @@
+{
+  "front-clip-coupon": {
+    "volume_mm3": 363.3413607742589,
+    "watertight": true,
+    "sha256": "491537e65c3ec60fb0b50117e88a7ebe351ad161c7ca02b04eb79731d46094a4"
+  },
+  "rear-clip-coupon": {
+    "volume_mm3": 370.8077801364493,
+    "watertight": true,
+    "sha256": "88bf9dc953cd1ef84890c3e6d5db5191e1d686dbe1ecc66510f4c134ca04f21d"
+  },
+  "scope": "Exact local cutouts from Rev O full STEP solids, printed in the same orientations. Confirms local latch fit, not the entire assembly."
+}

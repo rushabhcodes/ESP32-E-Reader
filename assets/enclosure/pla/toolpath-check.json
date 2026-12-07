@@ -352,12 +352,12 @@
   ],
   "model_moves": {
     "front-bezel": 52039,
-    "display-carrier": 16982,
+    "display-carrier": 16997,
     "rear-shell": 36253,
     "rocker-left": 3896,
     "rocker-right": 3889,
-    "reset-key": 955,
-    "power-key": 944,
+    "reset-key": 944,
+    "power-key": 940,
     "slider-cap": 943
   },
   "first_layer_moves": {
@@ -372,6 +372,6 @@
   },
   "support_extrusion_moves": 0,
   "mesh_repairs": 0,
-  "project_sha256": "7bff07c2af999a34e330c75d12031394b36575ef900c4a007a6f6f9d856922ce",
+  "project_sha256": "631414f4414070b481f59e0693fce8d14669f325fff1427342a157aad58f0af6",
   "scope": "Actual extrusion in the reported functional zones and all eight first layers, zero support toolpaths and no slicer floating-region warnings. Physical print performance remains untested."
 }

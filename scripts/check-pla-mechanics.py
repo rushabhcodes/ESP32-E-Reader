@@ -25,6 +25,13 @@ for b in access['side_buttons']:
  for travel in np.linspace(0,access['button']['maximum_key_travel_mm'],16):
   moved=parts[b['key']].translate((float(travel),0,0))
   for n in ['front-bezel','display-carrier','rear-shell']:clear(f"{b['key']} stroke {travel:.3f}/{n}",moved,parts[n])
+# The upper key float occurs with the +0.2 mm closure-stack case.
+for b in access['side_buttons']:
+ for dy,dz,travel in itertools.product([-.5,.5],[-access['button']['guide_bottom_gap_mm'],.5],[0,.45]):
+  moved=parts[b['key']].translate((travel,dy,dz))
+  for n in ['front-bezel','display-carrier','rear-shell']:
+   fixed=parts[n].translate((0,0,.2)) if n=='rear-shell' and dz>.3 else parts[n]
+   clear(f"{b['key']} guide play {dy}/{dz}/{travel}/{n}",moved,fixed)
 for axial in [0,-access['slider']['maximum_inward_float_mm']]:
  for travel in np.linspace(*access['slider']['cap_travel_y_mm'],29):
   moved=parts['slider-cap'].translate((axial,float(travel),0))

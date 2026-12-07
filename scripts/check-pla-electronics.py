@@ -156,6 +156,13 @@ for b in access['side_buttons']:
  # The nominal tip starts clear, then moves exactly the rated 0.2 mm at full press.
  points=[key.matrix_world@v.co for v in key.data.vertices];tip=max(v.x for v in points);gap=x-tip;assert abs(gap-access['button']['free_play_mm'])<.002;assert abs(access['button']['maximum_key_travel_mm']-gap-access['button']['datasheet_stroke_mm'])<.002
 
+# Check worst guide play against every native part, not only centered strokes.
+for b in access['side_buttons']:
+ x,y,z=b['actuator_face_x'],b['center_y'],b['center_z'];target=((x-.001,y-.851,z-.451),(x+.851,y+.851,z+.451));key=next(o for o in printed if o.name=='PLA-'+b['key'])
+ for dy in [-.5,0,.5]:
+  for dz in [-access['button']['guide_bottom_gap_mm'],0,.5]:
+   for travel in [0,.225,.45]:moving_check(key,(travel,dy,dz),b['name'],target);control_motion_checks+=1
+
 st=access['slider'];x,y,z=st['actuator_tip_x'],st['rest_center_y'],st['center_z'];target=((30.752,y-.651+st['travel_y_mm'][0],z-.501),(x+.001,y+.651,z+.501));key=next(o for o in printed if o.name=='PLA-slider-cap')
 for axial in [0,-st['maximum_inward_float_mm']]:
  for step in range(17):

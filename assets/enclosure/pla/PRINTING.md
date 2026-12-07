@@ -21,7 +21,7 @@ only local fit on your printer, not the complete enclosure or hardware fit.
 
 Use **ESP32-Reader-PLA-A1-project.3mf**: Bambu A1, 0.4 mm nozzle,
 Generic PLA, 0.20 mm layers, four walls, five top/bottom layers, 20% gyroid,
-no brim and supports disabled. Estimate: **65.97 g / 2 h 23 min 9 sec**.
+no brim and supports disabled. Estimate: **65.98 g / 2 h 23 min 13 sec**.
 These eight parts fit one plate:
 
 1. front-bezel — exterior face down.
@@ -105,7 +105,9 @@ Open `fit-simulation.html` to view the actual PCB and supplier geometry.
 Input dimensions: PCB 62.5 × 95.08 × 1.6 mm; glass 56.24 × 96.62 × 1.1 mm;
 pack 49.2 × 68.8 × 5.6 mm. These are not measurements of your hardware.
 `simulation-check.json` links the mechanical/access/native-electronics checks:
-1,889 mechanical checks, 5,954 native collision pairs and 54 control poses.
+1,937 mechanical checks, 10,706 native collision pairs and 108 control poses.
+Side-key checks include lateral play +/-0.5 mm and vertical play -0.15 to
++0.5 mm; the upper case includes the +0.2 mm cover-stack position.
 Cover position cases include X ±0.3 mm, Y ±0.2 mm and closure stack ±0.2 mm.
 Maximum needed hook displacement was 1.0 mm; the elastic model covers 1.2 mm.
 

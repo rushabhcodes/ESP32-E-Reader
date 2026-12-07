@@ -1,6 +1,6 @@
 {
   "status": "pass",
-  "tested_pairs": 5954,
+  "tested_pairs": 10706,
   "containment_checks": 7,
   "guide_lateral_clearance_mm": {
     "BT1": 0.525,
@@ -31,47 +31,137 @@
       "center_z": 2.4499891698360443
     }
   },
-  "control_motion_poses": 54,
+  "control_motion_poses": 108,
   "allowed_actuator_contacts": [
     {
       "part": "PLA-reset-key.001",
       "target": "S1",
-      "volume_mm3": 0.035999
+      "volume_mm3": 0.033
     },
     {
       "part": "PLA-reset-key.001",
       "target": "S1",
-      "volume_mm3": 0.071999
+      "volume_mm3": 0.065999
     },
     {
       "part": "PLA-reset-key.001",
       "target": "S1",
-      "volume_mm3": 0.107998
+      "volume_mm3": 0.098999
     },
     {
       "part": "PLA-reset-key.001",
       "target": "S1",
-      "volume_mm3": 0.144001
+      "volume_mm3": 0.132001
     },
     {
       "part": "PLA-power-key.001",
       "target": "S2",
-      "volume_mm3": 0.035999
+      "volume_mm3": 0.033
     },
     {
       "part": "PLA-power-key.001",
       "target": "S2",
-      "volume_mm3": 0.071999
+      "volume_mm3": 0.065999
     },
     {
       "part": "PLA-power-key.001",
       "target": "S2",
-      "volume_mm3": 0.107998
+      "volume_mm3": 0.098999
     },
     {
       "part": "PLA-power-key.001",
       "target": "S2",
-      "volume_mm3": 0.144001
+      "volume_mm3": 0.132001
+    },
+    {
+      "part": "PLA-reset-key.001",
+      "target": "S1",
+      "volume_mm3": 0.1045
+    },
+    {
+      "part": "PLA-reset-key.001",
+      "target": "S1",
+      "volume_mm3": 0.1045
+    },
+    {
+      "part": "PLA-reset-key.001",
+      "target": "S1",
+      "volume_mm3": 0.038
+    },
+    {
+      "part": "PLA-reset-key.001",
+      "target": "S1",
+      "volume_mm3": 0.132001
+    },
+    {
+      "part": "PLA-reset-key.001",
+      "target": "S1",
+      "volume_mm3": 0.132001
+    },
+    {
+      "part": "PLA-reset-key.001",
+      "target": "S1",
+      "volume_mm3": 0.048
+    },
+    {
+      "part": "PLA-reset-key.001",
+      "target": "S1",
+      "volume_mm3": 0.1045
+    },
+    {
+      "part": "PLA-reset-key.001",
+      "target": "S1",
+      "volume_mm3": 0.1045
+    },
+    {
+      "part": "PLA-reset-key.001",
+      "target": "S1",
+      "volume_mm3": 0.038
+    },
+    {
+      "part": "PLA-power-key.001",
+      "target": "S2",
+      "volume_mm3": 0.1045
+    },
+    {
+      "part": "PLA-power-key.001",
+      "target": "S2",
+      "volume_mm3": 0.1045
+    },
+    {
+      "part": "PLA-power-key.001",
+      "target": "S2",
+      "volume_mm3": 0.038
+    },
+    {
+      "part": "PLA-power-key.001",
+      "target": "S2",
+      "volume_mm3": 0.132001
+    },
+    {
+      "part": "PLA-power-key.001",
+      "target": "S2",
+      "volume_mm3": 0.132001
+    },
+    {
+      "part": "PLA-power-key.001",
+      "target": "S2",
+      "volume_mm3": 0.048
+    },
+    {
+      "part": "PLA-power-key.001",
+      "target": "S2",
+      "volume_mm3": 0.1045
+    },
+    {
+      "part": "PLA-power-key.001",
+      "target": "S2",
+      "volume_mm3": 0.1045
+    },
+    {
+      "part": "PLA-power-key.001",
+      "target": "S2",
+      "volume_mm3": 0.038
     },
     {
       "part": "PLA-slider-cap.001",

@@ -1,7 +1,7 @@
 {
   "revision": "O-PLA-FIT-PROTOTYPE",
   "status": "pass",
-  "checks": 1889,
+  "checks": 1937,
   "maximum_overlap_mm3": 0.0,
   "printed_parts": 8,
   "hard_stop_contact_mm2": [

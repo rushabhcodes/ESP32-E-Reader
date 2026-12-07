@@ -30,8 +30,8 @@
       "consistent_winding": true,
       "components": 1,
       "degenerate_triangles": 0,
-      "triangles": 11814,
-      "volume_mm3": 4962.0153,
+      "triangles": 11590,
+      "volume_mm3": 4966.1663,
       "cad_volume_error_percent": 0.0005,
       "bounds_mm": [
         [
@@ -47,7 +47,7 @@
           6.670001
         ]
       ],
-      "sha256": "fda9450dd2ae167b1688ea4a9ba9a7c269273468b4b2a857d0bc861edc481719"
+      "sha256": "18d342e0606a507e492d51824278b04c51bfb533b2dc05737c8e289e259ee1c1"
     },
     "rear-shell": {
       "watertight": true,
@@ -127,8 +127,8 @@
       "components": 1,
       "degenerate_triangles": 0,
       "triangles": 2348,
-      "volume_mm3": 77.7044,
-      "cad_volume_error_percent": 0.00071,
+      "volume_mm3": 77.6729,
+      "cad_volume_error_percent": 0.00141,
       "bounds_mm": [
         [
           -3.8195,
@@ -143,7 +143,7 @@
           3.2
         ]
       ],
-      "sha256": "592ddf170283302634bf8d7809a3af9e93943bd89012543f0ee811984c2ec4b6"
+      "sha256": "fa9ee962cbd105fa0f1d228fb24e45e697b156a00ca2f06cf0c4856607e28515"
     },
     "power-key": {
       "watertight": true,
@@ -151,8 +151,8 @@
       "components": 1,
       "degenerate_triangles": 0,
       "triangles": 2348,
-      "volume_mm3": 77.7405,
-      "cad_volume_error_percent": 0.00068,
+      "volume_mm3": 77.7059,
+      "cad_volume_error_percent": 0.00138,
       "bounds_mm": [
         [
           -3.844501,
@@ -167,7 +167,7 @@
           3.2
         ]
       ],
-      "sha256": "ebd5767702fa81eecd6dcca0e5ecd8260fe055d08758920f4ef4437b2cd07b47"
+      "sha256": "edb48daeb0301dd7af1e3096ea6b7b9fefe88bd4accb787412f1c734a9e0e960"
     },
     "slider-cap": {
       "watertight": true,

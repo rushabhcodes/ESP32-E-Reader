@@ -34,7 +34,16 @@
     "guide_side_gap_mm": 0.5,
     "guide_top_gap_mm": 0.5,
     "supplier_reference": "https://industry.panasonic.com/ap/en/products/control/switch/light-touch/number/evqp7c01p",
-    "guide_reference": "Carrier, sharing the PCB datum; the cover does not position the keys"
+    "guide_reference": "Carrier, sharing the PCB datum; the cover does not position the keys",
+    "guide_bottom_gap_mm": 0.15,
+    "checked_vertical_float_mm": [
+      -0.15,
+      0.5
+    ],
+    "checked_lateral_float_mm": [
+      -0.5,
+      0.5
+    ]
   },
   "usb": {
     "name": "J1",

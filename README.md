@@ -25,16 +25,16 @@ does not contain e-reader firmware. Battery runtime, display cable fit, and
 final printed fit have not been measured on an assembled device.
 
 [**View the enclosure on tscircuit.com**](https://tscircuit.com/rushabhcodes/ESP32-E-Reader#3d) ·
-[**Open the exploded assembly viewer**](https://rushabhcodes--esp32-e-reader-v1-0-105.tscircuit.app/assets/enclosure/pla/assembly.html) -
+[**Open the exploded assembly viewer**](https://rushabhcodes--esp32-e-reader-v1-0-106.tscircuit.app/assets/enclosure/pla/assembly.html) -
 rotate, zoom, separate layers and toggle the bezel, rockers, screen, carrier,
-PCB, battery and rear shell. [Engineering drawings (six A3 sheets, PDF)](https://rushabhcodes--esp32-e-reader-v1-0-105.tscircuit.app/assets/enclosure/pla/ESP32-Reader-Engineering-Drawings.pdf)
+PCB, battery and rear shell. [Engineering drawings (six A3 sheets, PDF)](https://rushabhcodes--esp32-e-reader-v1-0-106.tscircuit.app/assets/enclosure/pla/ESP32-Reader-Engineering-Drawings.pdf)
 include overall dimensions, printed-part views, snap details and mounting interfaces.
 
 Built with **tscircuit 0.0.3313** and CLI **0.1.2497**, pinned in the lockfile.
 
-![Front of the dimensioned e-reader print prototype](https://rushabhcodes--esp32-e-reader-v1-0-105.tscircuit.app/assets/enclosure/pla/assembled.png)
+![Front of the dimensioned e-reader print prototype](https://rushabhcodes--esp32-e-reader-v1-0-106.tscircuit.app/assets/enclosure/pla/assembled.png)
 
-![Exploded view of the screen, PCB, battery and rear cover](https://rushabhcodes--esp32-e-reader-v1-0-105.tscircuit.app/assets/enclosure/pla/exploded.png)
+![Exploded view of the screen, PCB, battery and rear cover](https://rushabhcodes--esp32-e-reader-v1-0-106.tscircuit.app/assets/enclosure/pla/exploded.png)
 
 ## Display
 
@@ -187,16 +187,16 @@ case: bezel, carrier, rear, two rockers, two side keys and a power-slider cap.
 
 ### Simulation and a small first print
 
-[**Open the fit simulation**](https://rushabhcodes--esp32-e-reader-v1-0-105.tscircuit.app/assets/enclosure/pla/fit-simulation.html)
+[**Open the fit simulation**](https://rushabhcodes--esp32-e-reader-v1-0-106.tscircuit.app/assets/enclosure/pla/fit-simulation.html)
 to close the cover, move the side keys and slider, and show the USB clearance
 volume around the actual project PCB and supplier models. The input sizes are
 62.5 × 95.08 × 1.6 mm PCB, 56.24 × 96.62 × 1.1 mm glass and
 49.2 × 68.8 × 5.6 mm battery. These are project/supplier dimensions, not
 measurements of the user's assembled board.
 
-The run passed **1,889 mechanical checks** and **5,954 native electronics
-collision pairs**, including 54 control-motion poses. Checked cover positioning
-includes X ±0.3 mm, Y ±0.2 mm and closure-stack offsets ±0.2 mm. The maximum
+The run passed **1,937 mechanical checks** and **10,706 native electronics
+collision pairs**, including 108 control-motion poses. Checked cover positioning
+includes X ±0.3 mm, Y ±0.2 mm and closure-stack offsets ±0.2 mm. Side-key checks include Y +/-0.5 mm and Z -0.15 to +0.5 mm play. The maximum
 required tab displacement was 1.0 mm; the elastic analysis covers 1.2 mm.
 
 The quadratic solid finite-element model uses an **assumed isotropic PLA
@@ -207,24 +207,24 @@ This is a lateral reaction, not the cover closing force. Friction, layer defects
 plastic failure, fatigue and drop resistance are not qualified. Full assumptions,
 stress results and limits are in [snap-elasticity.json](assets/enclosure/pla/snap-elasticity.json).
 
-![Finite-element snap deformation comparison](https://rushabhcodes--esp32-e-reader-v1-0-105.tscircuit.app/assets/enclosure/pla/snap-simulation.png)
+![Finite-element snap deformation comparison](https://rushabhcodes--esp32-e-reader-v1-0-106.tscircuit.app/assets/enclosure/pla/snap-simulation.png)
 
 **Print the exact two-part latch coupon first:**
-[A1 PLA project](https://rushabhcodes--esp32-e-reader-v1-0-105.tscircuit.app/assets/enclosure/pla/ESP32-Reader-Snap-Coupon-project.3mf).
+[A1 PLA project](https://rushabhcodes--esp32-e-reader-v1-0-106.tscircuit.app/assets/enclosure/pla/ESP32-Reader-Snap-Coupon-project.3mf).
 It uses approximately **0.93 g / 18 minutes** and preserves the full case's
 local latch shape and print orientation. Check that it closes, retains and
 releases without damage before printing the full enclosure. It checks local
 latch fit, not board or whole-case fit.
 
-The full eight-part [A1 PLA project](https://rushabhcodes--esp32-e-reader-v1-0-105.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf)
+The full eight-part [A1 PLA project](https://rushabhcodes--esp32-e-reader-v1-0-106.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf)
 is sliced at **0.20 mm layers, four walls, 20% gyroid, supports off**:
-**65.97 g / 2 h 23 min** including the slicer's startup estimate. All eight parts
+**65.98 g / 2 h 23 min** including the slicer's startup estimate. All eight parts
 have first-layer extrusion, all checked functional features have toolpaths,
 and the slicer reports no floating regions or mesh repairs.
 
-[Eight-STL ZIP](https://rushabhcodes--esp32-e-reader-v1-0-105.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-STLs.zip) ·
-[Editable STEP/source ZIP](https://rushabhcodes--esp32-e-reader-v1-0-105.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-CAD.zip) ·
-[Assembly and padding guide](https://rushabhcodes--esp32-e-reader-v1-0-105.tscircuit.app/assets/enclosure/pla/PRINTING.md)
+[Eight-STL ZIP](https://rushabhcodes--esp32-e-reader-v1-0-106.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-STLs.zip) ·
+[Editable STEP/source ZIP](https://rushabhcodes--esp32-e-reader-v1-0-106.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-CAD.zip) ·
+[Assembly and padding guide](https://rushabhcodes--esp32-e-reader-v1-0-106.tscircuit.app/assets/enclosure/pla/PRINTING.md)
 
 The [Panasonic switch page](https://industry.panasonic.com/ap/en/products/control/switch/light-touch/number/evqp7c01p)
 and [SHOU HAN slider drawing](https://datasheet.lcsc.com/datasheet/pdf/21c16deb74d468a7f4a81f736600ec0e.pdf?productCode=C431541)
@@ -402,23 +402,23 @@ PCB/CAD and supplier placement rotation. The edge-access heuristic warns
 because +X is the nearest outer edge; the actual internal tail enters from −Y
 with the case open, and is checked separately in CAD.
 The current PLA checks are recorded in
-[geometry](https://rushabhcodes--esp32-e-reader-v1-0-105.tscircuit.app/assets/enclosure/pla/geometry-check.json),
-[mechanics](https://rushabhcodes--esp32-e-reader-v1-0-105.tscircuit.app/assets/enclosure/pla/mechanics-check.json),
-[electronics](https://rushabhcodes--esp32-e-reader-v1-0-105.tscircuit.app/assets/enclosure/pla/electronics-check.json),
-[display mating](https://rushabhcodes--esp32-e-reader-v1-0-105.tscircuit.app/assets/enclosure/pla/display-connection-check.json), and
-[slicing](https://rushabhcodes--esp32-e-reader-v1-0-105.tscircuit.app/assets/enclosure/pla/slicer-check.json) reports. These cover nominal
+[geometry](https://rushabhcodes--esp32-e-reader-v1-0-106.tscircuit.app/assets/enclosure/pla/geometry-check.json),
+[mechanics](https://rushabhcodes--esp32-e-reader-v1-0-106.tscircuit.app/assets/enclosure/pla/mechanics-check.json),
+[electronics](https://rushabhcodes--esp32-e-reader-v1-0-106.tscircuit.app/assets/enclosure/pla/electronics-check.json),
+[display mating](https://rushabhcodes--esp32-e-reader-v1-0-106.tscircuit.app/assets/enclosure/pla/display-connection-check.json), and
+[slicing](https://rushabhcodes--esp32-e-reader-v1-0-106.tscircuit.app/assets/enclosure/pla/slicer-check.json) reports. These cover nominal
 geometry and sliced toolpaths, not physical forces or durability. Older Rev. H
 PETG reports remain archived alongside the older files.
 
 ## Printable enclosure
 
-Use the [A1 PLA project](https://rushabhcodes--esp32-e-reader-v1-0-105.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf)
-and [PLA guide](https://rushabhcodes--esp32-e-reader-v1-0-105.tscircuit.app/assets/enclosure/pla/PRINTING.md). It has eight independently
+Use the [A1 PLA project](https://rushabhcodes--esp32-e-reader-v1-0-106.tscircuit.app/assets/enclosure/pla/ESP32-Reader-PLA-A1-project.3mf)
+and [PLA guide](https://rushabhcodes--esp32-e-reader-v1-0-106.tscircuit.app/assets/enclosure/pla/PRINTING.md). It has eight independently
 oriented objects and uses one PLA filament; the illustrated colors are optional.
 The project includes printer settings and a checked slice. Review your actual
 filament and build plate in Bambu Studio before printing.
 
-All eight printable STLs pass an independent [mesh check](https://rushabhcodes--esp32-e-reader-v1-0-105.tscircuit.app/assets/enclosure/pla/mesh-check.json):
+All eight printable STLs pass an independent [mesh check](https://rushabhcodes--esp32-e-reader-v1-0-106.tscircuit.app/assets/enclosure/pla/mesh-check.json):
 one watertight shell per part, consistent winding, no collapsed triangles and
 separate objects inside the A1 bed. The STL exporter
 uses the same clean welded shell as the 3MF. Print and dry-fit the empty enclosure before installing glass.

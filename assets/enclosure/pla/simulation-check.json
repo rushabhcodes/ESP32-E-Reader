@@ -1,10 +1,10 @@
 {
   "revision": "O-PLA-FIT-PROTOTYPE",
   "status": "pass",
-  "geometry_checks": 1889,
+  "geometry_checks": 1937,
   "native_electronics": 88,
-  "native_collision_pairs": 5954,
-  "functional_control_poses": 54,
+  "native_collision_pairs": 10706,
+  "functional_control_poses": 108,
   "board_dimensions_mm": [
     62.5,
     95.08,

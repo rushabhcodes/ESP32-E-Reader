@@ -130,7 +130,7 @@ for b in ACCESS['side_buttons']:
  bridge=rect(3.7,7,carrier_z,seat_z,-33.25,y,.3)
  boss=rect(2.45,6.2,seat_z-.05,hi+.4,-33.875,y,.3)
  carrier=fuse(carrier,bridge,boss)
- carrier=carrier.cut(rect(3.65,3.4,lo-.4,6,-34.375,y,.2))
+ carrier=carrier.cut(rect(4.0,3.4,lo-ACCESS['button']['guide_bottom_gap_mm'],6,-34.375,y,.2))
  opening=rect(8,7.2,lo-.6,hi+.6,-39,y,.3)
  rear=rear.cut(opening);front=front.cut(opening)
  # A narrow tongue closes the U guide without depending on cover X position.
@@ -138,7 +138,7 @@ for b in ACCESS['side_buttons']:
  tongue=rect(2.65,2.8,hi+.3,hi+1.4,-33.875,y,.2)
  rear=fuse(rear,shelf,tongue)
  cap=fuse(rect(1.2,6,lo,hi,-38.5,y,.5),rect(5.9,2.4,lo,hi,-34.95,y,.3),rect(.65,5,lo,hi,-32.325,y,.25),rect(.6,4.8,lo,hi,-35.85,y,.2))
- nose=xz([(-32.7,lo),(-31.85,z-.3),(tip,z-.3),(tip,z+.3),(-31.85,z+.3),(-32.7,hi)],y,1.2)
+ nose=xz([(-32.7,lo),(-31.85,z-.25),(tip,z-.25),(tip,z+.3),(-31.85,z+.3),(-32.7,hi)],y,1.2)
  cap=fuse(cap,nose);controls[key]=cap
 # A cup at the end of the slider extension encloses only the real switch lever.
 # The cap slides along Y; its flange is captured behind the wall.

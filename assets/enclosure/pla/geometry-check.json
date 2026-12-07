@@ -21,7 +21,7 @@
     },
     "display-carrier": {
       "solids": 1,
-      "volume_mm3": 4962.04,
+      "volume_mm3": 4966.191,
       "bounds_mm": [
         [
           -35.1,
@@ -93,7 +93,7 @@
     },
     "reset-key": {
       "solids": 1,
-      "volume_mm3": 77.705,
+      "volume_mm3": 77.674,
       "bounds_mm": [
         [
           -39.1,
@@ -111,7 +111,7 @@
     },
     "power-key": {
       "solids": 1,
-      "volume_mm3": 77.741,
+      "volume_mm3": 77.707,
       "bounds_mm": [
         [
           -39.1,
